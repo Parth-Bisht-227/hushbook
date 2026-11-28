@@ -1,0 +1,36 @@
+// Firebase bootstrap: app → App Check → AI Logic.
+// The web config below is public by design (it identifies the project; it is not a secret).
+// Abuse protection comes from App Check, which every AI Logic request must pass.
+import { initializeApp } from 'firebase/app'
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
+import { getAI, GoogleAIBackend } from 'firebase/ai'
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyBaLC9u3Xl6dbO47IzWpmgFncRCwmjUz7Y',
+  authDomain: 'hushbook-hybrid.firebaseapp.com',
+  projectId: 'hushbook-hybrid',
+  storageBucket: 'hushbook-hybrid.firebasestorage.app',
+  messagingSenderId: '843139616549',
+  appId: '1:843139616549:web:27bee40c6a008e595294cc',
+}
+
+export const app = initializeApp(firebaseConfig)
+
+// Local dev: use a debug token (loaded from gitignored .env.local; `true` makes the SDK print a new one).
+if (import.meta.env.DEV) {
+  ;(self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
+    import.meta.env.VITE_APPCHECK_DEBUG_TOKEN || true
+}
+
+export const appCheck = initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider(
+    import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY || 'debug-mode-no-site-key',
+  ),
+  isTokenAutoRefreshEnabled: true,
+})
+
+// Gemini Developer API backend; limited-use tokens give replay protection on protected models.
+export const ai = getAI(app, {
+  backend: new GoogleAIBackend(),
+  useLimitedUseAppCheckTokens: true,
+})

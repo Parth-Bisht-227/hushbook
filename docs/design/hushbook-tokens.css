@@ -1,0 +1,178 @@
+/* Hushbook tokens — generated from docs/design (tokens.json in the Hushbook Design System artifact).
+   Paste into src/index.css (Tailwind v4 + shadcn/ui). Light on :root, dark on .dark (shadcn convention). */
+@import url("https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --background: #f5f7f6;
+  --foreground: #12201d;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #0b6b63;
+  --primary-foreground: #ffffff;
+  --secondary: #e4eeeb;
+  --secondary-foreground: #0c4a44;
+  --muted: #ebf0ee;
+  --muted-foreground: #53625e;
+  --accent: #e4eeeb;
+  --accent-foreground: var(--foreground);
+  --destructive: #b8361f;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fbe7e2;
+  --border: #d8e0dd;
+  --input: #7d8f89;
+  --ring: #0b6b63;
+  --device: var(--primary);
+  --device-soft: #dbeeea;
+  --device-foreground: #0a4d47;
+  --cloud: #e3a21a;
+  --on-cloud: #2b1d00;
+  --cloud-soft: #fcf1d7;
+  --cloud-foreground: #6b4700;
+  --cloud-border: #b07c12;
+  --money-in: #17784a;
+  --money-out: var(--foreground);
+  --money-saved: #3d4db7;
+  --chart-1: #0b6b63;
+  --chart-2: #b98410;
+  --chart-3: #4657c2;
+  --chart-4: #d0583a;
+  --chart-5: #6b8f2e;
+  --chart-6: #8a5aa8;
+  --chart-7: #2f86b8;
+  --chart-8: #9a7b55;
+  --chart-other: #8f9d99;
+  --chart-grid: #e3e9e7;
+  --shadow-sm: 0 1px 2px rgba(18,32,29,0.06);
+  --shadow-md: 0 8px 24px -8px rgba(18,32,29,0.16), 0 1px 2px rgba(18,32,29,0.06);
+  --shadow-lg: 0 24px 48px -12px rgba(18,32,29,0.24);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+  --radius: 0.75rem;
+  --font-display: "Anek Latin", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.dark {
+  --background: #0d1513;
+  --foreground: #e4ece9;
+  --card: #141e1c;
+  --card-foreground: var(--foreground);
+  --popover: #18231f;
+  --popover-foreground: var(--foreground);
+  --primary: #3cbfad;
+  --primary-foreground: #032421;
+  --secondary: #1d2a27;
+  --secondary-foreground: #c9e4de;
+  --muted: #1a2523;
+  --muted-foreground: #93a39f;
+  --accent: #1f2d2a;
+  --accent-foreground: var(--foreground);
+  --destructive: #ff7b5e;
+  --destructive-foreground: #2b0903;
+  --destructive-soft: #3a1a13;
+  --border: #263431;
+  --input: #5f736d;
+  --ring: #3cbfad;
+  --device: var(--primary);
+  --device-soft: #10322d;
+  --device-foreground: #8fe0d3;
+  --cloud: #f0b43a;
+  --on-cloud: #2b1d00;
+  --cloud-soft: #2f2410;
+  --cloud-foreground: #f4c868;
+  --cloud-border: #c9952c;
+  --money-in: #5fd39a;
+  --money-out: var(--foreground);
+  --money-saved: #9aa6f5;
+  --chart-1: #3cbfad;
+  --chart-2: #f0b43a;
+  --chart-3: #8e9bf2;
+  --chart-4: #f08a6e;
+  --chart-5: #a9cf63;
+  --chart-6: #c49be0;
+  --chart-7: #7cc2ea;
+  --chart-8: #cdb38f;
+  --chart-other: #4a5855;
+  --chart-grid: #22302d;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px -8px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-lg: 0 24px 48px -12px rgba(0,0,0,0.7);
+  color-scheme: dark;
+}
+
+/* Tailwind v4: fonts as theme values (font-display, font-sans, font-mono utilities) */
+@theme {
+  --font-display: "Anek Latin", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* Tailwind v4: expose tokens as utilities (bg-card, text-money-in, border-cloud-border, font-display, …) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-device: var(--device);
+  --color-device-soft: var(--device-soft);
+  --color-device-foreground: var(--device-foreground);
+  --color-cloud: var(--cloud);
+  --color-on-cloud: var(--on-cloud);
+  --color-cloud-soft: var(--cloud-soft);
+  --color-cloud-foreground: var(--cloud-foreground);
+  --color-cloud-border: var(--cloud-border);
+  --color-money-in: var(--money-in);
+  --color-money-out: var(--money-out);
+  --color-money-saved: var(--money-saved);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-other: var(--chart-other);
+  --color-chart-grid: var(--chart-grid);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-size: 15px; line-height: 22px; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .tabular-nums, [data-amount] { font-variant-numeric: tabular-nums; }
+}

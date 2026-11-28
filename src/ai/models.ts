@@ -1,0 +1,79 @@
+// The ONE place that decides where each AI task may run.
+// Privacy rule: raw statement text → ONLY_ON_DEVICE. Only pre-sanitized input may use
+// PREFER_ON_DEVICE (its fallback goes to the cloud). Chat with tools → ONLY_IN_CLOUD.
+import {
+  getGenerativeModel,
+  InferenceMode,
+  type GenerativeModel,
+  type Schema,
+  type Tool,
+} from 'firebase/ai'
+import { ai } from '@/firebase/app'
+
+// Defaults; Remote Config can override these later without a redeploy.
+export const MODEL_NAMES = {
+  cloudFast: 'gemini-3.5-flash-lite',
+  cloudChat: 'gemini-3.8-flash',
+}
+
+const EN_TEXT = [{ type: 'text' as const, languages: ['en'] }]
+
+type JsonTaskOptions = {
+  /** Gemini (cloud) schema, built with Schema.object(...) */
+  schema: Schema
+  /** Same shape as plain JSON Schema, for Chrome's Prompt API `responseConstraint` */
+  jsonSchema: object
+  system?: string
+}
+
+/** Raw narrations, amounts, names: never allowed to leave the device. */
+export function rawTextModel({ jsonSchema, system }: Omit<JsonTaskOptions, 'schema'>): GenerativeModel {
+  return getGenerativeModel(ai, {
+    mode: InferenceMode.ONLY_ON_DEVICE,
+    onDeviceParams: {
+      createOptions: {
+        expectedInputs: EN_TEXT,
+        expectedOutputs: EN_TEXT,
+        initialPrompts: system ? [{ role: 'system', content: [{ type: 'text', value: system }] }] : undefined,
+      },
+      promptOptions: { responseConstraint: jsonSchema },
+    },
+    // No inCloudParams: in ONLY_ON_DEVICE mode the SDK throws instead of falling back.
+  })
+}
+
+/** Sanitized business names only: on-device first, cloud fallback (shown in Privacy Preview first). */
+export function sanitizedModel({ schema, jsonSchema, system }: JsonTaskOptions): GenerativeModel {
+  return getGenerativeModel(ai, {
+    mode: InferenceMode.PREFER_ON_DEVICE,
+    onDeviceParams: {
+      createOptions: {
+        expectedInputs: EN_TEXT,
+        expectedOutputs: EN_TEXT,
+        initialPrompts: system ? [{ role: 'system', content: [{ type: 'text', value: system }] }] : undefined,
+      },
+      promptOptions: { responseConstraint: jsonSchema },
+    },
+    inCloudParams: {
+      model: MODEL_NAMES.cloudFast,
+      systemInstruction: system,
+      generationConfig: { responseMimeType: 'application/json', responseSchema: schema },
+    },
+  })
+}
+
+/** "Ask": multi-turn chat with function calling. On-device can't do tools, so cloud only. */
+export function chatModel(tools: Tool[], system: string): GenerativeModel {
+  return getGenerativeModel(ai, {
+    mode: InferenceMode.ONLY_IN_CLOUD,
+    inCloudParams: { model: MODEL_NAMES.cloudChat, tools, systemInstruction: system },
+  })
+}
+
+/** Plain cloud text call (AI Lab smoke test). */
+export function cloudTextModel(): GenerativeModel {
+  return getGenerativeModel(ai, {
+    mode: InferenceMode.ONLY_IN_CLOUD,
+    inCloudParams: { model: MODEL_NAMES.cloudFast },
+  })
+}

@@ -14,11 +14,12 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [x] Hackathon research, idea selection, implementation plan
 - [x] GitHub repo created and linked (Parth-Bisht-227/hushbook, Apache-2.0)
 - [x] Shared context files (CLAUDE.md, docs/STATUS.md)
-- [ ] Vite + React + TS + Tailwind + shadcn scaffold
-- [ ] Firebase CLI on personal account (user)
-- [ ] Firebase project + web app + AI Logic (Gemini Developer API) + App Check debug token
-- [ ] Hybrid AI spike: on-device call through Firebase, `inferenceSource`, JSON schema output
-- [ ] Gemma 4 on-device model downloaded on the dev laptop (user)
+- [x] Vite + React + TS + Tailwind + shadcn scaffold (design tokens wired into `src/index.css`, self-hosted fonts)
+- [x] Firebase CLI on personal account (user)
+- [x] Firebase project `hushbook-hybrid` (`hushbook-app` was taken) + web app registered
+- [ ] AI Logic (Gemini Developer API) enabled + App Check debug token registered (user, console)
+- [ ] Hybrid AI spike verified in Chrome — page built at `/lab` (`src/pages/AiLab.tsx`), needs console steps first
+- [x] Gemma 4 on-device model downloaded on the dev laptop (`gemma4_component` 2026.11.3 Ready)
 
 ### Design (design session)
 - [ ] Brand: name lockup/logo, colors, typography, voice & tone
@@ -27,9 +28,10 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [ ] Handoff notes for implementation (`docs/design/HANDOFF.md`)
 
 ### Research & data (research session)
-- [ ] Bank statement format research for major Indian banks (`docs/research/bank-formats.md`)
-- [ ] Narration test fixtures (`tests/fixtures/narrations.json`)
-- [ ] Synthetic sample statement generator (`scripts/`) → IOB-style PDF + another bank-style CSV
+- [x] Bank statement format research for major Indian banks (`docs/research/bank-formats.md`) — IOB layout still unverified
+- [x] Narration test fixtures (`tests/fixtures/narrations.json`, 174 synthetic cases)
+- [x] Synthetic sample statement generator (`scripts/`) → IOB-style PDF + HDFC-style CSV + ground truth (276 txns)
+- [x] (main) `!scripts/out/` added to `.gitignore`; `tsx` added as a devDependency
 
 ### Core build (main chat)
 - [ ] Ingest: CSV/XLSX/PDF → rows, column mapping, dedupe
@@ -57,7 +59,9 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - 2026-11-28 · Track income + expenses with a type (expense / income / savings / transfer) and two-level categories, plus custom categories.
 
 ## Open questions
-- Does Chrome serve Gemma 4 or Nano v3 to the Prompt API after the download? (check `chrome://on-device-internals`)
+- Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-28 · main · Scaffold + Firebase project `hushbook-hybrid` + AI wiring (`src/firebase/app.ts`, `src/ai/models.ts`) + AI Lab page.
+- 2026-11-28 · research · Format research, 174 narration fixtures and sample statement generator done (uncommitted); see `scripts/README.md`.
 - 2026-11-28 · main · Repo linked, CLAUDE.md + STATUS.md created.

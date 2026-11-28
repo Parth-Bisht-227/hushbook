@@ -59,6 +59,11 @@ Several Claude sessions may work in this folder at once. **Only write to the pat
   report what they changed.
 - Never switch branches or run destructive git commands in this shared folder.
 
+## Firebase
+- Project ID **`hushbook-hybrid`** (display name Hushbook; `hushbook-app` was taken). Web app "Hushbook Web".
+- All AI model creation goes through `src/ai/models.ts` (the only place that picks an inference mode).
+- App Check debug token lives in gitignored `.env.local` (`VITE_APPCHECK_DEBUG_TOKEN`). Dev server: `npm run dev` → http://localhost:5173 (AI Lab at `/lab`).
+
 ## Git / GitHub
 - Repo: https://github.com/Parth-Bisht-227/hushbook (branch `main`).
 - Always use the **Parth-Bisht-227** GitHub account (bishtparth227@gmail.com). The gh CLI also has a
