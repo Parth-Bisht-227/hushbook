@@ -17,8 +17,8 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [x] Vite + React + TS + Tailwind + shadcn scaffold (design tokens wired into `src/index.css`, self-hosted fonts)
 - [x] Firebase CLI on personal account (user)
 - [x] Firebase project `hushbook-hybrid` (`hushbook-app` was taken) + web app registered
-- [ ] AI Logic (Gemini Developer API) enabled + App Check debug token registered (user, console)
-- [ ] Hybrid AI spike verified in Chrome — page built at `/lab` (`src/pages/AiLab.tsx`), needs console steps first
+- [x] AI Logic (Gemini Developer API) enabled + App Check debug token registered (user, console)
+- [x] Hybrid AI spike verified in Chrome (`/lab`): on-device parse 20 s (first call), on-device categorize 9 s, cloud 4.5 s, App Check OK
 - [x] Gemma 4 on-device model downloaded on the dev laptop (`gemma4_component` 2026.11.3 Ready)
 
 ### Design (design session)
@@ -40,7 +40,7 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [ ] Categorization: rules → dictionary → Nano → cloud fallback (sanitized)
 - [ ] Clarifying questions (cards with context, priority, list view)
 - [ ] Dashboard + insights (recurring, small leaks)
-- [ ] Ask: cloud chat with local function tools
+- [ ] Ask: cloud chat with local function tools (incl. savings goal / what-if projection)
 - [ ] Privacy Preview + Receipt
 - [ ] Manual add/edit, custom categories, backup export + data-loss warning
 - [ ] Remote Config, Firestore merchant dictionary, PWA
@@ -58,10 +58,14 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - 2026-11-28 · Privacy Preview shown *before* any cloud send; people never sent to cloud.
 - 2026-11-28 · Track income + expenses with a type (expense / income / savings / transfer) and two-level categories, plus custom categories.
 
+- 2026-11-28 · Ask includes a savings-goal / what-if tool: maths runs locally, answer is descriptive (no investment advice, no return assumptions).
+- 2026-11-28 · On-device calls are slow (~9–20 s each), so rules + dictionary must cover most rows; AI only for leftovers, batched.
+
 ## Open questions
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-28 · main · AI Lab passed all 4 checks in Chrome (on-device, hybrid, cloud, App Check).
 - 2026-11-28 · main · Scaffold + Firebase project `hushbook-hybrid` + AI wiring (`src/firebase/app.ts`, `src/ai/models.ts`) + AI Lab page.
 - 2026-11-28 · research · Format research, 174 narration fixtures and sample statement generator done (uncommitted); see `scripts/README.md`.
 - 2026-11-28 · main · Repo linked, CLAUDE.md + STATUS.md created.
