@@ -155,3 +155,12 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Hushbook
+.claude/settings.local.json
+.env.local
+.env.*.local
+# Real bank statements and any personal data: never commit
+private/
+.firebase/
+
