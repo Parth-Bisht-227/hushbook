@@ -1,127 +1,127 @@
-/* Hushbook tokens — generated from docs/design (tokens.json in the Hushbook Design System artifact).
-   Paste into src/index.css (Tailwind v4 + shadcn/ui). Light on :root, dark on .dark (shadcn convention). */
-@import url("https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+/* Hushbook tokens, Leaf theme (v2). Generated from docs/design (scratchpad gen/leaf.js); every text pair passes WCAG AA in both modes.
+   Paste into src/index.css (Tailwind v4 + shadcn/ui). Light on :root, dark on .dark (shadcn convention).
+   Roles beyond shadcn: device-* = on-device work (green); cloud-* = sunflower, ONLY for what is about to be or was sent to Gemini;
+   money-in / money-out / money-saved for amounts; chart-1..6 + chart-other + chart-track for category charts. */
+@import url("https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Mukta:wght@400;500;600;700&display=swap");
 
 :root {
-  --background: #f5f7f6;
-  --foreground: #12201d;
+  --background: #f6f6f7;
+  --foreground: #18181b;
   --card: #ffffff;
-  --card-foreground: var(--foreground);
+  --card-foreground: #18181b;
   --popover: #ffffff;
-  --popover-foreground: var(--foreground);
-  --primary: #0b6b63;
+  --popover-foreground: #18181b;
+  --primary: #11803f;
   --primary-foreground: #ffffff;
-  --secondary: #e4eeeb;
-  --secondary-foreground: #0c4a44;
-  --muted: #ebf0ee;
-  --muted-foreground: #53625e;
-  --accent: #e4eeeb;
-  --accent-foreground: var(--foreground);
-  --destructive: #b8361f;
+  --secondary: #eeeef1;
+  --secondary-foreground: #18181b;
+  --muted: #eeeef1;
+  --muted-foreground: #5c5c66;
+  --accent: #f0f0f2;
+  --accent-foreground: #18181b;
+  --destructive: #c8281c;
   --destructive-foreground: #ffffff;
-  --destructive-soft: #fbe7e2;
-  --border: #d8e0dd;
-  --input: #7d8f89;
-  --ring: #0b6b63;
-  --device: var(--primary);
-  --device-soft: #dbeeea;
-  --device-foreground: #0a4d47;
-  --cloud: #e3a21a;
-  --on-cloud: #2b1d00;
-  --cloud-soft: #fcf1d7;
-  --cloud-foreground: #6b4700;
-  --cloud-border: #b07c12;
-  --money-in: #17784a;
-  --money-out: var(--foreground);
-  --money-saved: #3d4db7;
-  --chart-1: #0b6b63;
-  --chart-2: #b98410;
-  --chart-3: #4657c2;
-  --chart-4: #d0583a;
-  --chart-5: #6b8f2e;
-  --chart-6: #8a5aa8;
-  --chart-7: #2f86b8;
-  --chart-8: #9a7b55;
-  --chart-other: #8f9d99;
-  --chart-grid: #e3e9e7;
-  --shadow-sm: 0 1px 2px rgba(18,32,29,0.06);
-  --shadow-md: 0 8px 24px -8px rgba(18,32,29,0.16), 0 1px 2px rgba(18,32,29,0.06);
-  --shadow-lg: 0 24px 48px -12px rgba(18,32,29,0.24);
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-full: 999px;
-  --radius: 0.75rem;
-  --font-display: "Anek Latin", "IBM Plex Sans", system-ui, sans-serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --destructive-soft: #fdecea;
+  --destructive-text: #9f1f15;
+  --border: #e4e4e8;
+  --input: #8a8a94;
+  --ring: #11803f;
+  --device: #11803f;
+  --device-soft: #e1f5e8;
+  --device-foreground: #0b5e2e;
+  --cloud: #f7b500;
+  --on-cloud: #2b1f00;
+  --cloud-soft: #fff4d1;
+  --cloud-foreground: #7a5600;
+  --cloud-border: #e0a400;
+  --cloud-underline: #d99a00;
+  --money-in: #11803f;
+  --money-out: #18181b;
+  --money-saved: #2563eb;
+  --chart-1: #11803f;
+  --chart-2: #e0a000;
+  --chart-3: #ff6b4a;
+  --chart-4: #2a7de1;
+  --chart-5: #9b59d0;
+  --chart-6: #18a5a7;
+  --chart-other: #8a8a94;
+  --chart-track: #eeeef1;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #18181b;
+  --sidebar-muted: #5c5c66;
+  --sidebar-primary: #11803f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e1f5e8;
+  --sidebar-accent-foreground: #0b5e2e;
+  --sidebar-border: #e4e4e8;
+  --sidebar-ring: #11803f;
+  --shadow-pop: 0 8px 24px rgba(16,16,20,.12), 0 2px 6px rgba(16,16,20,.08);
+  --radius: 0.875rem;
 }
 
 .dark {
-  --background: #0d1513;
-  --foreground: #e4ece9;
-  --card: #141e1c;
-  --card-foreground: var(--foreground);
-  --popover: #18231f;
-  --popover-foreground: var(--foreground);
-  --primary: #3cbfad;
-  --primary-foreground: #032421;
-  --secondary: #1d2a27;
-  --secondary-foreground: #c9e4de;
-  --muted: #1a2523;
-  --muted-foreground: #93a39f;
-  --accent: #1f2d2a;
-  --accent-foreground: var(--foreground);
-  --destructive: #ff7b5e;
-  --destructive-foreground: #2b0903;
-  --destructive-soft: #3a1a13;
-  --border: #263431;
-  --input: #5f736d;
-  --ring: #3cbfad;
-  --device: var(--primary);
-  --device-soft: #10322d;
-  --device-foreground: #8fe0d3;
-  --cloud: #f0b43a;
-  --on-cloud: #2b1d00;
-  --cloud-soft: #2f2410;
-  --cloud-foreground: #f4c868;
-  --cloud-border: #c9952c;
-  --money-in: #5fd39a;
-  --money-out: var(--foreground);
-  --money-saved: #9aa6f5;
-  --chart-1: #3cbfad;
-  --chart-2: #f0b43a;
-  --chart-3: #8e9bf2;
-  --chart-4: #f08a6e;
-  --chart-5: #a9cf63;
-  --chart-6: #c49be0;
-  --chart-7: #7cc2ea;
-  --chart-8: #cdb38f;
-  --chart-other: #4a5855;
-  --chart-grid: #22302d;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
-  --shadow-md: 0 8px 24px -8px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.4);
-  --shadow-lg: 0 24px 48px -12px rgba(0,0,0,0.7);
+  --background: #111113;
+  --foreground: #ededf0;
+  --card: #1a1a1e;
+  --card-foreground: #ededf0;
+  --popover: #1f1f24;
+  --popover-foreground: #ededf0;
+  --primary: #4ccf7f;
+  --primary-foreground: #04210f;
+  --secondary: #26262c;
+  --secondary-foreground: #ededf0;
+  --muted: #26262c;
+  --muted-foreground: #a3a3ad;
+  --accent: #232328;
+  --accent-foreground: #ededf0;
+  --destructive: #ff7a6e;
+  --destructive-foreground: #2a0603;
+  --destructive-soft: #3a1715;
+  --destructive-text: #ffb4ab;
+  --border: #2b2b31;
+  --input: #6e6e78;
+  --ring: #4ccf7f;
+  --device: #4ccf7f;
+  --device-soft: #12321f;
+  --device-foreground: #9ce8b8;
+  --cloud: #ffc83d;
+  --on-cloud: #2b1f00;
+  --cloud-soft: #1f1f24;
+  --cloud-foreground: #ffd56b;
+  --cloud-border: #b8921f;
+  --cloud-underline: #ffc83d;
+  --money-in: #4ccf7f;
+  --money-out: #ededf0;
+  --money-saved: #8fb4ff;
+  --chart-1: #4ccf7f;
+  --chart-2: #ffc83d;
+  --chart-3: #ff8a6e;
+  --chart-4: #6aa8ff;
+  --chart-5: #c08cf0;
+  --chart-6: #3cc9c9;
+  --chart-other: #7c7c86;
+  --chart-track: #26262c;
+  --sidebar: #161619;
+  --sidebar-foreground: #ededf0;
+  --sidebar-muted: #a3a3ad;
+  --sidebar-primary: #4ccf7f;
+  --sidebar-primary-foreground: #04210f;
+  --sidebar-accent: #12321f;
+  --sidebar-accent-foreground: #9ce8b8;
+  --sidebar-border: #2b2b31;
+  --sidebar-ring: #4ccf7f;
+  --shadow-pop: 0 8px 24px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.4);
   color-scheme: dark;
 }
 
 /* Tailwind v4: fonts as theme values (font-display, font-sans, font-mono utilities) */
 @theme {
-  --font-display: "Anek Latin", "IBM Plex Sans", system-ui, sans-serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-display: "Anek Latin", "Mukta", system-ui, sans-serif;
+  --font-sans: "Mukta", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
 }
 
-/* Tailwind v4: expose tokens as utilities (bg-card, text-money-in, border-cloud-border, font-display, …) */
+/* Tailwind v4: expose tokens as utilities (bg-card, text-money-in, bg-cloud-soft, border-cloud-border, ...) */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -140,6 +140,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-text: var(--destructive-text);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -151,6 +152,7 @@
   --color-cloud-soft: var(--cloud-soft);
   --color-cloud-foreground: var(--cloud-foreground);
   --color-cloud-border: var(--cloud-border);
+  --color-cloud-underline: var(--cloud-underline);
   --color-money-in: var(--money-in);
   --color-money-out: var(--money-out);
   --color-money-saved: var(--money-saved);
@@ -160,19 +162,28 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-chart-6: var(--chart-6);
-  --color-chart-7: var(--chart-7);
-  --color-chart-8: var(--chart-8);
   --color-chart-other: var(--chart-other);
-  --color-chart-grid: var(--chart-grid);
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --color-chart-track: var(--chart-track);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: 6px;   /* chips inside rows, marks */
+  --radius-md: 10px;  /* buttons, inputs, nav items */
+  --radius-lg: var(--radius); /* panels, cards, the totals strip (14px) */
+  --radius-xl: 18px;  /* sheets on phone */
+  --shadow-pop: var(--shadow-pop); /* menus and popovers only; panels have no shadow */
 }
 
 @layer base {
   * { @apply border-border; }
-  body { @apply bg-background text-foreground font-sans antialiased; font-size: 15px; line-height: 22px; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-size: 16px; line-height: 1.5; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  ::selection { background: var(--device-soft); color: var(--device-foreground); }
   .tabular-nums, [data-amount] { font-variant-numeric: tabular-nums; }
 }

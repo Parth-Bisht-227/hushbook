@@ -1,0 +1,35 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "src/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "docs/design/screens-v2.html"
+        ],
+        "createdAt": "2026-11-28T10:59:29.741Z",
+        "reason": "Claude: the 36px tile is the previous-month button, beside the month h1 in a flex row, not above it; checked in desktop and phone captures"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/design/screens-v2.html"
+        ],
+        "createdAt": "2026-11-28T10:59:29.941Z",
+        "reason": "Claude: flagged boxes are review-page screen frames (screens sit flush inside by design) and list rows with 8-10px vertical padding under a divider; checked in captures"
+      }
+    ]
+  }
+}

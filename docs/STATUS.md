@@ -34,11 +34,13 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [x] (main) `!scripts/out/` added to `.gitignore`; `tsx` added as a devDependency
 
 ### Core build (main chat)
-- [ ] Ingest: CSV/XLSX/PDF → rows, column mapping, dedupe
-- [ ] Narration parser (rules + Nano fallback) with tests
-- [ ] Payee classification (merchant / person / unknown)
-- [ ] Categorization: rules → dictionary → Nano → cloud fallback (sanitized)
-- [ ] Clarifying questions (cards with context, priority, list view)
+- [x] Ingest: CSV/XLSX/PDF → rows, column mapping, dedupe (`src/ingest/`; both samples import exactly, 276/276; PDF < 1 s in Chrome)
+- [x] Narration parser, rules (`src/parse/narration.ts`): 173/174 fixtures strict
+- [ ] Nano fallback for low-confidence narrations (ONLY_ON_DEVICE)
+- [x] Payee classification (merchant / person / unknown) (`src/categorize/payee.ts`)
+- [x] Categorization: user rules → channel rules → ~330-merchant dictionary → shop keywords (sample: 242/276 auto, 100% right; 34 rows → 9 payees ask)
+- [ ] AI step: unknown merchants → PREFER_ON_DEVICE (sanitized names) + on-device hints for people
+- [ ] Clarifying questions UI (data side done: `questionCards()`, `answerPayee()` → rules)
 - [ ] Dashboard + insights (recurring, small leaks)
 - [ ] Ask: cloud chat with local function tools (incl. savings goal / what-if projection)
 - [ ] Privacy Preview + Receipt
@@ -65,6 +67,7 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-28 · main · Core pipeline: import (CSV/XLSX/PDF) → parse → payee → categorize → Dexie, with tests (10 passing).
 - 2026-11-28 · main · AI Lab passed all 4 checks in Chrome (on-device, hybrid, cloud, App Check).
 - 2026-11-28 · main · Scaffold + Firebase project `hushbook-hybrid` + AI wiring (`src/firebase/app.ts`, `src/ai/models.ts`) + AI Lab page.
 - 2026-11-28 · research · Format research, 174 narration fixtures and sample statement generator done (uncommitted); see `scripts/README.md`.

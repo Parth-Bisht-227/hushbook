@@ -1,0 +1,413 @@
+<title>Hushbook Paper Notebook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Mukta:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: review page for one direction — intro, palette, the desktop Overview in light and dark (zoomed to fit), then three phone screens per theme. */
+:root {
+  --r-page:#fdfdfc; --r-ink:#1d2133; --r-muted:#5b6072; --r-rule:#dbe2f1; --r-blue:#1f3fbf; --r-hl:#ffe45c;
+  --f-display:"Anek Latin", "Mukta", system-ui, sans-serif;
+  --f-ui:"Mukta", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --r-page:#16171b; --r-ink:#e8e9ee; --r-muted:#a0a5b4; --r-rule:#2b303c; --r-blue:#9db1ff; color-scheme: dark; } }
+:root[data-theme="dark"] { --r-page:#16171b; --r-ink:#e8e9ee; --r-muted:#a0a5b4; --r-rule:#2b303c; --r-blue:#9db1ff; color-scheme: dark; }
+body { margin:0; background:var(--r-page); color:var(--r-ink); font: 400 16px/1.55 var(--f-ui); }
+::selection { background: var(--r-hl); color:#1d2133; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; }
+.intro { display:grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 48px; align-items:start; }
+.intro h1 { font: 600 40px/1.1 var(--f-display); margin:0 0 12px; text-wrap: balance; letter-spacing:-.01em; }
+.intro p { margin: 0 0 12px; max-width: 62ch; }
+.intro ul { margin:0; padding-left: 20px; display:flex; flex-direction:column; gap: 8px; }
+.r-muted { color: var(--r-muted); }
+.wrap > h2 { font: 600 28px/1.2 var(--f-display); margin: 56px 0 6px; }
+.wrap > h2 + p { margin: 0 0 20px; color: var(--r-muted); max-width: 70ch; }
+.frame { border: 1px solid var(--r-rule); border-radius: 12px; overflow: hidden; }
+.frame + .frame { margin-top: 20px; }
+.frame > .zoom { width: 1280px; }
+.cap { font: 500 14px/1.4 var(--f-ui); color: var(--r-muted); margin: 0 0 8px; }
+.phones { display:flex; flex-wrap:wrap; gap: 24px; }
+.phones + .cap { margin-top: 28px; }
+.palette { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+.type { margin-top: 20px; display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.type > div { border:1px solid var(--r-rule); border-radius: 12px; padding: 16px 20px; min-width:0; }
+.type .t1 { font: 600 28px/1.2 var(--f-display); margin: 6px 0 0; }
+.type .t2 { font: 400 16px/1.55 var(--f-ui); margin: 6px 0 0; }
+.type .t3 { font: 400 14px/1.5 var(--f-mono); margin: 6px 0 0; }
+.gone { columns: 2; column-gap: 48px; padding-left: 20px; margin: 0; }
+.gone li { break-inside: avoid; margin-bottom: 8px; }
+.theme-btn { font: 500 14px var(--f-ui); color: var(--r-ink); background: transparent; border:1px solid var(--r-rule); border-radius: 8px; padding: 6px 12px; cursor:pointer; }
+.topline { display:flex; justify-content:space-between; align-items:center; gap: 12px; margin-bottom: 28px; }
+.topline .wm-r { font: 600 22px/1 var(--f-display); }
+@media (max-width: 860px) { .intro, .palette, .type { grid-template-columns: minmax(0,1fr); } .gone { columns: 1; } .intro h1 { font-size: 32px; } }
+
+/* ================= app tokens (fixed per frame, independent of page theme) ================= */
+.t-light { --page:#fdfdfc; --sheet:#ffffff; --ink:#1d2133; --muted:#5b6072; --rule:#dbe2f1; --rule-strong:#b6c1db; --wash:#f2f5fb;
+  --blue:#1f3fbf; --on-blue:#ffffff; --blue-wash:#e9eefc; --green:#1b7a45; --red:#c4302b; --hl:#ffe45c; --on-hl:#1d2133; --hl-text:#735400;
+  --kraft:#c9a476; --kraft-ink:#2b1e10; --kraft-muted:#4d3922; --kraft-line:#a9845a; --label:#fffdf8; --label-rule:#c9d3ea;
+  --bar:#1f3fbf; --hatch:#9aa6c4; --shadow: 0 1px 2px rgba(29,33,51,.06), 0 8px 24px -12px rgba(29,33,51,.18); color-scheme: light; }
+.t-dark { --page:#16171b; --sheet:#1d1f24; --ink:#e8e9ee; --muted:#a0a5b4; --rule:#2b303c; --rule-strong:#414a5e; --wash:#21242b;
+  --blue:#9db1ff; --on-blue:#0d1530; --blue-wash:#232b45; --green:#6fd49a; --red:#ff8a78; --hl:#f2d63c; --on-hl:#1a1600; --hl-text:#f2d63c;
+  --kraft:#3a2d21; --kraft-ink:#f1e5d1; --kraft-muted:#c7b495; --kraft-line:#55432f; --label:#25272d; --label-rule:#3a4152;
+  --bar:#9db1ff; --hatch:#5d6680; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6); color-scheme: dark; }
+.palette .sw-col { background: var(--page); color: var(--ink); border:1px solid var(--rule); border-radius: 12px; padding: 16px 20px; display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 16px; }
+.sw-col h3 { grid-column: 1 / -1; margin: 0; font: 600 18px/1.3 var(--f-display); }
+.sw { display:flex; gap: 10px; align-items:center; min-width:0; }
+.sw i { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--rule-strong); flex:none; }
+.sw > span { display:flex; flex-direction:column; line-height: 1.3; min-width:0; }
+.sw b { font-weight: 600; }
+
+/* shared app atoms */
+.app, .phone { background: var(--page); color: var(--ink); font: 400 16px/1.5 var(--f-ui); }
+.ic { width: 18px; height: 18px; stroke-width: 1.75; flex:none; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.in { color: var(--green); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; line-height: 1.45; }
+.mono { font: 400 13px/1.5 var(--f-mono); margin: 0; }
+.link { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor:pointer; }
+mark { background: linear-gradient(100deg, transparent 0 1%, var(--hl) 2% 97%, transparent 98%); color: var(--on-hl); padding: 1px 4px; margin: 0; border-radius: 3px 6px 4px 5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 8px; border: 1px solid transparent; font: 600 15px/1 var(--f-ui); cursor:pointer; white-space:nowrap; }
+.btn:focus-visible, .choice:focus-visible, .nav:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.btn-blue { background: var(--blue); color: var(--on-blue); }
+.btn-line { background: var(--sheet); color: var(--ink); border-color: var(--rule-strong); }
+.btn-ghost { background: transparent; color: var(--blue); }
+.btn-paper { background: var(--label); color: var(--kraft-ink); border-color: var(--kraft-line); width: 100%; }
+.t-dark .btn-paper { color: var(--ink); }
+.btn-sm { height: 34px; padding: 0 12px; font-size: 14px; }
+.icon-btn { width: 36px; height: 36px; display:grid; place-items:center; border-radius: 8px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); cursor:pointer; }
+.icon-btn[disabled] { opacity: .4; }
+.count { font: 600 12px/1 var(--f-ui); padding: 3px 7px; border-radius: 999px; background: var(--blue); color: var(--on-blue); margin-left: auto; }
+
+/* desktop shell */
+.app { display:grid; grid-template-columns: 248px minmax(0,1fr); min-height: 900px; }
+.cover { background: var(--kraft); color: var(--kraft-ink); padding: 24px 16px; display:flex; flex-direction:column; gap: 24px; }
+.sticker { background: var(--label); color: var(--ink); border-radius: 10px; padding: 14px 16px 10px; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.wm { font: 600 26px/1 var(--f-display); letter-spacing: -.01em; margin-bottom: 10px; color: var(--ink); }
+.sline { display:flex; gap: 8px; align-items:baseline; font-size: 14px; border-bottom: 1px solid var(--label-rule); padding: 4px 0 2px; }
+.sline span { color: var(--muted); font-size: 13px; width: 52px; flex:none; }
+.navs { display:flex; flex-direction:column; gap: 2px; }
+.nav { display:flex; align-items:center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-weight: 500; font-size: 15px; color: var(--kraft-ink); cursor:pointer; }
+.nav:hover { background: rgba(255,255,255,.18); }
+.nav.on { background: var(--label); color: var(--ink); }
+.t-dark .nav:hover { background: rgba(255,255,255,.06); }
+.cover-foot { margin-top: auto; display:flex; flex-direction:column; gap: 14px; }
+.cover-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--kraft-muted); }
+.cover-note mark { font-size: 13px; }
+.pg { padding: 28px 48px 40px; min-width:0; max-width: 1032px; }
+.pg-top { display:flex; justify-content:space-between; align-items:center; gap: 16px; }
+.month { display:flex; align-items:center; gap: 10px; }
+.month h1 { font: 600 30px/1.2 var(--f-display); margin: 0; }
+.ai { display:inline-flex; align-items:center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--blue); }
+.backup { display:flex; align-items:center; gap: 8px; font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+.lead { font: 500 30px/1.35 var(--f-display); margin: 28px 0 0; max-width: 30ch; text-wrap: pretty; letter-spacing: -.005em; }
+.lead b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.totals { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin: 28px 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.totals > div { padding: 14px 20px 14px 0; }
+.totals > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.totals dt { font-size: 14px; color: var(--muted); }
+.totals dd { margin: 2px 0 0; font: 600 26px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+.todo { display:flex; align-items:center; justify-content:space-between; gap: 16px; margin-top: 24px; padding: 14px 16px 14px 20px; background: var(--blue-wash); border-radius: 10px; }
+.todo p { margin: 0; }
+.cols { display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 48px; margin-top: 36px; }
+.pg h2 { font: 600 20px/1.3 var(--f-display); margin: 0 0 12px; }
+.pg .h2-gap { margin-top: 32px; }
+.sub { margin: -6px 0 10px; color: var(--muted); font-size: 15px; }
+.sub b { color: var(--ink); }
+.bar-row { display:grid; grid-template-columns: 150px minmax(0,1fr) 84px 40px; gap: 12px; align-items:center; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.bar-row:first-of-type { border-top: 1px solid var(--rule); }
+.bar-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.track { height: 10px; border-radius: 2px; background: transparent; }
+.track i { display:block; height: 100%; background: var(--bar); border-radius: 2px; }
+.bar-row.unsorted .track i { background: repeating-linear-gradient(135deg, var(--hatch) 0 3px, transparent 3px 7px); outline: 1px solid var(--hatch); outline-offset: -1px; }
+.bar-row.unsorted .bar-name { color: var(--muted); }
+.bar-row .num { text-align: right; font-weight: 500; }
+.pct { text-align:right; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.months { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 12px; height: 132px; border-bottom: 1px solid var(--rule); }
+.m { display:grid; grid-template-rows: 1fr auto auto; justify-items:center; gap: 2px; }
+.mbar { width: 28px; height: 100%; display:flex; align-items:flex-end; }
+.mbar i { display:block; width: 100%; background: var(--rule-strong); border-radius: 2px 2px 0 0; }
+.m.now .mbar i { background: var(--bar); }
+.mlab { font-size: 13px; color: var(--muted); }
+.m.now .mlab { color: var(--ink); font-weight: 600; }
+.mval { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.plain { list-style:none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.plain li { display:flex; justify-content:space-between; align-items:center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.plain li > span:first-child { display:flex; flex-direction:column; min-width:0; }
+.pname { font-weight: 500; }
+.meta { font-size: 13px; color: var(--muted); font-weight: 400; }
+.tbl { width:100%; border-collapse: collapse; font-size: 15px; }
+.tbl th { text-align:left; font-weight: 500; font-size: 14px; color: var(--muted); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule-strong); }
+.tbl td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+.tbl .r { text-align: right; padding-right: 0; }
+.tbl tr:hover td { background: var(--wash); }
+.foot { font-size: 13px; color: var(--muted); margin: 28px 0 0; }
+
+/* phone */
+.phone { width: 360px; max-width: 100%; border: 1px solid var(--rule-strong); border-radius: 28px; overflow:hidden; display:flex; flex-direction:column; min-height: 760px; box-shadow: var(--shadow); }
+.ph-top { display:flex; align-items:center; gap: 10px; padding: 18px 20px 10px; }
+.ph-top h1 { font: 600 24px/1.2 var(--f-display); margin: 0; flex: 1; }
+.ph-mark { width: 14px; height: 20px; border-radius: 3px; background: var(--kraft); box-shadow: inset -3px 0 0 var(--label); }
+.ph-body { padding: 4px 20px 20px; display:flex; flex-direction:column; gap: 12px; flex: 1; }
+.ph-body > p { margin: 0; }
+.progress { height: 4px; background: var(--rule); border-radius: 2px; overflow:hidden; }
+.progress i { display:block; height: 100%; background: var(--blue); }
+.q { font: 600 25px/1.2 var(--f-display); margin: 6px 0 0; text-wrap: balance; }
+.entries { list-style:none; margin: 0; padding: 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.entries li { display:grid; grid-template-columns: 58px 64px minmax(0,1fr); gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+.entries li span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pattern { display:flex; gap: 8px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.pattern .ic { color: var(--blue); margin-top: 2px; }
+.choices { display:flex; flex-direction:column; border: 1px solid var(--rule-strong); border-radius: 10px; overflow:hidden; }
+.choice { display:flex; align-items:center; gap: 12px; min-height: 46px; padding: 0 14px; background: var(--sheet); color: var(--ink); border: 0; font: 500 16px/1.2 var(--f-ui); text-align:left; cursor:pointer; }
+.choice + .choice { border-top: 1px solid var(--rule); }
+.choice .dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--rule-strong); flex:none; }
+.choice.sel { background: var(--blue-wash); }
+.choice.sel .dot { border: 5px solid var(--blue); }
+.q-foot { display:flex; justify-content:space-between; align-items:center; gap: 8px; }
+.stay { display:flex; gap: 6px; align-items:center; color: var(--muted); margin: 0; }
+.stay .ic { width: 15px; height: 15px; }
+.tabs { display:flex; border-top: 1px solid var(--rule); background: var(--sheet); padding: 6px 4px 16px; }
+.tab { flex:1; display:flex; flex-direction:column; align-items:center; gap: 2px; font-size: 12px; font-weight: 500; color: var(--muted); position:relative; padding-top: 4px; }
+.tab .ic { width: 22px; height: 22px; }
+.tab.on { color: var(--blue); }
+.tab .count { position:absolute; top: 0; left: 54%; margin: 0; padding: 2px 6px; font-size: 11px; }
+.ask-body { justify-content:flex-end; }
+.msg { max-width: 86%; display:flex; flex-direction:column; gap: 4px; }
+.msg p { margin: 0; padding: 10px 14px; border-radius: 14px; line-height: 1.45; }
+.msg.bot p { background: var(--wash); border-bottom-left-radius: 4px; }
+.msg.me { align-self:flex-end; align-items:flex-end; }
+.msg.me p { background: var(--sheet); border: 1px solid var(--rule-strong); border-bottom-right-radius: 4px; }
+.sent { display:inline-flex; align-items:center; gap: 4px; color: var(--hl-text); font-weight: 500; }
+.sent .ic { width: 14px; height: 14px; }
+.sheet { background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 16px; padding: 18px 18px 14px; display:flex; flex-direction:column; gap: 12px; box-shadow: var(--shadow); }
+.sheet p { margin: 0; }
+.sheet-title { font: 600 20px/1.25 var(--f-display); margin: 0; }
+.sendtext { font-size: 18px; line-height: 1.6; }
+.check { display:flex; gap: 10px; align-items:center; font-size: 15px; cursor:pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--blue); margin: 0; flex:none; }
+.hl-item { font-size: 16px; }
+.row2 { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+</style>
+
+<div class="wrap">
+  <div class="topline"><span class="wm-r">hushbook</span><button class="theme-btn" id="theme-btn" type="button">Dark page</button></div>
+  <div class="intro">
+    <div>
+      <h1>Paper notebook: the direction for review</h1>
+      <p>Hushbook as the notebook you'd keep about your money if you had the patience. It writes the month down in plain sentences, keeps its look to ink on paper, and only asks you about people.</p>
+      <p class="r-muted">Nothing in the real designs has changed yet. This page shows the look on three screens so you can react before I redo the rest. All names and amounts are synthetic.</p>
+    </div>
+    <div>
+      <p><b>What changes from v1</b></p>
+      <ul>
+        <li>Neutral white paper and blue-black ink. The mint tint is gone; dark mode is charcoal, not green-black.</li>
+        <li>The Overview starts with a sentence and a single line of totals, then ranked bars in one colour.</li>
+        <li>Yellow highlighter is the one signature: it marks every word that will leave the device.</li>
+        <li>Ask asks twice: first for your question, then for the exact totals Gemini wants.</li>
+        <li>The sidebar is a brown-paper notebook cover with a name label, the one nod to the Indian school notebook.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Palette and type</h2>
+  <p>Each colour has one job. Blue is for actions and on-device work, yellow only for what goes to Gemini, red only for errors and deleting.</p>
+  <div class="palette"><div class="sw-col t-light"><h3>Light</h3><div class="sw"><i style="background:var(--page)"></i><span><b>Page</b><span class="muted small">Background of every screen</span></span></div><div class="sw"><i style="background:var(--ink)"></i><span><b>Ink</b><span class="muted small">Text and amounts</span></span></div><div class="sw"><i style="background:var(--rule)"></i><span><b>Ruling</b><span class="muted small">The only dividers</span></span></div><div class="sw"><i style="background:var(--blue)"></i><span><b>Ballpoint blue</b><span class="muted small">Actions, links, on-device</span></span></div><div class="sw"><i style="background:var(--kraft)"></i><span><b>Kraft cover</b><span class="muted small">Sidebar</span></span></div><div class="sw"><i style="background:var(--hl)"></i><span><b>Highlighter</b><span class="muted small">Only what goes to Gemini</span></span></div><div class="sw"><i style="background:var(--green)"></i><span><b>Green pen</b><span class="muted small">Money in</span></span></div><div class="sw"><i style="background:var(--red)"></i><span><b>Red pen</b><span class="muted small">Errors and deleting</span></span></div></div><div class="sw-col t-dark"><h3>Dark</h3><div class="sw"><i style="background:var(--page)"></i><span><b>Page</b><span class="muted small">Background of every screen</span></span></div><div class="sw"><i style="background:var(--ink)"></i><span><b>Ink</b><span class="muted small">Text and amounts</span></span></div><div class="sw"><i style="background:var(--rule)"></i><span><b>Ruling</b><span class="muted small">The only dividers</span></span></div><div class="sw"><i style="background:var(--blue)"></i><span><b>Ballpoint blue</b><span class="muted small">Actions, links, on-device</span></span></div><div class="sw"><i style="background:var(--kraft)"></i><span><b>Kraft cover</b><span class="muted small">Sidebar</span></span></div><div class="sw"><i style="background:var(--hl)"></i><span><b>Highlighter</b><span class="muted small">Only what goes to Gemini</span></span></div><div class="sw"><i style="background:var(--green)"></i><span><b>Green pen</b><span class="muted small">Money in</span></span></div><div class="sw"><i style="background:var(--red)"></i><span><b>Red pen</b><span class="muted small">Errors and deleting</span></span></div></div></div>
+  <div class="type">
+    <div><span class="r-muted">Anek Latin · sentences, headings, numbers</span><p class="t1">You've spent ₹41,236 so far in November.</p></div>
+    <div><span class="r-muted">Mukta · everything you read and tap</span><p class="t2">Your answer sorts all 6 payments, and future ones. Both faces come from Ek Type, an Indian type foundry.</p></div>
+    <div><span class="r-muted">JetBrains Mono · only UPI IDs and payloads</span><p class="t3">rohanmehta42@okdemo</p></div>
+  </div>
+
+  <h2>Overview, desktop</h2>
+  <p>The dashboard reads top to bottom: what happened, the totals, what needs you, then the detail. No tiles, no donut, no cards inside cards.</p>
+  <p class="cap">Light</p>
+  <div class="frame"><div class="zoom"><div class="app t-light">
+<aside class="cover">
+  <div class="sticker"><div class="wm">hushbook</div><div class="sline"><span>Month</span>November 2026</div><div class="sline"><span>Entries</span>214, from 1 Sep</div></div>
+  <nav class="navs"><a class="nav on"><i data-lucide="notebook-text" class="ic "></i><span>Overview</span></a><a class="nav "><i data-lucide="message-circle-question" class="ic "></i><span>Questions</span><b class="count">9</b></a><a class="nav "><i data-lucide="list" class="ic "></i><span>Entries</span></a><a class="nav "><i data-lucide="message-circle" class="ic "></i><span>Ask</span></a><a class="nav "><i data-lucide="tags" class="ic "></i><span>Categories</span></a><a class="nav "><i data-lucide="shield" class="ic "></i><span>Privacy</span></a></nav>
+  <div class="cover-foot">
+    <button class="btn btn-paper"><i data-lucide="file-up" class="ic "></i>Import statement</button>
+    <p class="cover-note">Sent to Gemini this month: <mark>3 shop names, 2 questions</mark>. No people, no entries.</p>
+  </div>
+</aside>
+<main class="pg">
+  <header class="pg-top">
+    <div class="month"><button class="icon-btn" aria-label="October"><i data-lucide="chevron-left" class="ic "></i></button><h1>November 2026</h1><button class="icon-btn" aria-label="December" disabled><i data-lucide="chevron-right" class="ic "></i></button></div>
+    <span class="ai"><i data-lucide="cpu" class="ic "></i>On-device AI ready</span>
+  </header>
+  <p class="backup"><i data-lucide="hard-drive" class="ic "></i>Saved only in this browser. Last backup: never. <a class="link">Export a backup</a></p>
+  <p class="lead">You've spent <b>₹41,236</b> so far in November, 10% more than October. Rent took <b>₹12,000</b>, and 31 small payments added up to <b>₹3,412</b>.</p>
+  <dl class="totals">
+    <div><dt>In</dt><dd class="in">+₹78,400</dd></div>
+    <div><dt>Out</dt><dd>₹41,236</dd></div>
+    <div><dt>Into savings</dt><dd>₹10,000</dd></div>
+    <div><dt>Left over</dt><dd>₹27,164</dd></div>
+  </dl>
+  <div class="todo"><p><b>9 payments to people need a quick answer.</b> ₹4,300 of November is still unsorted.</p><button class="btn btn-blue">Answer 9 questions</button></div>
+  <div class="cols">
+    <section><h2>Where it went</h2><div class="bar-row "><span class="bar-name">Rent</span><span class="track"><i style="width:100.0%"></i></span><span class="num">₹12,000</span><span class="pct">29%</span></div><div class="bar-row "><span class="bar-name">Food</span><span class="track"><i style="width:74.7%"></i></span><span class="num">₹8,960</span><span class="pct">22%</span></div><div class="bar-row "><span class="bar-name">Shopping</span><span class="track"><i style="width:52.0%"></i></span><span class="num">₹6,240</span><span class="pct">15%</span></div><div class="bar-row unsorted"><span class="bar-name">Not sorted yet <a class="link">Answer</a></span><span class="track"><i style="width:35.8%"></i></span><span class="num">₹4,300</span><span class="pct">10%</span></div><div class="bar-row "><span class="bar-name">Transport</span><span class="track"><i style="width:34.8%"></i></span><span class="num">₹4,180</span><span class="pct">10%</span></div><div class="bar-row "><span class="bar-name">Bills and recharges</span><span class="track"><i style="width:28.8%"></i></span><span class="num">₹3,460</span><span class="pct">8%</span></div><div class="bar-row "><span class="bar-name">Everything else</span><span class="track"><i style="width:17.5%"></i></span><span class="num">₹2,096</span><span class="pct">5%</span></div><h2 class="h2-gap">Month by month</h2><div class="months" role="img" aria-label="Spending per month, June to November"><div class="m "><span class="mbar"><i style="height:81.8%"></i></span><span class="mlab">Jun</span><span class="mval">36.8k</span></div><div class="m "><span class="mbar"><i style="height:89.4%"></i></span><span class="mlab">Jul</span><span class="mval">40.3k</span></div><div class="m "><span class="mbar"><i style="height:86.4%"></i></span><span class="mlab">Aug</span><span class="mval">38.9k</span></div><div class="m "><span class="mbar"><i style="height:86.9%"></i></span><span class="mlab">Sep</span><span class="mval">39.1k</span></div><div class="m "><span class="mbar"><i style="height:83.1%"></i></span><span class="mlab">Oct</span><span class="mval">37.4k</span></div><div class="m now"><span class="mbar"><i style="height:91.6%"></i></span><span class="mlab">Nov</span><span class="mval">41.2k</span></div></div></section>
+    <section><h2>Every month</h2><p class="sub">₹21,968 a month, ₹8,000 of it into SIPs.</p>
+      <ul class="plain"><li><span><span class="pname">Rent to Suresh Kumar</span><span class="meta">around the 1st</span></span><span class="num ">₹12,000</span></li><li><span><span class="pname">Mutual fund SIP</span><span class="meta">10th · savings</span></span><span class="num ">₹5,000</span></li><li><span><span class="pname">Mutual fund SIP</span><span class="meta">15th · savings</span></span><span class="num ">₹3,000</span></li><li><span><span class="pname">UrbanFit Gym</span><span class="meta">3rd</span></span><span class="num ">₹1,500</span></li><li><span><span class="pname">Jio prepaid</span><span class="meta">every 28 days</span></span><span class="num ">₹349</span></li><li><span><span class="pname">Spotify</span><span class="meta">22nd</span></span><span class="num ">₹119</span></li></ul>
+      <h2 class="h2-gap">Small payments</h2><p class="sub">Under ₹200: <b class="num">₹3,412</b> in 31 payments, about ₹110 a day.</p>
+      <ul class="plain"><li><span class="pname">Tea and snacks <span class="meta">14</span></span><span class="num ">₹1,260</span></li><li><span class="pname">Auto rides <span class="meta">9</span></span><span class="num ">₹1,180</span></li><li><span class="pname">Other <span class="meta">8</span></span><span class="num ">₹972</span></li></ul>
+    </section>
+  </div>
+  <section><h2 class="h2-gap">Latest entries</h2>
+    <table class="tbl"><thead><tr><th scope="col">Date</th><th scope="col">Paid to / from</th><th scope="col">Category</th><th scope="col" class="r">Amount</th></tr></thead><tbody>
+    <tr><td class="num muted">27 Nov</td><td>Swiggy</td><td><span class="muted">Food delivery</span></td><td class="r"><span class="num ">₹412</span></td></tr><tr><td class="num muted">27 Nov</td><td>Uber</td><td><span class="muted">Cab and auto</span></td><td class="r"><span class="num ">₹286</span></td></tr><tr><td class="num muted">26 Nov</td><td>Northwind Labs Pvt Ltd</td><td><span class="muted">Salary</span></td><td class="r"><span class="num in">+₹72,000</span></td></tr><tr><td class="num muted">25 Nov</td><td>Rohan Mehta</td><td><a class="link">Who is this?</a></td><td class="r"><span class="num ">₹2,500</span></td></tr><tr><td class="num muted">25 Nov</td><td>ATM withdrawal</td><td><span class="muted">Cash</span></td><td class="r"><span class="num ">₹2,000</span></td></tr><tr><td class="num muted">24 Nov</td><td>Blinkit</td><td><span class="muted">Groceries</span></td><td class="r"><span class="num ">₹638</span></td></tr>
+    </tbody></table>
+  </section>
+  <p class="foot">Spending insights from your own statement, not financial advice.</p>
+</main>
+</div></div></div>
+  <p class="cap" style="margin-top:28px">Dark</p>
+  <div class="frame"><div class="zoom"><div class="app t-dark">
+<aside class="cover">
+  <div class="sticker"><div class="wm">hushbook</div><div class="sline"><span>Month</span>November 2026</div><div class="sline"><span>Entries</span>214, from 1 Sep</div></div>
+  <nav class="navs"><a class="nav on"><i data-lucide="notebook-text" class="ic "></i><span>Overview</span></a><a class="nav "><i data-lucide="message-circle-question" class="ic "></i><span>Questions</span><b class="count">9</b></a><a class="nav "><i data-lucide="list" class="ic "></i><span>Entries</span></a><a class="nav "><i data-lucide="message-circle" class="ic "></i><span>Ask</span></a><a class="nav "><i data-lucide="tags" class="ic "></i><span>Categories</span></a><a class="nav "><i data-lucide="shield" class="ic "></i><span>Privacy</span></a></nav>
+  <div class="cover-foot">
+    <button class="btn btn-paper"><i data-lucide="file-up" class="ic "></i>Import statement</button>
+    <p class="cover-note">Sent to Gemini this month: <mark>3 shop names, 2 questions</mark>. No people, no entries.</p>
+  </div>
+</aside>
+<main class="pg">
+  <header class="pg-top">
+    <div class="month"><button class="icon-btn" aria-label="October"><i data-lucide="chevron-left" class="ic "></i></button><h1>November 2026</h1><button class="icon-btn" aria-label="December" disabled><i data-lucide="chevron-right" class="ic "></i></button></div>
+    <span class="ai"><i data-lucide="cpu" class="ic "></i>On-device AI ready</span>
+  </header>
+  <p class="backup"><i data-lucide="hard-drive" class="ic "></i>Saved only in this browser. Last backup: never. <a class="link">Export a backup</a></p>
+  <p class="lead">You've spent <b>₹41,236</b> so far in November, 10% more than October. Rent took <b>₹12,000</b>, and 31 small payments added up to <b>₹3,412</b>.</p>
+  <dl class="totals">
+    <div><dt>In</dt><dd class="in">+₹78,400</dd></div>
+    <div><dt>Out</dt><dd>₹41,236</dd></div>
+    <div><dt>Into savings</dt><dd>₹10,000</dd></div>
+    <div><dt>Left over</dt><dd>₹27,164</dd></div>
+  </dl>
+  <div class="todo"><p><b>9 payments to people need a quick answer.</b> ₹4,300 of November is still unsorted.</p><button class="btn btn-blue">Answer 9 questions</button></div>
+  <div class="cols">
+    <section><h2>Where it went</h2><div class="bar-row "><span class="bar-name">Rent</span><span class="track"><i style="width:100.0%"></i></span><span class="num">₹12,000</span><span class="pct">29%</span></div><div class="bar-row "><span class="bar-name">Food</span><span class="track"><i style="width:74.7%"></i></span><span class="num">₹8,960</span><span class="pct">22%</span></div><div class="bar-row "><span class="bar-name">Shopping</span><span class="track"><i style="width:52.0%"></i></span><span class="num">₹6,240</span><span class="pct">15%</span></div><div class="bar-row unsorted"><span class="bar-name">Not sorted yet <a class="link">Answer</a></span><span class="track"><i style="width:35.8%"></i></span><span class="num">₹4,300</span><span class="pct">10%</span></div><div class="bar-row "><span class="bar-name">Transport</span><span class="track"><i style="width:34.8%"></i></span><span class="num">₹4,180</span><span class="pct">10%</span></div><div class="bar-row "><span class="bar-name">Bills and recharges</span><span class="track"><i style="width:28.8%"></i></span><span class="num">₹3,460</span><span class="pct">8%</span></div><div class="bar-row "><span class="bar-name">Everything else</span><span class="track"><i style="width:17.5%"></i></span><span class="num">₹2,096</span><span class="pct">5%</span></div><h2 class="h2-gap">Month by month</h2><div class="months" role="img" aria-label="Spending per month, June to November"><div class="m "><span class="mbar"><i style="height:81.8%"></i></span><span class="mlab">Jun</span><span class="mval">36.8k</span></div><div class="m "><span class="mbar"><i style="height:89.4%"></i></span><span class="mlab">Jul</span><span class="mval">40.3k</span></div><div class="m "><span class="mbar"><i style="height:86.4%"></i></span><span class="mlab">Aug</span><span class="mval">38.9k</span></div><div class="m "><span class="mbar"><i style="height:86.9%"></i></span><span class="mlab">Sep</span><span class="mval">39.1k</span></div><div class="m "><span class="mbar"><i style="height:83.1%"></i></span><span class="mlab">Oct</span><span class="mval">37.4k</span></div><div class="m now"><span class="mbar"><i style="height:91.6%"></i></span><span class="mlab">Nov</span><span class="mval">41.2k</span></div></div></section>
+    <section><h2>Every month</h2><p class="sub">₹21,968 a month, ₹8,000 of it into SIPs.</p>
+      <ul class="plain"><li><span><span class="pname">Rent to Suresh Kumar</span><span class="meta">around the 1st</span></span><span class="num ">₹12,000</span></li><li><span><span class="pname">Mutual fund SIP</span><span class="meta">10th · savings</span></span><span class="num ">₹5,000</span></li><li><span><span class="pname">Mutual fund SIP</span><span class="meta">15th · savings</span></span><span class="num ">₹3,000</span></li><li><span><span class="pname">UrbanFit Gym</span><span class="meta">3rd</span></span><span class="num ">₹1,500</span></li><li><span><span class="pname">Jio prepaid</span><span class="meta">every 28 days</span></span><span class="num ">₹349</span></li><li><span><span class="pname">Spotify</span><span class="meta">22nd</span></span><span class="num ">₹119</span></li></ul>
+      <h2 class="h2-gap">Small payments</h2><p class="sub">Under ₹200: <b class="num">₹3,412</b> in 31 payments, about ₹110 a day.</p>
+      <ul class="plain"><li><span class="pname">Tea and snacks <span class="meta">14</span></span><span class="num ">₹1,260</span></li><li><span class="pname">Auto rides <span class="meta">9</span></span><span class="num ">₹1,180</span></li><li><span class="pname">Other <span class="meta">8</span></span><span class="num ">₹972</span></li></ul>
+    </section>
+  </div>
+  <section><h2 class="h2-gap">Latest entries</h2>
+    <table class="tbl"><thead><tr><th scope="col">Date</th><th scope="col">Paid to / from</th><th scope="col">Category</th><th scope="col" class="r">Amount</th></tr></thead><tbody>
+    <tr><td class="num muted">27 Nov</td><td>Swiggy</td><td><span class="muted">Food delivery</span></td><td class="r"><span class="num ">₹412</span></td></tr><tr><td class="num muted">27 Nov</td><td>Uber</td><td><span class="muted">Cab and auto</span></td><td class="r"><span class="num ">₹286</span></td></tr><tr><td class="num muted">26 Nov</td><td>Northwind Labs Pvt Ltd</td><td><span class="muted">Salary</span></td><td class="r"><span class="num in">+₹72,000</span></td></tr><tr><td class="num muted">25 Nov</td><td>Rohan Mehta</td><td><a class="link">Who is this?</a></td><td class="r"><span class="num ">₹2,500</span></td></tr><tr><td class="num muted">25 Nov</td><td>ATM withdrawal</td><td><span class="muted">Cash</span></td><td class="r"><span class="num ">₹2,000</span></td></tr><tr><td class="num muted">24 Nov</td><td>Blinkit</td><td><span class="muted">Groceries</span></td><td class="r"><span class="num ">₹638</span></td></tr>
+    </tbody></table>
+  </section>
+  <p class="foot">Spending insights from your own statement, not financial advice.</p>
+</main>
+</div></div></div>
+
+  <h2>Phone: a question, and Ask's two steps</h2>
+  <p>Answers are a plain list you can tap with a thumb. In Ask, the highlighter shows exactly what goes, first the question and then the two totals.</p>
+  <p class="cap">Light</p>
+  <div class="phones"><div class="phone t-light"><header class="ph-top"><span class="ph-mark"></span><h1>Questions</h1><span class="muted small">4 of 12</span></header>
+<div class="ph-body">
+  <div class="progress" aria-label="3 of 12 answered"><i style="width:25%"></i></div>
+  <h2 class="q">Who is Rohan Mehta to you?</h2>
+  <p class="mono muted">rohanmehta42@okdemo</p>
+  <p>You paid Rohan <b>6 times</b>, <b class="num">₹14,200</b> in all, between 2 Aug and 28 Oct.</p>
+  <ul class="entries"><li><span class="num muted">28 Oct</span><span class="num">₹2,500</span><span class="muted">dinner split</span></li><li><span class="num muted">14 Oct</span><span class="num">₹1,200</span><span class="muted">cab</span></li><li><span class="num muted">2 Oct</span><span class="num">₹3,000</span><span class="muted">trip advance</span></li></ul>
+  <a class="link small">See all 6 payments</a>
+  <p class="pattern"><i data-lucide="lightbulb" class="ic "></i><span>Small amounts every couple of weeks, with notes like “dinner split”. Maybe a friend?</span></p>
+  <div class="choices" role="radiogroup" aria-label="Who is Rohan Mehta to you?">
+    <button class="choice sel" role="radio" aria-checked="true"><i class="dot"></i>Friend</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Family</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Rent or landlord</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Shop or service</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Another account of mine</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Something else…</button>
+  </div>
+  <div class="q-foot"><span class="muted small">Your answer sorts all 6 payments, and future ones.</span><button class="btn btn-ghost btn-sm">Skip</button></div>
+  <p class="stay small"><i data-lucide="lock" class="ic "></i>People stay on this device. Names are never sent to Gemini.</p>
+</div><nav class="tabs"><a class="tab "><i data-lucide="notebook-text" class="ic "></i><span>Overview</span></a><a class="tab on"><i data-lucide="message-circle-question" class="ic "></i><span>Questions</span><b class="count">9</b></a><a class="tab "><i data-lucide="list" class="ic "></i><span>Entries</span></a><a class="tab "><i data-lucide="message-circle" class="ic "></i><span>Ask</span></a><a class="tab "><i data-lucide="menu" class="ic "></i><span>More</span></a></nav></div><div class="phone t-light"><header class="ph-top"><span class="ph-mark"></span><h1>Ask</h1></header>
+<div class="ph-body ask-body">
+  <div class="msg bot"><p>Ask about your spending. Your entries stay here; Gemini only sees your question and the few totals you approve.</p></div>
+  <div class="msg me"><p>How much did I spend on food in October?</p><span class="sent small"><i data-lucide="arrow-up-right" class="ic "></i>Sent to Gemini with 1 total you approved</span></div>
+  <div class="msg bot"><p>₹13,860. Food delivery was about half of it, ₹6,840.</p></div>
+  <div class="sheet">
+    <h2 class="sheet-title">Send this question to Gemini?</h2>
+    <p class="sendtext"><mark>Did I spend more on cabs this month than last?</mark></p>
+    <p class="small muted">Only these words go. If Gemini needs totals to answer, you'll see them next and choose again.</p>
+    <label class="check"><input type="checkbox"> Send my questions without asking</label>
+    <div class="row2"><button class="btn btn-blue">Send question</button><button class="btn btn-line">Edit</button></div>
+    <p class="stay small"><i data-lucide="lock" class="ic "></i>Your 214 entries stay on this device.</p>
+  </div>
+</div><nav class="tabs"><a class="tab "><i data-lucide="notebook-text" class="ic "></i><span>Overview</span></a><a class="tab "><i data-lucide="message-circle-question" class="ic "></i><span>Questions</span><b class="count">9</b></a><a class="tab "><i data-lucide="list" class="ic "></i><span>Entries</span></a><a class="tab on"><i data-lucide="message-circle" class="ic "></i><span>Ask</span></a><a class="tab "><i data-lucide="menu" class="ic "></i><span>More</span></a></nav></div><div class="phone t-light"><header class="ph-top"><span class="ph-mark"></span><h1>Ask</h1></header>
+<div class="ph-body ask-body">
+  <div class="msg me"><p>Did I spend more on cabs this month than last?</p><span class="sent small"><i data-lucide="arrow-up-right" class="ic "></i>Sent to Gemini</span></div>
+  <div class="sheet">
+    <h2 class="sheet-title">Gemini asked for 2 totals</h2>
+    <label class="check hl-item"><input type="checkbox" checked> <span><mark>Cab and auto, October: ₹3,250</mark></span></label>
+    <label class="check hl-item"><input type="checkbox" checked> <span><mark>Cab and auto, November: ₹4,180</mark></span></label>
+    <p class="small muted">Stays here: each ride, its date, and who you paid.</p>
+    <div class="row2"><button class="btn btn-blue">Send 2 totals</button><button class="btn btn-line">Don't send</button></div>
+    <p class="small muted">Without them, Gemini answers without your numbers.</p>
+  </div>
+</div><nav class="tabs"><a class="tab "><i data-lucide="notebook-text" class="ic "></i><span>Overview</span></a><a class="tab "><i data-lucide="message-circle-question" class="ic "></i><span>Questions</span><b class="count">9</b></a><a class="tab "><i data-lucide="list" class="ic "></i><span>Entries</span></a><a class="tab on"><i data-lucide="message-circle" class="ic "></i><span>Ask</span></a><a class="tab "><i data-lucide="menu" class="ic "></i><span>More</span></a></nav></div></div>
+  <p class="cap">Dark</p>
+  <div class="phones"><div class="phone t-dark"><header class="ph-top"><span class="ph-mark"></span><h1>Questions</h1><span class="muted small">4 of 12</span></header>
+<div class="ph-body">
+  <div class="progress" aria-label="3 of 12 answered"><i style="width:25%"></i></div>
+  <h2 class="q">Who is Rohan Mehta to you?</h2>
+  <p class="mono muted">rohanmehta42@okdemo</p>
+  <p>You paid Rohan <b>6 times</b>, <b class="num">₹14,200</b> in all, between 2 Aug and 28 Oct.</p>
+  <ul class="entries"><li><span class="num muted">28 Oct</span><span class="num">₹2,500</span><span class="muted">dinner split</span></li><li><span class="num muted">14 Oct</span><span class="num">₹1,200</span><span class="muted">cab</span></li><li><span class="num muted">2 Oct</span><span class="num">₹3,000</span><span class="muted">trip advance</span></li></ul>
+  <a class="link small">See all 6 payments</a>
+  <p class="pattern"><i data-lucide="lightbulb" class="ic "></i><span>Small amounts every couple of weeks, with notes like “dinner split”. Maybe a friend?</span></p>
+  <div class="choices" role="radiogroup" aria-label="Who is Rohan Mehta to you?">
+    <button class="choice sel" role="radio" aria-checked="true"><i class="dot"></i>Friend</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Family</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Rent or landlord</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Shop or service</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Another account of mine</button><button class="choice " role="radio" aria-checked="false"><i class="dot"></i>Something else…</button>
+  </div>
+  <div class="q-foot"><span class="muted small">Your answer sorts all 6 payments, and future ones.</span><button class="btn btn-ghost btn-sm">Skip</button></div>
+  <p class="stay small"><i data-lucide="lock" class="ic "></i>People stay on this device. Names are never sent to Gemini.</p>
+</div><nav class="tabs"><a class="tab "><i data-lucide="notebook-text" class="ic "></i><span>Overview</span></a><a class="tab on"><i data-lucide="message-circle-question" class="ic "></i><span>Questions</span><b class="count">9</b></a><a class="tab "><i data-lucide="list" class="ic "></i><span>Entries</span></a><a class="tab "><i data-lucide="message-circle" class="ic "></i><span>Ask</span></a><a class="tab "><i data-lucide="menu" class="ic "></i><span>More</span></a></nav></div><div class="phone t-dark"><header class="ph-top"><span class="ph-mark"></span><h1>Ask</h1></header>
+<div class="ph-body ask-body">
+  <div class="msg bot"><p>Ask about your spending. Your entries stay here; Gemini only sees your question and the few totals you approve.</p></div>
+  <div class="msg me"><p>How much did I spend on food in October?</p><span class="sent small"><i data-lucide="arrow-up-right" class="ic "></i>Sent to Gemini with 1 total you approved</span></div>
+  <div class="msg bot"><p>₹13,860. Food delivery was about half of it, ₹6,840.</p></div>
+  <div class="sheet">
+    <h2 class="sheet-title">Send this question to Gemini?</h2>
+    <p class="sendtext"><mark>Did I spend more on cabs this month than last?</mark></p>
+    <p class="small muted">Only these words go. If Gemini needs totals to answer, you'll see them next and choose again.</p>
+    <label class="check"><input type="checkbox"> Send my questions without asking</label>
+    <div class="row2"><button class="btn btn-blue">Send question</button><button class="btn btn-line">Edit</button></div>
+    <p class="stay small"><i data-lucide="lock" class="ic "></i>Your 214 entries stay on this device.</p>
+  </div>
+</div><nav class="tabs"><a class="tab "><i data-lucide="notebook-text" class="ic "></i><span>Overview</span></a><a class="tab "><i data-lucide="message-circle-question" class="ic "></i><span>Questions</span><b class="count">9</b></a><a class="tab "><i data-lucide="list" class="ic "></i><span>Entries</span></a><a class="tab on"><i data-lucide="message-circle" class="ic "></i><span>Ask</span></a><a class="tab "><i data-lucide="menu" class="ic "></i><span>More</span></a></nav></div><div class="phone t-dark"><header class="ph-top"><span class="ph-mark"></span><h1>Ask</h1></header>
+<div class="ph-body ask-body">
+  <div class="msg me"><p>Did I spend more on cabs this month than last?</p><span class="sent small"><i data-lucide="arrow-up-right" class="ic "></i>Sent to Gemini</span></div>
+  <div class="sheet">
+    <h2 class="sheet-title">Gemini asked for 2 totals</h2>
+    <label class="check hl-item"><input type="checkbox" checked> <span><mark>Cab and auto, October: ₹3,250</mark></span></label>
+    <label class="check hl-item"><input type="checkbox" checked> <span><mark>Cab and auto, November: ₹4,180</mark></span></label>
+    <p class="small muted">Stays here: each ride, its date, and who you paid.</p>
+    <div class="row2"><button class="btn btn-blue">Send 2 totals</button><button class="btn btn-line">Don't send</button></div>
+    <p class="small muted">Without them, Gemini answers without your numbers.</p>
+  </div>
+</div><nav class="tabs"><a class="tab "><i data-lucide="notebook-text" class="ic "></i><span>Overview</span></a><a class="tab "><i data-lucide="message-circle-question" class="ic "></i><span>Questions</span><b class="count">9</b></a><a class="tab "><i data-lucide="list" class="ic "></i><span>Entries</span></a><a class="tab on"><i data-lucide="message-circle" class="ic "></i><span>Ask</span></a><a class="tab "><i data-lucide="menu" class="ic "></i><span>More</span></a></nav></div></div>
+
+  <h2>Removed from v1</h2>
+  <p>The patterns the critique flagged as template or AI-default.</p>
+  <ul class="gone">
+    <li>Mint-tinted greys and the green-black dark theme</li>
+    <li>Four equal stat tiles and the rainbow donut</li>
+    <li>Small uppercase labels above headings</li>
+    <li>Icons inside tinted circles on every row</li>
+    <li>A coloured chip on every transaction</li>
+    <li>Cards inside cards, and dashed borders as decoration</li>
+    <li>The pulsing status dot</li>
+    <li>Amber used for anything except "sent to Gemini"</li>
+  </ul>
+  <p class="r-muted" style="margin-top:20px">Logo: on hold, as agreed. The sidebar label shows the plain wordmark for now.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+(function () {
+  try { lucide.createIcons(); } catch (e) {}
+  function fit() { document.querySelectorAll('.frame').forEach(function (f) { var z = f.querySelector('.zoom'); if (f.clientWidth) z.style.zoom = Math.min(1, f.clientWidth / 1280); }); }
+  var btn = document.getElementById('theme-btn');
+  function isDark() { var t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  function label() { btn.textContent = isDark() ? 'Light page' : 'Dark page'; }
+  btn.addEventListener('click', function () { document.documentElement.dataset.theme = isDark() ? 'light' : 'dark'; label(); });
+  label(); fit(); window.addEventListener('resize', fit);
+})();
+</script>

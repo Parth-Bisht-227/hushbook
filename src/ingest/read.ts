@@ -1,0 +1,73 @@
+// Reads a statement file in the browser (no upload): CSV → PapaParse, XLS/XLSX → SheetJS,
+// PDF → pdf.js text positions. Each library is loaded only when that file type is picked.
+import { pdfItemsToRows, type PdfItem } from './pdfLayout'
+import { findHeader, tableToTxns, type TableResult } from './table'
+
+export type StatementFormat = 'csv' | 'xlsx' | 'pdf'
+export type ReadResult = TableResult & { format: StatementFormat }
+
+export class PasswordNeededError extends Error {
+  wrongPassword: boolean
+  constructor(wrongPassword: boolean) {
+    super(wrongPassword ? 'Wrong password for this PDF.' : 'This PDF is password-protected.')
+    this.wrongPassword = wrongPassword
+  }
+}
+
+export function formatOf(file: File): StatementFormat {
+  const name = file.name.toLowerCase()
+  if (name.endsWith('.pdf') || file.type === 'application/pdf') return 'pdf'
+  if (/\.(xlsx|xls|ods)$/.test(name)) return 'xlsx'
+  return 'csv'
+}
+
+async function readCsv(file: File): Promise<string[][]> {
+  const Papa = (await import('papaparse')).default
+  const result = Papa.parse<string[]>(await file.text(), { skipEmptyLines: 'greedy' })
+  return result.data
+}
+
+async function readXlsx(file: File): Promise<string[][]> {
+  const XLSX = await import('xlsx')
+  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' })
+  const sheets = wb.SheetNames.map((n) =>
+    XLSX.utils.sheet_to_json<string[]>(wb.Sheets[n], { header: 1, raw: false, defval: '', dateNF: 'dd/mm/yyyy' }),
+  )
+  return sheets.find((rows) => findHeader(rows)) ?? sheets[0] ?? []
+}
+
+export async function pdfToItems(data: ArrayBuffer, password?: string): Promise<PdfItem[][]> {
+  const pdfjs = await import('pdfjs-dist')
+  const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url')
+  pdfjs.GlobalWorkerOptions.workerSrc = worker.default
+  const task = pdfjs.getDocument({ data: new Uint8Array(data), password })
+  let doc
+  try {
+    doc = await task.promise
+  } catch (e) {
+    if ((e as { name?: string }).name === 'PasswordException') throw new PasswordNeededError(!!password)
+    throw e
+  }
+  const pages: PdfItem[][] = []
+  for (let n = 1; n <= doc.numPages; n++) {
+    const content = await (await doc.getPage(n)).getTextContent()
+    pages.push(
+      content.items.flatMap((it) =>
+        'str' in it ? [{ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width }] : [],
+      ),
+    )
+  }
+  await task.destroy()
+  return pages
+}
+
+export async function readStatement(file: File, password?: string): Promise<ReadResult> {
+  const format = formatOf(file)
+  const rows =
+    format === 'pdf'
+      ? pdfItemsToRows(await pdfToItems(await file.arrayBuffer(), password))
+      : format === 'xlsx'
+        ? await readXlsx(file)
+        : await readCsv(file)
+  return { ...tableToTxns(rows), format }
+}
