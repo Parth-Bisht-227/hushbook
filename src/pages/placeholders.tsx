@@ -1,11 +1,6 @@
-// Screens still to build (Phases B–E). Each already sits in the real shell with the right header chip.
+// Screens still to build (Phases D–E). Each already sits in the real shell with the right header chip.
 import { ComingSoon, Page } from '@/components/layout/Page'
 
-export const OverviewPage = () => (
-  <Page title="Overview">
-    <ComingSoon what="Overview" />
-  </Page>
-)
 export const EntriesPage = () => (
   <Page title="Entries" chip="local">
     <ComingSoon what="Entries" />

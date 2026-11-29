@@ -15,7 +15,11 @@ const SAFE = new Set(
     'date txn tran trans transaction value posting dt narration description particulars remarks details ref no number ' +
     'chq cheque instrument id withdrawal withdrawals deposit deposits debit credit dr cr amt amount inr rs balance ' +
     'closing opening running available type sl sr s serial page of statement account summary total brought forward ' +
-    'carried b/f c/f mode branch code ifsc'
+    'carried b/f c/f mode branch code ifsc ' +
+    // UPI-app history words (Paytm / PhonePe / GPay): generic, never personal
+    'money sent to received from paid by on via upi ref tag tags note notes bank a/c ac linked self transfer ' +
+    'debited credited time details payment successful failed pending order wallet passbook period ' +
+    'automatic recurring setup set up for mandate autopay of and at cashback refund added your'
   ).split(' '),
 )
 const mask = (s: string) =>

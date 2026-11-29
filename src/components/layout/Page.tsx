@@ -5,12 +5,17 @@ import { cn } from '@/lib/utils'
 
 export function Page({
   title,
+  titleBefore,
+  titleAfter,
   chip = 'ai',
   actions,
   children,
   className,
 }: {
   title: ReactNode
+  /** e.g. previous / next month buttons beside the title */
+  titleBefore?: ReactNode
+  titleAfter?: ReactNode
   chip?: ChipKind | null
   actions?: ReactNode
   children?: ReactNode
@@ -18,9 +23,11 @@ export function Page({
 }) {
   return (
     <main className={cn('flex min-w-0 flex-1 flex-col gap-4 px-4 pt-4 pb-5 md:gap-[22px] md:px-10 md:pt-[26px] md:pb-10', className)}>
-      <header className="flex items-center justify-between gap-3">
+      <header className="@container/page flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-1.5 md:gap-2.5">
+          {titleBefore}
           <h1 className="m-0 truncate font-display text-[21px] leading-tight font-semibold md:text-[28px]">{title}</h1>
+          {titleAfter}
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {actions}

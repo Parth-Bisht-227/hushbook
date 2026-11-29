@@ -120,7 +120,12 @@ function hintSentence(card: QuestionCard, cats: Category[]): string | null {
     parts.push(
       `The UPI ${notes.length > 1 ? "notes say" : "note says"} ${notes.join(" and ")}.`,
     );
-  if (hintName) parts.push(`Looks like ${hintName}.`);
+  if (hintName)
+    parts.push(
+      card.hintBy === "nano"
+        ? `Gemini Nano thinks this looks like ${hintName}.`
+        : `Looks like ${hintName}.`,
+    );
   return parts.length ? parts.join(" ") : null;
 }
 
@@ -189,7 +194,12 @@ function CategorySelect({
           }
           value={name}
           onChange={(e) => setName(e.target.value)}
-          onKeyDown={(e) => e.key === "Escape" && setMaking(false)}
+          onKeyDown={(e) => {
+            if (e.key !== "Escape") return;
+            e.preventDefault();
+            setMaking(false);
+            setName("");
+          }}
           className={cn(field, "min-w-0 flex-1")}
         />
         <Button
@@ -199,6 +209,18 @@ function CategorySelect({
           disabled={!name.trim()}
         >
           Add
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          className="h-10"
+          onClick={() => {
+            setMaking(false);
+            setName("");
+          }}
+        >
+          Cancel
         </Button>
       </form>
     );
@@ -388,8 +410,8 @@ function QuestionCardView({
                         : "text-muted-foreground",
                     )}
                   >
-                    {suggested && o.sub !== "suggested"
-                      ? `suggested${o.sub ? ` · ${o.sub}` : ""}`
+                    {suggested
+                      ? `${card.hintBy === "nano" ? "Gemini Nano's guess" : "suggested"}${o.sub && o.sub !== "suggested" ? ` · ${o.sub}` : ""}`
                       : o.sub}
                   </small>
                 )}
@@ -483,7 +505,7 @@ function ListView({
                   ? `Suggested: ${cats.find((x) => x.id === c.hint)?.name ?? c.hint}`
                   : "Choose a category"
               }
-              className="min-w-0 flex-1 @[600px]:w-52 @[600px]:flex-none"
+              className="min-w-0 flex-1 @[600px]:w-60 @[600px]:flex-none"
             />
             {c.hint && (
               <Button

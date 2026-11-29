@@ -8,8 +8,8 @@
   ],
   "currency": "INR",
   "openingBalance": 42186.5,
-  "closingBalance": 29529.6,
-  "count": 276
+  "closingBalance": 16689.6,
+  "count": 307
  },
  "transactions": [
   {
@@ -461,9 +461,47 @@
   {
    "i": 12,
    "date": "2026-08-04",
+   "amount": 720,
+   "direction": "debit",
+   "balance": 73469.5,
+   "suggestedCategory": "Groceries",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000144203/DR/ANNAI RICE TRADERS/PYTM/paytmqr0000demo22@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000144203",
+     "counterpartyName": "ANNAI RICE TRADERS",
+     "vpa": "paytmqr0000demo22@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-ANNAI RICE TRADERS-paytmqr0000demo22@paytm-PYTM0000000-621000144203-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000144203",
+     "counterpartyName": "ANNAI RICE TRADERS",
+     "vpa": "paytmqr0000demo22@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 13,
+   "date": "2026-08-04",
    "amount": 2500,
    "direction": "debit",
-   "balance": 71689.5,
+   "balance": 70969.5,
    "suggestedCategory": "Household Help",
    "suggestedType": "expense",
    "tags": [
@@ -497,11 +535,11 @@
    }
   },
   {
-   "i": 13,
+   "i": 14,
    "date": "2026-08-05",
    "amount": 5000,
    "direction": "debit",
-   "balance": 66689.5,
+   "balance": 65969.5,
    "suggestedCategory": "Investments",
    "suggestedType": "savings",
    "tags": [
@@ -536,11 +574,11 @@
    }
   },
   {
-   "i": 14,
+   "i": 15,
    "date": "2026-08-05",
    "amount": 810,
    "direction": "credit",
-   "balance": 67499.5,
+   "balance": 66779.5,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -572,11 +610,11 @@
    }
   },
   {
-   "i": 15,
+   "i": 16,
    "date": "2026-08-05",
    "amount": 15,
    "direction": "debit",
-   "balance": 67484.5,
+   "balance": 66764.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -610,11 +648,11 @@
    }
   },
   {
-   "i": 16,
+   "i": 17,
    "date": "2026-08-06",
    "amount": 349,
    "direction": "debit",
-   "balance": 67135.5,
+   "balance": 66415.5,
    "suggestedCategory": "Mobile & Internet",
    "suggestedType": "expense",
    "tags": [
@@ -648,11 +686,11 @@
    }
   },
   {
-   "i": 17,
+   "i": 18,
    "date": "2026-08-06",
    "amount": 101,
    "direction": "debit",
-   "balance": 67034.5,
+   "balance": 66314.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -684,11 +722,11 @@
    }
   },
   {
-   "i": 18,
+   "i": 19,
    "date": "2026-08-06",
    "amount": 35,
    "direction": "debit",
-   "balance": 66999.5,
+   "balance": 66279.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -722,11 +760,11 @@
    }
   },
   {
-   "i": 19,
+   "i": 20,
    "date": "2026-08-06",
    "amount": 218,
    "direction": "debit",
-   "balance": 66781.5,
+   "balance": 66061.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -758,11 +796,11 @@
    }
   },
   {
-   "i": 20,
+   "i": 21,
    "date": "2026-08-06",
    "amount": 44,
    "direction": "debit",
-   "balance": 66737.5,
+   "balance": 66017.5,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -794,11 +832,49 @@
    }
   },
   {
-   "i": 21,
+   "i": 22,
+   "date": "2026-08-06",
+   "amount": 800,
+   "direction": "debit",
+   "balance": 65217.5,
+   "suggestedCategory": "Education",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000153220/DR/VIDYA COACHING/SBIN/q900000208@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000153220",
+     "counterpartyName": "VIDYA COACHING",
+     "vpa": "q900000208@ybl",
+     "bankCode": "SBIN",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-VIDYA COACHING-q900000208@ybl-SBIN0000000-621000153220-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000153220",
+     "counterpartyName": "VIDYA COACHING",
+     "vpa": "q900000208@ybl",
+     "bankCode": "SBIN",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 23,
    "date": "2026-08-06",
    "amount": 140,
    "direction": "debit",
-   "balance": 66597.5,
+   "balance": 65077.5,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [
@@ -832,11 +908,11 @@
    }
   },
   {
-   "i": 22,
+   "i": 24,
    "date": "2026-08-07",
    "amount": 3245,
    "direction": "debit",
-   "balance": 63352.5,
+   "balance": 61832.5,
    "suggestedCategory": "Loan EMI",
    "suggestedType": "expense",
    "tags": [
@@ -871,11 +947,11 @@
    }
   },
   {
-   "i": 23,
+   "i": 25,
    "date": "2026-08-07",
    "amount": 320,
    "direction": "credit",
-   "balance": 63672.5,
+   "balance": 62152.5,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -907,11 +983,49 @@
    }
   },
   {
-   "i": 24,
+   "i": 26,
+   "date": "2026-08-07",
+   "amount": 130,
+   "direction": "debit",
+   "balance": 62022.5,
+   "suggestedCategory": "Food & Dining",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000138698/DR/SUNRISE IDLI HOUSE/IOBA/q900000201@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000138698",
+     "counterpartyName": "SUNRISE IDLI HOUSE",
+     "vpa": "q900000201@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SUNRISE IDLI HOUSE-q900000201@ybl-IOBA0000000-621000138698-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000138698",
+     "counterpartyName": "SUNRISE IDLI HOUSE",
+     "vpa": "q900000201@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 27,
    "date": "2026-08-08",
    "amount": 75,
    "direction": "debit",
-   "balance": 63597.5,
+   "balance": 61947.5,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -943,11 +1057,11 @@
    }
   },
   {
-   "i": 25,
+   "i": 28,
    "date": "2026-08-08",
    "amount": 30,
    "direction": "debit",
-   "balance": 63567.5,
+   "balance": 61917.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -981,11 +1095,11 @@
    }
   },
   {
-   "i": 26,
+   "i": 29,
    "date": "2026-08-08",
    "amount": 199,
    "direction": "debit",
-   "balance": 63368.5,
+   "balance": 61718.5,
    "suggestedCategory": "Entertainment",
    "suggestedType": "expense",
    "tags": [
@@ -1020,11 +1134,11 @@
    }
   },
   {
-   "i": 27,
+   "i": 30,
    "date": "2026-08-09",
    "amount": 20,
    "direction": "debit",
-   "balance": 63348.5,
+   "balance": 61698.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -1058,11 +1172,11 @@
    }
   },
   {
-   "i": 28,
+   "i": 31,
    "date": "2026-08-09",
    "amount": 281,
    "direction": "debit",
-   "balance": 63067.5,
+   "balance": 61417.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -1094,11 +1208,49 @@
    }
   },
   {
-   "i": 29,
+   "i": 32,
+   "date": "2026-08-09",
+   "amount": 510,
+   "direction": "debit",
+   "balance": 60907.5,
+   "suggestedCategory": "Groceries",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000142831/DR/GREEN LEAF ORGANICS/YESB/q900000202@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000142831",
+     "counterpartyName": "GREEN LEAF ORGANICS",
+     "vpa": "q900000202@ybl",
+     "bankCode": "YESB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-GREEN LEAF ORGANICS-q900000202@ybl-YESB0000000-621000142831-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000142831",
+     "counterpartyName": "GREEN LEAF ORGANICS",
+     "vpa": "q900000202@ybl",
+     "bankCode": "YESB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 33,
    "date": "2026-08-09",
    "amount": 5000,
    "direction": "debit",
-   "balance": 58067.5,
+   "balance": 55907.5,
    "suggestedCategory": "Self Transfer",
    "suggestedType": "transfer",
    "tags": [
@@ -1132,11 +1284,49 @@
    }
   },
   {
-   "i": 30,
+   "i": 34,
+   "date": "2026-08-10",
+   "amount": 80,
+   "direction": "debit",
+   "balance": 55827.5,
+   "suggestedCategory": "Utilities",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000144697/DR/AQUA WATER SUPPLY/IOBA/q900000203@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000144697",
+     "counterpartyName": "AQUA WATER SUPPLY",
+     "vpa": "q900000203@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-AQUA WATER SUPPLY-q900000203@ybl-IOBA0000000-621000144697-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000144697",
+     "counterpartyName": "AQUA WATER SUPPLY",
+     "vpa": "q900000203@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 35,
    "date": "2026-08-10",
    "amount": 81,
    "direction": "debit",
-   "balance": 57986.5,
+   "balance": 55746.5,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -1168,11 +1358,11 @@
    }
   },
   {
-   "i": 31,
+   "i": 36,
    "date": "2026-08-11",
    "amount": 600,
    "direction": "debit",
-   "balance": 57386.5,
+   "balance": 55146.5,
    "suggestedCategory": "Fuel",
    "suggestedType": "expense",
    "tags": [],
@@ -1204,11 +1394,11 @@
    }
   },
   {
-   "i": 32,
+   "i": 37,
    "date": "2026-08-11",
    "amount": 112,
    "direction": "debit",
-   "balance": 57274.5,
+   "balance": 55034.5,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -1240,11 +1430,11 @@
    }
   },
   {
-   "i": 33,
+   "i": 38,
    "date": "2026-08-11",
    "amount": 119,
    "direction": "debit",
-   "balance": 57155.5,
+   "balance": 54915.5,
    "suggestedCategory": "Entertainment",
    "suggestedType": "expense",
    "tags": [
@@ -1279,11 +1469,11 @@
    }
   },
   {
-   "i": 34,
+   "i": 39,
    "date": "2026-08-12",
    "amount": 110,
    "direction": "debit",
-   "balance": 57045.5,
+   "balance": 54805.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -1315,11 +1505,11 @@
    }
   },
   {
-   "i": 35,
+   "i": 40,
    "date": "2026-08-12",
    "amount": 707,
    "direction": "debit",
-   "balance": 56338.5,
+   "balance": 54098.5,
    "suggestedCategory": "Mobile & Internet",
    "suggestedType": "expense",
    "tags": [
@@ -1353,11 +1543,11 @@
    }
   },
   {
-   "i": 36,
+   "i": 41,
    "date": "2026-08-12",
    "amount": 35,
    "direction": "debit",
-   "balance": 56303.5,
+   "balance": 54063.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -1391,11 +1581,11 @@
    }
   },
   {
-   "i": 37,
+   "i": 42,
    "date": "2026-08-12",
    "amount": 472,
    "direction": "debit",
-   "balance": 55831.5,
+   "balance": 53591.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -1427,11 +1617,11 @@
    }
   },
   {
-   "i": 38,
+   "i": 43,
    "date": "2026-08-12",
    "amount": 115,
    "direction": "debit",
-   "balance": 55716.5,
+   "balance": 53476.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -1463,11 +1653,11 @@
    }
   },
   {
-   "i": 39,
+   "i": 44,
    "date": "2026-08-12",
    "amount": 229,
    "direction": "debit",
-   "balance": 55487.5,
+   "balance": 53247.5,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -1499,11 +1689,11 @@
    }
   },
   {
-   "i": 40,
+   "i": 45,
    "date": "2026-08-13",
    "amount": 127,
    "direction": "debit",
-   "balance": 55360.5,
+   "balance": 53120.5,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -1535,11 +1725,11 @@
    }
   },
   {
-   "i": 41,
+   "i": 46,
    "date": "2026-08-13",
    "amount": 657,
    "direction": "debit",
-   "balance": 54703.5,
+   "balance": 52463.5,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -1571,11 +1761,11 @@
    }
   },
   {
-   "i": 42,
+   "i": 47,
    "date": "2026-08-14",
    "amount": 321,
    "direction": "debit",
-   "balance": 54382.5,
+   "balance": 52142.5,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -1607,11 +1797,11 @@
    }
   },
   {
-   "i": 43,
+   "i": 48,
    "date": "2026-08-14",
    "amount": 1499,
    "direction": "debit",
-   "balance": 52883.5,
+   "balance": 50643.5,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -1643,11 +1833,11 @@
    }
   },
   {
-   "i": 44,
+   "i": 49,
    "date": "2026-08-14",
    "amount": 1779,
    "direction": "debit",
-   "balance": 51104.5,
+   "balance": 48864.5,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -1679,11 +1869,11 @@
    }
   },
   {
-   "i": 45,
+   "i": 50,
    "date": "2026-08-15",
    "amount": 373,
    "direction": "debit",
-   "balance": 50731.5,
+   "balance": 48491.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -1715,11 +1905,11 @@
    }
   },
   {
-   "i": 46,
+   "i": 51,
    "date": "2026-08-15",
    "amount": 810,
    "direction": "debit",
-   "balance": 49921.5,
+   "balance": 47681.5,
    "suggestedCategory": "Utilities",
    "suggestedType": "expense",
    "tags": [
@@ -1753,11 +1943,11 @@
    }
   },
   {
-   "i": 47,
+   "i": 52,
    "date": "2026-08-15",
    "amount": 610,
    "direction": "debit",
-   "balance": 49311.5,
+   "balance": 47071.5,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -1789,11 +1979,11 @@
    }
   },
   {
-   "i": 48,
+   "i": 53,
    "date": "2026-08-15",
    "amount": 55,
    "direction": "debit",
-   "balance": 49256.5,
+   "balance": 47016.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -1827,11 +2017,49 @@
    }
   },
   {
-   "i": 49,
+   "i": 54,
+   "date": "2026-08-15",
+   "amount": 490,
+   "direction": "debit",
+   "balance": 46526.5,
+   "suggestedCategory": "Personal Care",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000149297/DR/PRIYA BEAUTY STUDIO/HDFC/q900000206@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000149297",
+     "counterpartyName": "PRIYA BEAUTY STUDIO",
+     "vpa": "q900000206@ybl",
+     "bankCode": "HDFC",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-PRIYA BEAUTY STUDIO-q900000206@ybl-HDFC0000000-621000149297-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000149297",
+     "counterpartyName": "PRIYA BEAUTY STUDIO",
+     "vpa": "q900000206@ybl",
+     "bankCode": "HDFC",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 55,
    "date": "2026-08-17",
    "amount": 597,
    "direction": "debit",
-   "balance": 48659.5,
+   "balance": 45929.5,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -1863,11 +2091,49 @@
    }
   },
   {
-   "i": 50,
+   "i": 56,
+   "date": "2026-08-17",
+   "amount": 210,
+   "direction": "debit",
+   "balance": 45719.5,
+   "suggestedCategory": "Transport",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000146324/DR/SAI AUTO SPARES/CNRB/q900000204@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000146324",
+     "counterpartyName": "SAI AUTO SPARES",
+     "vpa": "q900000204@ybl",
+     "bankCode": "CNRB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SAI AUTO SPARES-q900000204@ybl-CNRB0000000-621000146324-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000146324",
+     "counterpartyName": "SAI AUTO SPARES",
+     "vpa": "q900000204@ybl",
+     "bankCode": "CNRB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 57,
    "date": "2026-08-17",
    "amount": 431,
    "direction": "debit",
-   "balance": 48228.5,
+   "balance": 45288.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -1899,11 +2165,11 @@
    }
   },
   {
-   "i": 51,
+   "i": 58,
    "date": "2026-08-17",
    "amount": 15,
    "direction": "debit",
-   "balance": 48213.5,
+   "balance": 45273.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -1937,11 +2203,11 @@
    }
   },
   {
-   "i": 52,
+   "i": 59,
    "date": "2026-08-17",
    "amount": 20,
    "direction": "debit",
-   "balance": 48193.5,
+   "balance": 45253.5,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -1975,11 +2241,11 @@
    }
   },
   {
-   "i": 53,
+   "i": 60,
    "date": "2026-08-18",
    "amount": 918.5,
    "direction": "debit",
-   "balance": 47275,
+   "balance": 44335,
    "suggestedCategory": "Utilities",
    "suggestedType": "expense",
    "tags": [],
@@ -2011,11 +2277,11 @@
    }
   },
   {
-   "i": 54,
+   "i": 61,
    "date": "2026-08-18",
    "amount": 270,
    "direction": "debit",
-   "balance": 47005,
+   "balance": 44065,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -2047,11 +2313,11 @@
    }
   },
   {
-   "i": 55,
+   "i": 62,
    "date": "2026-08-18",
    "amount": 720,
    "direction": "debit",
-   "balance": 46285,
+   "balance": 43345,
    "suggestedCategory": "Entertainment",
    "suggestedType": "expense",
    "tags": [],
@@ -2083,11 +2349,11 @@
    }
   },
   {
-   "i": 56,
+   "i": 63,
    "date": "2026-08-18",
    "amount": 100,
    "direction": "debit",
-   "balance": 46185,
+   "balance": 43245,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -2121,11 +2387,49 @@
    }
   },
   {
-   "i": 57,
+   "i": 64,
+   "date": "2026-08-19",
+   "amount": 230,
+   "direction": "debit",
+   "balance": 43015,
+   "suggestedCategory": "Personal Care",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000150562/DR/ROYAL DRY CLEANERS/PYTM/paytmqr0000demo25@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000150562",
+     "counterpartyName": "ROYAL DRY CLEANERS",
+     "vpa": "paytmqr0000demo25@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-ROYAL DRY CLEANERS-paytmqr0000demo25@paytm-PYTM0000000-621000150562-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000150562",
+     "counterpartyName": "ROYAL DRY CLEANERS",
+     "vpa": "paytmqr0000demo25@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 65,
    "date": "2026-08-19",
    "amount": 56,
    "direction": "debit",
-   "balance": 46129,
+   "balance": 42959,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -2157,11 +2461,11 @@
    }
   },
   {
-   "i": 58,
+   "i": 66,
    "date": "2026-08-19",
    "amount": 55,
    "direction": "debit",
-   "balance": 46074,
+   "balance": 42904,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -2195,11 +2499,11 @@
    }
   },
   {
-   "i": 59,
+   "i": 67,
    "date": "2026-08-20",
    "amount": 480,
    "direction": "debit",
-   "balance": 45594,
+   "balance": 42424,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -2231,11 +2535,11 @@
    }
   },
   {
-   "i": 60,
+   "i": 68,
    "date": "2026-08-20",
    "amount": 450,
    "direction": "debit",
-   "balance": 45144,
+   "balance": 41974,
    "suggestedCategory": "Fuel",
    "suggestedType": "expense",
    "tags": [],
@@ -2267,11 +2571,11 @@
    }
   },
   {
-   "i": 61,
+   "i": 69,
    "date": "2026-08-20",
    "amount": 1450,
    "direction": "debit",
-   "balance": 43694,
+   "balance": 40524,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -2303,11 +2607,11 @@
    }
   },
   {
-   "i": 62,
+   "i": 70,
    "date": "2026-08-21",
    "amount": 110,
    "direction": "debit",
-   "balance": 43584,
+   "balance": 40414,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [
@@ -2341,11 +2645,11 @@
    }
   },
   {
-   "i": 63,
+   "i": 71,
    "date": "2026-08-21",
    "amount": 1500,
    "direction": "debit",
-   "balance": 42084,
+   "balance": 38914,
    "suggestedCategory": "Cash",
    "suggestedType": "expense",
    "tags": [],
@@ -2377,11 +2681,11 @@
    }
   },
   {
-   "i": 64,
+   "i": 72,
    "date": "2026-08-21",
    "amount": 1499,
    "direction": "credit",
-   "balance": 43583,
+   "balance": 40413,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [
@@ -2415,11 +2719,11 @@
    }
   },
   {
-   "i": 65,
+   "i": 73,
    "date": "2026-08-21",
    "amount": 271,
    "direction": "debit",
-   "balance": 43312,
+   "balance": 40142,
    "suggestedCategory": "Health",
    "suggestedType": "expense",
    "tags": [],
@@ -2451,11 +2755,49 @@
    }
   },
   {
-   "i": 66,
+   "i": 74,
+   "date": "2026-08-22",
+   "amount": 300,
+   "direction": "debit",
+   "balance": 39842,
+   "suggestedCategory": "Food & Dining",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000141127/DR/AMRITSARI PARATHA/PYTM/paytmqr0000demo21@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000141127",
+     "counterpartyName": "AMRITSARI PARATHA",
+     "vpa": "paytmqr0000demo21@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-AMRITSARI PARATHA-paytmqr0000demo21@paytm-PYTM0000000-621000141127-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000141127",
+     "counterpartyName": "AMRITSARI PARATHA",
+     "vpa": "paytmqr0000demo21@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 75,
    "date": "2026-08-22",
    "amount": 1307,
    "direction": "debit",
-   "balance": 42005,
+   "balance": 38535,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -2487,11 +2829,11 @@
    }
   },
   {
-   "i": 67,
+   "i": 76,
    "date": "2026-08-22",
    "amount": 15,
    "direction": "debit",
-   "balance": 41990,
+   "balance": 38520,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -2525,11 +2867,11 @@
    }
   },
   {
-   "i": 68,
+   "i": 77,
    "date": "2026-08-22",
    "amount": 1090,
    "direction": "debit",
-   "balance": 40900,
+   "balance": 37430,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -2561,11 +2903,11 @@
    }
   },
   {
-   "i": 69,
+   "i": 78,
    "date": "2026-08-22",
    "amount": 202,
    "direction": "debit",
-   "balance": 40698,
+   "balance": 37228,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -2597,11 +2939,11 @@
    }
   },
   {
-   "i": 70,
+   "i": 79,
    "date": "2026-08-23",
    "amount": 55,
    "direction": "debit",
-   "balance": 40643,
+   "balance": 37173,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -2635,11 +2977,11 @@
    }
   },
   {
-   "i": 71,
+   "i": 80,
    "date": "2026-08-23",
    "amount": 55,
    "direction": "debit",
-   "balance": 40588,
+   "balance": 37118,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -2673,11 +3015,11 @@
    }
   },
   {
-   "i": 72,
+   "i": 81,
    "date": "2026-08-23",
    "amount": 74,
    "direction": "debit",
-   "balance": 40514,
+   "balance": 37044,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -2709,11 +3051,11 @@
    }
   },
   {
-   "i": 73,
+   "i": 82,
    "date": "2026-08-24",
    "amount": 195,
    "direction": "debit",
-   "balance": 40319,
+   "balance": 36849,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -2745,11 +3087,11 @@
    }
   },
   {
-   "i": 74,
+   "i": 83,
    "date": "2026-08-24",
    "amount": 254,
    "direction": "debit",
-   "balance": 40065,
+   "balance": 36595,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -2781,11 +3123,49 @@
    }
   },
   {
-   "i": 75,
+   "i": 84,
+   "date": "2026-08-24",
+   "amount": 760,
+   "direction": "debit",
+   "balance": 35835,
+   "suggestedCategory": "Health",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000148858/DR/SMILE ORTHOCARE/PYTM/paytmqr0000demo24@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000148858",
+     "counterpartyName": "SMILE ORTHOCARE",
+     "vpa": "paytmqr0000demo24@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SMILE ORTHOCARE-paytmqr0000demo24@paytm-PYTM0000000-621000148858-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000148858",
+     "counterpartyName": "SMILE ORTHOCARE",
+     "vpa": "paytmqr0000demo24@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 85,
    "date": "2026-08-24",
    "amount": 60,
    "direction": "debit",
-   "balance": 40005,
+   "balance": 35775,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -2819,11 +3199,11 @@
    }
   },
   {
-   "i": 76,
+   "i": 86,
    "date": "2026-08-24",
    "amount": 30,
    "direction": "debit",
-   "balance": 39975,
+   "balance": 35745,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -2857,11 +3237,11 @@
    }
   },
   {
-   "i": 77,
+   "i": 87,
    "date": "2026-08-25",
    "amount": 730,
    "direction": "debit",
-   "balance": 39245,
+   "balance": 35015,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -2893,11 +3273,11 @@
    }
   },
   {
-   "i": 78,
+   "i": 88,
    "date": "2026-08-26",
    "amount": 25,
    "direction": "debit",
-   "balance": 39220,
+   "balance": 34990,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -2931,11 +3311,11 @@
    }
   },
   {
-   "i": 79,
+   "i": 89,
    "date": "2026-08-26",
    "amount": 20,
    "direction": "debit",
-   "balance": 39200,
+   "balance": 34970,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -2969,11 +3349,11 @@
    }
   },
   {
-   "i": 80,
+   "i": 90,
    "date": "2026-08-27",
    "amount": 505,
    "direction": "debit",
-   "balance": 38695,
+   "balance": 34465,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -3005,11 +3385,49 @@
    }
   },
   {
-   "i": 81,
+   "i": 91,
+   "date": "2026-08-27",
+   "amount": 190,
+   "direction": "debit",
+   "balance": 34275,
+   "suggestedCategory": "Help & Services",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000155077/DR/SPEEDY COURIER/PYTM/paytmqr0000demo26@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000155077",
+     "counterpartyName": "SPEEDY COURIER",
+     "vpa": "paytmqr0000demo26@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SPEEDY COURIER-paytmqr0000demo26@paytm-PYTM0000000-621000155077-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000155077",
+     "counterpartyName": "SPEEDY COURIER",
+     "vpa": "paytmqr0000demo26@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 92,
    "date": "2026-08-27",
    "amount": 348,
    "direction": "debit",
-   "balance": 38347,
+   "balance": 33927,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -3041,11 +3459,11 @@
    }
   },
   {
-   "i": 82,
+   "i": 93,
    "date": "2026-08-27",
    "amount": 69,
    "direction": "debit",
-   "balance": 38278,
+   "balance": 33858,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -3077,11 +3495,11 @@
    }
   },
   {
-   "i": 83,
+   "i": 94,
    "date": "2026-08-28",
    "amount": 842,
    "direction": "debit",
-   "balance": 37436,
+   "balance": 33016,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -3113,11 +3531,11 @@
    }
   },
   {
-   "i": 84,
+   "i": 95,
    "date": "2026-08-28",
    "amount": 404,
    "direction": "debit",
-   "balance": 37032,
+   "balance": 32612,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -3149,11 +3567,11 @@
    }
   },
   {
-   "i": 85,
+   "i": 96,
    "date": "2026-08-28",
    "amount": 652,
    "direction": "debit",
-   "balance": 36380,
+   "balance": 31960,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -3185,11 +3603,11 @@
    }
   },
   {
-   "i": 86,
+   "i": 97,
    "date": "2026-08-28",
    "amount": 126,
    "direction": "debit",
-   "balance": 36254,
+   "balance": 31834,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -3221,11 +3639,11 @@
    }
   },
   {
-   "i": 87,
+   "i": 98,
    "date": "2026-08-28",
    "amount": 17.7,
    "direction": "debit",
-   "balance": 36236.3,
+   "balance": 31816.3,
    "suggestedCategory": "Fees & Charges",
    "suggestedType": "expense",
    "tags": [],
@@ -3257,11 +3675,11 @@
    }
   },
   {
-   "i": 88,
+   "i": 99,
    "date": "2026-08-30",
    "amount": 90,
    "direction": "debit",
-   "balance": 36146.3,
+   "balance": 31726.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -3295,11 +3713,11 @@
    }
   },
   {
-   "i": 89,
+   "i": 100,
    "date": "2026-08-30",
    "amount": 438,
    "direction": "debit",
-   "balance": 35708.3,
+   "balance": 31288.3,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -3331,11 +3749,11 @@
    }
   },
   {
-   "i": 90,
+   "i": 101,
    "date": "2026-08-31",
    "amount": 100,
    "direction": "debit",
-   "balance": 35608.3,
+   "balance": 31188.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -3369,11 +3787,11 @@
    }
   },
   {
-   "i": 91,
+   "i": 102,
    "date": "2026-09-01",
    "amount": 58450,
    "direction": "credit",
-   "balance": 94058.3,
+   "balance": 89638.3,
    "suggestedCategory": "Salary",
    "suggestedType": "income",
    "tags": [],
@@ -3405,11 +3823,11 @@
    }
   },
   {
-   "i": 92,
+   "i": 103,
    "date": "2026-09-01",
    "amount": 60,
    "direction": "debit",
-   "balance": 93998.3,
+   "balance": 89578.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -3443,11 +3861,11 @@
    }
   },
   {
-   "i": 93,
+   "i": 104,
    "date": "2026-09-01",
    "amount": 55,
    "direction": "debit",
-   "balance": 93943.3,
+   "balance": 89523.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -3481,11 +3899,11 @@
    }
   },
   {
-   "i": 94,
+   "i": 105,
    "date": "2026-09-01",
    "amount": 112,
    "direction": "debit",
-   "balance": 93831.3,
+   "balance": 89411.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -3517,11 +3935,11 @@
    }
   },
   {
-   "i": 95,
+   "i": 106,
    "date": "2026-09-01",
    "amount": 770,
    "direction": "debit",
-   "balance": 93061.3,
+   "balance": 88641.3,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -3553,11 +3971,11 @@
    }
   },
   {
-   "i": 96,
+   "i": 107,
    "date": "2026-09-02",
    "amount": 14000,
    "direction": "debit",
-   "balance": 79061.3,
+   "balance": 74641.3,
    "suggestedCategory": "Rent",
    "suggestedType": "expense",
    "tags": [
@@ -3591,11 +4009,11 @@
    }
   },
   {
-   "i": 97,
+   "i": 108,
    "date": "2026-09-02",
    "amount": 395,
    "direction": "debit",
-   "balance": 78666.3,
+   "balance": 74246.3,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -3627,11 +4045,11 @@
    }
   },
   {
-   "i": 98,
+   "i": 109,
    "date": "2026-09-02",
    "amount": 652,
    "direction": "debit",
-   "balance": 78014.3,
+   "balance": 73594.3,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -3663,11 +4081,11 @@
    }
   },
   {
-   "i": 99,
+   "i": 110,
    "date": "2026-09-02",
    "amount": 750,
    "direction": "debit",
-   "balance": 77264.3,
+   "balance": 72844.3,
    "suggestedCategory": "Fuel",
    "suggestedType": "expense",
    "tags": [],
@@ -3699,11 +4117,11 @@
    }
   },
   {
-   "i": 100,
+   "i": 111,
    "date": "2026-09-02",
    "amount": 608,
    "direction": "debit",
-   "balance": 76656.3,
+   "balance": 72236.3,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -3735,11 +4153,11 @@
    }
   },
   {
-   "i": 101,
+   "i": 112,
    "date": "2026-09-03",
    "amount": 6000,
    "direction": "debit",
-   "balance": 70656.3,
+   "balance": 66236.3,
    "suggestedCategory": "Family",
    "suggestedType": "expense",
    "tags": [
@@ -3773,11 +4191,11 @@
    }
   },
   {
-   "i": 102,
+   "i": 113,
    "date": "2026-09-04",
    "amount": 50,
    "direction": "debit",
-   "balance": 70606.3,
+   "balance": 66186.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -3811,11 +4229,49 @@
    }
   },
   {
-   "i": 103,
+   "i": 114,
+   "date": "2026-09-04",
+   "amount": 60,
+   "direction": "debit",
+   "balance": 66126.3,
+   "suggestedCategory": "Food & Dining",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000138971/DR/SUNRISE IDLI HOUSE/IOBA/q900000201@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000138971",
+     "counterpartyName": "SUNRISE IDLI HOUSE",
+     "vpa": "q900000201@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SUNRISE IDLI HOUSE-q900000201@ybl-IOBA0000000-621000138971-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000138971",
+     "counterpartyName": "SUNRISE IDLI HOUSE",
+     "vpa": "q900000201@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 115,
    "date": "2026-09-04",
    "amount": 350,
    "direction": "debit",
-   "balance": 70256.3,
+   "balance": 65776.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -3847,11 +4303,11 @@
    }
   },
   {
-   "i": 104,
+   "i": 116,
    "date": "2026-09-04",
    "amount": 299,
    "direction": "debit",
-   "balance": 69957.3,
+   "balance": 65477.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -3883,11 +4339,11 @@
    }
   },
   {
-   "i": 105,
+   "i": 117,
    "date": "2026-09-04",
    "amount": 2500,
    "direction": "debit",
-   "balance": 67457.3,
+   "balance": 62977.3,
    "suggestedCategory": "Household Help",
    "suggestedType": "expense",
    "tags": [
@@ -3921,11 +4377,11 @@
    }
   },
   {
-   "i": 106,
+   "i": 118,
    "date": "2026-09-05",
    "amount": 5000,
    "direction": "debit",
-   "balance": 62457.3,
+   "balance": 57977.3,
    "suggestedCategory": "Investments",
    "suggestedType": "savings",
    "tags": [
@@ -3960,11 +4416,11 @@
    }
   },
   {
-   "i": 107,
+   "i": 119,
    "date": "2026-09-05",
    "amount": 15,
    "direction": "debit",
-   "balance": 62442.3,
+   "balance": 57962.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -3998,11 +4454,11 @@
    }
   },
   {
-   "i": 108,
+   "i": 120,
    "date": "2026-09-05",
    "amount": 362,
    "direction": "debit",
-   "balance": 62080.3,
+   "balance": 57600.3,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -4034,11 +4490,11 @@
    }
   },
   {
-   "i": 109,
+   "i": 121,
    "date": "2026-09-06",
    "amount": 55,
    "direction": "debit",
-   "balance": 62025.3,
+   "balance": 57545.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -4072,11 +4528,11 @@
    }
   },
   {
-   "i": 110,
+   "i": 122,
    "date": "2026-09-06",
    "amount": 453,
    "direction": "debit",
-   "balance": 61572.3,
+   "balance": 57092.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -4108,11 +4564,11 @@
    }
   },
   {
-   "i": 111,
+   "i": 123,
    "date": "2026-09-06",
    "amount": 2000,
    "direction": "credit",
-   "balance": 63572.3,
+   "balance": 59092.3,
    "suggestedCategory": "Cash Deposit",
    "suggestedType": "transfer",
    "tags": [],
@@ -4144,11 +4600,11 @@
    }
   },
   {
-   "i": 112,
+   "i": 124,
    "date": "2026-09-06",
    "amount": 349,
    "direction": "debit",
-   "balance": 63223.3,
+   "balance": 58743.3,
    "suggestedCategory": "Mobile & Internet",
    "suggestedType": "expense",
    "tags": [
@@ -4182,11 +4638,11 @@
    }
   },
   {
-   "i": 113,
+   "i": 125,
    "date": "2026-09-06",
    "amount": 465,
    "direction": "debit",
-   "balance": 62758.3,
+   "balance": 58278.3,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -4218,11 +4674,11 @@
    }
   },
   {
-   "i": 114,
+   "i": 126,
    "date": "2026-09-07",
    "amount": 3245,
    "direction": "debit",
-   "balance": 59513.3,
+   "balance": 55033.3,
    "suggestedCategory": "Loan EMI",
    "suggestedType": "expense",
    "tags": [
@@ -4257,11 +4713,49 @@
    }
   },
   {
-   "i": 115,
+   "i": 127,
+   "date": "2026-09-07",
+   "amount": 800,
+   "direction": "debit",
+   "balance": 54233.3,
+   "suggestedCategory": "Education",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000153267/DR/VIDYA COACHING/SBIN/q900000208@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000153267",
+     "counterpartyName": "VIDYA COACHING",
+     "vpa": "q900000208@ybl",
+     "bankCode": "SBIN",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-VIDYA COACHING-q900000208@ybl-SBIN0000000-621000153267-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000153267",
+     "counterpartyName": "VIDYA COACHING",
+     "vpa": "q900000208@ybl",
+     "bankCode": "SBIN",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 128,
    "date": "2026-09-07",
    "amount": 40,
    "direction": "debit",
-   "balance": 59473.3,
+   "balance": 54193.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -4295,11 +4789,11 @@
    }
   },
   {
-   "i": 116,
+   "i": 129,
    "date": "2026-09-07",
    "amount": 279,
    "direction": "debit",
-   "balance": 59194.3,
+   "balance": 53914.3,
    "suggestedCategory": "Health",
    "suggestedType": "expense",
    "tags": [],
@@ -4331,11 +4825,11 @@
    }
   },
   {
-   "i": 117,
+   "i": 130,
    "date": "2026-09-08",
    "amount": 50,
    "direction": "debit",
-   "balance": 59144.3,
+   "balance": 53864.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -4369,11 +4863,11 @@
    }
   },
   {
-   "i": 118,
+   "i": 131,
    "date": "2026-09-08",
    "amount": 3000,
    "direction": "debit",
-   "balance": 56144.3,
+   "balance": 50864.3,
    "suggestedCategory": "Cash",
    "suggestedType": "expense",
    "tags": [],
@@ -4405,11 +4899,11 @@
    }
   },
   {
-   "i": 119,
+   "i": 132,
    "date": "2026-09-08",
    "amount": 199,
    "direction": "debit",
-   "balance": 55945.3,
+   "balance": 50665.3,
    "suggestedCategory": "Entertainment",
    "suggestedType": "expense",
    "tags": [
@@ -4444,11 +4938,11 @@
    }
   },
   {
-   "i": 120,
+   "i": 133,
    "date": "2026-09-08",
    "amount": 35,
    "direction": "debit",
-   "balance": 55910.3,
+   "balance": 50630.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -4482,11 +4976,11 @@
    }
   },
   {
-   "i": 121,
+   "i": 134,
    "date": "2026-09-08",
    "amount": 20,
    "direction": "debit",
-   "balance": 55890.3,
+   "balance": 50610.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -4520,11 +5014,49 @@
    }
   },
   {
-   "i": 122,
+   "i": 135,
+   "date": "2026-09-08",
+   "amount": 270,
+   "direction": "debit",
+   "balance": 50340.3,
+   "suggestedCategory": "Personal Care",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000150990/DR/ROYAL DRY CLEANERS/PYTM/paytmqr0000demo25@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000150990",
+     "counterpartyName": "ROYAL DRY CLEANERS",
+     "vpa": "paytmqr0000demo25@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-ROYAL DRY CLEANERS-paytmqr0000demo25@paytm-PYTM0000000-621000150990-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000150990",
+     "counterpartyName": "ROYAL DRY CLEANERS",
+     "vpa": "paytmqr0000demo25@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 136,
    "date": "2026-09-08",
    "amount": 90,
    "direction": "debit",
-   "balance": 55800.3,
+   "balance": 50250.3,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [
@@ -4558,11 +5090,11 @@
    }
   },
   {
-   "i": 123,
+   "i": 137,
    "date": "2026-09-09",
    "amount": 410,
    "direction": "debit",
-   "balance": 55390.3,
+   "balance": 49840.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -4594,11 +5126,11 @@
    }
   },
   {
-   "i": 124,
+   "i": 138,
    "date": "2026-09-09",
    "amount": 5000,
    "direction": "debit",
-   "balance": 50390.3,
+   "balance": 44840.3,
    "suggestedCategory": "Self Transfer",
    "suggestedType": "transfer",
    "tags": [
@@ -4632,11 +5164,11 @@
    }
   },
   {
-   "i": 125,
+   "i": 139,
    "date": "2026-09-10",
    "amount": 164,
    "direction": "debit",
-   "balance": 50226.3,
+   "balance": 44676.3,
    "suggestedCategory": "Health",
    "suggestedType": "expense",
    "tags": [],
@@ -4668,11 +5200,49 @@
    }
   },
   {
-   "i": 126,
+   "i": 140,
+   "date": "2026-09-10",
+   "amount": 110,
+   "direction": "debit",
+   "balance": 44566.3,
+   "suggestedCategory": "Utilities",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000144956/DR/AQUA WATER SUPPLY/IOBA/q900000203@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000144956",
+     "counterpartyName": "AQUA WATER SUPPLY",
+     "vpa": "q900000203@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-AQUA WATER SUPPLY-q900000203@ybl-IOBA0000000-621000144956-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000144956",
+     "counterpartyName": "AQUA WATER SUPPLY",
+     "vpa": "q900000203@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 141,
    "date": "2026-09-10",
    "amount": 20,
    "direction": "debit",
-   "balance": 50206.3,
+   "balance": 44546.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -4706,11 +5276,11 @@
    }
   },
   {
-   "i": 127,
+   "i": 142,
    "date": "2026-09-10",
    "amount": 110,
    "direction": "debit",
-   "balance": 50096.3,
+   "balance": 44436.3,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [
@@ -4744,11 +5314,11 @@
    }
   },
   {
-   "i": 128,
+   "i": 143,
    "date": "2026-09-10",
    "amount": 248,
    "direction": "debit",
-   "balance": 49848.3,
+   "balance": 44188.3,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -4780,11 +5350,11 @@
    }
   },
   {
-   "i": 129,
+   "i": 144,
    "date": "2026-09-10",
    "amount": 380,
    "direction": "credit",
-   "balance": 50228.3,
+   "balance": 44568.3,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -4816,11 +5386,11 @@
    }
   },
   {
-   "i": 130,
+   "i": 145,
    "date": "2026-09-11",
    "amount": 1793,
    "direction": "debit",
-   "balance": 48435.3,
+   "balance": 42775.3,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -4852,11 +5422,11 @@
    }
   },
   {
-   "i": 131,
+   "i": 146,
    "date": "2026-09-11",
    "amount": 119,
    "direction": "debit",
-   "balance": 48316.3,
+   "balance": 42656.3,
    "suggestedCategory": "Entertainment",
    "suggestedType": "expense",
    "tags": [
@@ -4891,11 +5461,49 @@
    }
   },
   {
-   "i": 132,
+   "i": 147,
+   "date": "2026-09-11",
+   "amount": 610,
+   "direction": "debit",
+   "balance": 42046.3,
+   "suggestedCategory": "Groceries",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000143237/DR/GREEN LEAF ORGANICS/YESB/q900000202@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000143237",
+     "counterpartyName": "GREEN LEAF ORGANICS",
+     "vpa": "q900000202@ybl",
+     "bankCode": "YESB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-GREEN LEAF ORGANICS-q900000202@ybl-YESB0000000-621000143237-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000143237",
+     "counterpartyName": "GREEN LEAF ORGANICS",
+     "vpa": "q900000202@ybl",
+     "bankCode": "YESB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 148,
    "date": "2026-09-12",
    "amount": 707,
    "direction": "debit",
-   "balance": 47609.3,
+   "balance": 41339.3,
    "suggestedCategory": "Mobile & Internet",
    "suggestedType": "expense",
    "tags": [
@@ -4929,11 +5537,11 @@
    }
   },
   {
-   "i": 133,
+   "i": 149,
    "date": "2026-09-12",
    "amount": 45,
    "direction": "debit",
-   "balance": 47564.3,
+   "balance": 41294.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -4967,11 +5575,11 @@
    }
   },
   {
-   "i": 134,
+   "i": 150,
    "date": "2026-09-12",
    "amount": 95,
    "direction": "debit",
-   "balance": 47469.3,
+   "balance": 41199.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -5003,11 +5611,11 @@
    }
   },
   {
-   "i": 135,
+   "i": 151,
    "date": "2026-09-12",
    "amount": 568,
    "direction": "debit",
-   "balance": 46901.3,
+   "balance": 40631.3,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -5039,11 +5647,11 @@
    }
   },
   {
-   "i": 136,
+   "i": 152,
    "date": "2026-09-12",
    "amount": 15,
    "direction": "debit",
-   "balance": 46886.3,
+   "balance": 40616.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -5077,11 +5685,11 @@
    }
   },
   {
-   "i": 137,
+   "i": 153,
    "date": "2026-09-12",
    "amount": 468,
    "direction": "debit",
-   "balance": 46418.3,
+   "balance": 40148.3,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -5113,11 +5721,11 @@
    }
   },
   {
-   "i": 138,
+   "i": 154,
    "date": "2026-09-13",
    "amount": 189,
    "direction": "debit",
-   "balance": 46229.3,
+   "balance": 39959.3,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -5149,11 +5757,49 @@
    }
   },
   {
-   "i": 139,
+   "i": 155,
+   "date": "2026-09-13",
+   "amount": 220,
+   "direction": "debit",
+   "balance": 39739.3,
+   "suggestedCategory": "Transport",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000147762/DR/ANAND CYCLE REPAIRS/PYTM/paytmqr0000demo23@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000147762",
+     "counterpartyName": "ANAND CYCLE REPAIRS",
+     "vpa": "paytmqr0000demo23@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-ANAND CYCLE REPAIRS-paytmqr0000demo23@paytm-PYTM0000000-621000147762-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000147762",
+     "counterpartyName": "ANAND CYCLE REPAIRS",
+     "vpa": "paytmqr0000demo23@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 156,
    "date": "2026-09-14",
    "amount": 130,
    "direction": "credit",
-   "balance": 46359.3,
+   "balance": 39869.3,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -5185,11 +5831,11 @@
    }
   },
   {
-   "i": 140,
+   "i": 157,
    "date": "2026-09-15",
    "amount": 629,
    "direction": "debit",
-   "balance": 45730.3,
+   "balance": 39240.3,
    "suggestedCategory": "Utilities",
    "suggestedType": "expense",
    "tags": [
@@ -5223,11 +5869,11 @@
    }
   },
   {
-   "i": 141,
+   "i": 158,
    "date": "2026-09-15",
    "amount": 790,
    "direction": "debit",
-   "balance": 44940.3,
+   "balance": 38450.3,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -5259,11 +5905,11 @@
    }
   },
   {
-   "i": 142,
+   "i": 159,
    "date": "2026-09-15",
    "amount": 99,
    "direction": "debit",
-   "balance": 44841.3,
+   "balance": 38351.3,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -5295,11 +5941,11 @@
    }
   },
   {
-   "i": 143,
+   "i": 160,
    "date": "2026-09-16",
    "amount": 674,
    "direction": "debit",
-   "balance": 44167.3,
+   "balance": 37677.3,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -5331,11 +5977,11 @@
    }
   },
   {
-   "i": 144,
+   "i": 161,
    "date": "2026-09-16",
    "amount": 387,
    "direction": "debit",
-   "balance": 43780.3,
+   "balance": 37290.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -5367,11 +6013,11 @@
    }
   },
   {
-   "i": 145,
+   "i": 162,
    "date": "2026-09-16",
    "amount": 387,
    "direction": "credit",
-   "balance": 44167.3,
+   "balance": 37677.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -5405,11 +6051,11 @@
    }
   },
   {
-   "i": 146,
+   "i": 163,
    "date": "2026-09-16",
    "amount": 51,
    "direction": "debit",
-   "balance": 44116.3,
+   "balance": 37626.3,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -5441,11 +6087,11 @@
    }
   },
   {
-   "i": 147,
+   "i": 164,
    "date": "2026-09-17",
    "amount": 311,
    "direction": "debit",
-   "balance": 43805.3,
+   "balance": 37315.3,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -5477,11 +6123,11 @@
    }
   },
   {
-   "i": 148,
+   "i": 165,
    "date": "2026-09-17",
    "amount": 510,
    "direction": "debit",
-   "balance": 43295.3,
+   "balance": 36805.3,
    "suggestedCategory": "Entertainment",
    "suggestedType": "expense",
    "tags": [],
@@ -5513,11 +6159,11 @@
    }
   },
   {
-   "i": 149,
+   "i": 166,
    "date": "2026-09-18",
    "amount": 918.5,
    "direction": "debit",
-   "balance": 42376.8,
+   "balance": 35886.8,
    "suggestedCategory": "Utilities",
    "suggestedType": "expense",
    "tags": [],
@@ -5549,11 +6195,49 @@
    }
   },
   {
-   "i": 150,
+   "i": 167,
+   "date": "2026-09-19",
+   "amount": 1080,
+   "direction": "debit",
+   "balance": 34806.8,
+   "suggestedCategory": "Health",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000148426/DR/MOONLIGHT OPTICS/YESB/q900000205@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000148426",
+     "counterpartyName": "MOONLIGHT OPTICS",
+     "vpa": "q900000205@ybl",
+     "bankCode": "YESB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-MOONLIGHT OPTICS-q900000205@ybl-YESB0000000-621000148426-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000148426",
+     "counterpartyName": "MOONLIGHT OPTICS",
+     "vpa": "q900000205@ybl",
+     "bankCode": "YESB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 168,
    "date": "2026-09-20",
    "amount": 50,
    "direction": "debit",
-   "balance": 42326.8,
+   "balance": 34756.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -5587,11 +6271,11 @@
    }
   },
   {
-   "i": 151,
+   "i": 169,
    "date": "2026-09-20",
    "amount": 1231,
    "direction": "debit",
-   "balance": 41095.8,
+   "balance": 33525.8,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -5623,11 +6307,11 @@
    }
   },
   {
-   "i": 152,
+   "i": 170,
    "date": "2026-09-20",
    "amount": 40,
    "direction": "debit",
-   "balance": 41055.8,
+   "balance": 33485.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -5661,11 +6345,11 @@
    }
   },
   {
-   "i": 153,
+   "i": 171,
    "date": "2026-09-20",
    "amount": 500,
    "direction": "debit",
-   "balance": 40555.8,
+   "balance": 32985.8,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -5697,11 +6381,11 @@
    }
   },
   {
-   "i": 154,
+   "i": 172,
    "date": "2026-09-20",
    "amount": 160,
    "direction": "debit",
-   "balance": 40395.8,
+   "balance": 32825.8,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [
@@ -5735,11 +6419,11 @@
    }
   },
   {
-   "i": 155,
+   "i": 173,
    "date": "2026-09-20",
    "amount": 152,
    "direction": "debit",
-   "balance": 40243.8,
+   "balance": 32673.8,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -5771,11 +6455,11 @@
    }
   },
   {
-   "i": 156,
+   "i": 174,
    "date": "2026-09-20",
    "amount": 4560,
    "direction": "debit",
-   "balance": 35683.8,
+   "balance": 28113.8,
    "suggestedCategory": "Insurance",
    "suggestedType": "expense",
    "tags": [],
@@ -5807,11 +6491,11 @@
    }
   },
   {
-   "i": 157,
+   "i": 175,
    "date": "2026-09-21",
    "amount": 60,
    "direction": "debit",
-   "balance": 35623.8,
+   "balance": 28053.8,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -5843,11 +6527,11 @@
    }
   },
   {
-   "i": 158,
+   "i": 176,
    "date": "2026-09-21",
    "amount": 55,
    "direction": "debit",
-   "balance": 35568.8,
+   "balance": 27998.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -5881,11 +6565,11 @@
    }
   },
   {
-   "i": 159,
+   "i": 177,
    "date": "2026-09-22",
    "amount": 710,
    "direction": "debit",
-   "balance": 34858.8,
+   "balance": 27288.8,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -5917,11 +6601,11 @@
    }
   },
   {
-   "i": 160,
+   "i": 178,
    "date": "2026-09-22",
    "amount": 102,
    "direction": "debit",
-   "balance": 34756.8,
+   "balance": 27186.8,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -5953,11 +6637,11 @@
    }
   },
   {
-   "i": 161,
+   "i": 179,
    "date": "2026-09-22",
    "amount": 770,
    "direction": "debit",
-   "balance": 33986.8,
+   "balance": 26416.8,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -5989,11 +6673,11 @@
    }
   },
   {
-   "i": 162,
+   "i": 180,
    "date": "2026-09-22",
    "amount": 110,
    "direction": "debit",
-   "balance": 33876.8,
+   "balance": 26306.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6027,11 +6711,11 @@
    }
   },
   {
-   "i": 163,
+   "i": 181,
    "date": "2026-09-22",
    "amount": 40,
    "direction": "debit",
-   "balance": 33836.8,
+   "balance": 26266.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6065,11 +6749,11 @@
    }
   },
   {
-   "i": 164,
+   "i": 182,
    "date": "2026-09-22",
    "amount": 200,
    "direction": "debit",
-   "balance": 33636.8,
+   "balance": 26066.8,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -6101,11 +6785,49 @@
    }
   },
   {
-   "i": 165,
+   "i": 183,
+   "date": "2026-09-23",
+   "amount": 870,
+   "direction": "debit",
+   "balance": 25196.8,
+   "suggestedCategory": "Health",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000148985/DR/SMILE ORTHOCARE/PYTM/paytmqr0000demo24@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000148985",
+     "counterpartyName": "SMILE ORTHOCARE",
+     "vpa": "paytmqr0000demo24@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SMILE ORTHOCARE-paytmqr0000demo24@paytm-PYTM0000000-621000148985-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000148985",
+     "counterpartyName": "SMILE ORTHOCARE",
+     "vpa": "paytmqr0000demo24@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 184,
    "date": "2026-09-23",
    "amount": 67,
    "direction": "debit",
-   "balance": 33569.8,
+   "balance": 25129.8,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -6137,11 +6859,11 @@
    }
   },
   {
-   "i": 166,
+   "i": 185,
    "date": "2026-09-23",
    "amount": 365,
    "direction": "debit",
-   "balance": 33204.8,
+   "balance": 24764.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -6173,11 +6895,11 @@
    }
   },
   {
-   "i": 167,
+   "i": 186,
    "date": "2026-09-23",
    "amount": 45,
    "direction": "debit",
-   "balance": 33159.8,
+   "balance": 24719.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6211,11 +6933,49 @@
    }
   },
   {
-   "i": 168,
+   "i": 187,
+   "date": "2026-09-25",
+   "amount": 120,
+   "direction": "debit",
+   "balance": 24599.8,
+   "suggestedCategory": "Food & Dining",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000139851/DR/SUNRISE IDLI HOUSE/IOBA/q900000201@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000139851",
+     "counterpartyName": "SUNRISE IDLI HOUSE",
+     "vpa": "q900000201@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SUNRISE IDLI HOUSE-q900000201@ybl-IOBA0000000-621000139851-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000139851",
+     "counterpartyName": "SUNRISE IDLI HOUSE",
+     "vpa": "q900000201@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 188,
    "date": "2026-09-25",
    "amount": 464,
    "direction": "debit",
-   "balance": 32695.8,
+   "balance": 24135.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -6247,11 +7007,11 @@
    }
   },
   {
-   "i": 169,
+   "i": 189,
    "date": "2026-09-26",
    "amount": 100,
    "direction": "debit",
-   "balance": 32595.8,
+   "balance": 24035.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6285,11 +7045,11 @@
    }
   },
   {
-   "i": 170,
+   "i": 190,
    "date": "2026-09-26",
    "amount": 512,
    "direction": "debit",
-   "balance": 32083.8,
+   "balance": 23523.8,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -6321,11 +7081,11 @@
    }
   },
   {
-   "i": 171,
+   "i": 191,
    "date": "2026-09-27",
    "amount": 70,
    "direction": "debit",
-   "balance": 32013.8,
+   "balance": 23453.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6359,11 +7119,11 @@
    }
   },
   {
-   "i": 172,
+   "i": 192,
    "date": "2026-09-27",
    "amount": 2500,
    "direction": "debit",
-   "balance": 29513.8,
+   "balance": 20953.8,
    "suggestedCategory": "Cash",
    "suggestedType": "expense",
    "tags": [],
@@ -6395,11 +7155,49 @@
    }
   },
   {
-   "i": 173,
+   "i": 193,
+   "date": "2026-09-27",
+   "amount": 380,
+   "direction": "debit",
+   "balance": 20573.8,
+   "suggestedCategory": "Shopping",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000152265/DR/RAINBOW TOY HOUSE/UTIB/q900000207@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000152265",
+     "counterpartyName": "RAINBOW TOY HOUSE",
+     "vpa": "q900000207@ybl",
+     "bankCode": "UTIB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-RAINBOW TOY HOUSE-q900000207@ybl-UTIB0000000-621000152265-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000152265",
+     "counterpartyName": "RAINBOW TOY HOUSE",
+     "vpa": "q900000207@ybl",
+     "bankCode": "UTIB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 194,
    "date": "2026-09-27",
    "amount": 190,
    "direction": "debit",
-   "balance": 29323.8,
+   "balance": 20383.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -6431,11 +7229,11 @@
    }
   },
   {
-   "i": 174,
+   "i": 195,
    "date": "2026-09-28",
    "amount": 259,
    "direction": "debit",
-   "balance": 29064.8,
+   "balance": 20124.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -6467,11 +7265,11 @@
    }
   },
   {
-   "i": 175,
+   "i": 196,
    "date": "2026-09-28",
    "amount": 45,
    "direction": "debit",
-   "balance": 29019.8,
+   "balance": 20079.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6505,11 +7303,11 @@
    }
   },
   {
-   "i": 176,
+   "i": 197,
    "date": "2026-09-28",
    "amount": 278,
    "direction": "debit",
-   "balance": 28741.8,
+   "balance": 19801.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -6541,11 +7339,11 @@
    }
   },
   {
-   "i": 177,
+   "i": 198,
    "date": "2026-09-28",
    "amount": 448,
    "direction": "debit",
-   "balance": 28293.8,
+   "balance": 19353.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -6577,11 +7375,11 @@
    }
   },
   {
-   "i": 178,
+   "i": 199,
    "date": "2026-09-28",
    "amount": 20,
    "direction": "debit",
-   "balance": 28273.8,
+   "balance": 19333.8,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6615,11 +7413,11 @@
    }
   },
   {
-   "i": 179,
+   "i": 200,
    "date": "2026-09-29",
    "amount": 48,
    "direction": "debit",
-   "balance": 28225.8,
+   "balance": 19285.8,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -6651,11 +7449,11 @@
    }
   },
   {
-   "i": 180,
+   "i": 201,
    "date": "2026-09-29",
    "amount": 17.7,
    "direction": "debit",
-   "balance": 28208.1,
+   "balance": 19268.1,
    "suggestedCategory": "Fees & Charges",
    "suggestedType": "expense",
    "tags": [],
@@ -6687,11 +7485,11 @@
    }
   },
   {
-   "i": 181,
+   "i": 202,
    "date": "2026-09-30",
    "amount": 60,
    "direction": "debit",
-   "balance": 28148.1,
+   "balance": 19208.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6725,11 +7523,11 @@
    }
   },
   {
-   "i": 182,
+   "i": 203,
    "date": "2026-09-30",
    "amount": 180,
    "direction": "debit",
-   "balance": 27968.1,
+   "balance": 19028.1,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -6761,11 +7559,11 @@
    }
   },
   {
-   "i": 183,
+   "i": 204,
    "date": "2026-09-30",
    "amount": 550,
    "direction": "debit",
-   "balance": 27418.1,
+   "balance": 18478.1,
    "suggestedCategory": "Fuel",
    "suggestedType": "expense",
    "tags": [],
@@ -6797,11 +7595,11 @@
    }
   },
   {
-   "i": 184,
+   "i": 205,
    "date": "2026-09-30",
    "amount": 218,
    "direction": "credit",
-   "balance": 27636.1,
+   "balance": 18696.1,
    "suggestedCategory": "Interest",
    "suggestedType": "income",
    "tags": [],
@@ -6833,11 +7631,11 @@
    }
   },
   {
-   "i": 185,
+   "i": 206,
    "date": "2026-10-01",
    "amount": 58450,
    "direction": "credit",
-   "balance": 86086.1,
+   "balance": 77146.1,
    "suggestedCategory": "Salary",
    "suggestedType": "income",
    "tags": [],
@@ -6869,11 +7667,11 @@
    }
   },
   {
-   "i": 186,
+   "i": 207,
    "date": "2026-10-01",
    "amount": 40,
    "direction": "debit",
-   "balance": 86046.1,
+   "balance": 77106.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6907,11 +7705,11 @@
    }
   },
   {
-   "i": 187,
+   "i": 208,
    "date": "2026-10-02",
    "amount": 14000,
    "direction": "debit",
-   "balance": 72046.1,
+   "balance": 63106.1,
    "suggestedCategory": "Rent",
    "suggestedType": "expense",
    "tags": [
@@ -6945,11 +7743,11 @@
    }
   },
   {
-   "i": 188,
+   "i": 209,
    "date": "2026-10-02",
    "amount": 35,
    "direction": "debit",
-   "balance": 72011.1,
+   "balance": 63071.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -6983,11 +7781,11 @@
    }
   },
   {
-   "i": 189,
+   "i": 210,
    "date": "2026-10-03",
    "amount": 89,
    "direction": "debit",
-   "balance": 71922.1,
+   "balance": 62982.1,
    "suggestedCategory": "Health",
    "suggestedType": "expense",
    "tags": [],
@@ -7019,11 +7817,11 @@
    }
   },
   {
-   "i": 190,
+   "i": 211,
    "date": "2026-10-03",
    "amount": 136,
    "direction": "debit",
-   "balance": 71786.1,
+   "balance": 62846.1,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -7055,11 +7853,11 @@
    }
   },
   {
-   "i": 191,
+   "i": 212,
    "date": "2026-10-03",
    "amount": 333,
    "direction": "debit",
-   "balance": 71453.1,
+   "balance": 62513.1,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -7091,11 +7889,11 @@
    }
   },
   {
-   "i": 192,
+   "i": 213,
    "date": "2026-10-03",
    "amount": 120,
    "direction": "debit",
-   "balance": 71333.1,
+   "balance": 62393.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -7129,11 +7927,49 @@
    }
   },
   {
-   "i": 193,
+   "i": 214,
+   "date": "2026-10-03",
+   "amount": 870,
+   "direction": "debit",
+   "balance": 61523.1,
+   "suggestedCategory": "Groceries",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000144423/DR/ANNAI RICE TRADERS/PYTM/paytmqr0000demo22@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000144423",
+     "counterpartyName": "ANNAI RICE TRADERS",
+     "vpa": "paytmqr0000demo22@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-ANNAI RICE TRADERS-paytmqr0000demo22@paytm-PYTM0000000-621000144423-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000144423",
+     "counterpartyName": "ANNAI RICE TRADERS",
+     "vpa": "paytmqr0000demo22@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 215,
    "date": "2026-10-03",
    "amount": 6000,
    "direction": "debit",
-   "balance": 65333.1,
+   "balance": 55523.1,
    "suggestedCategory": "Family",
    "suggestedType": "expense",
    "tags": [
@@ -7167,11 +8003,11 @@
    }
   },
   {
-   "i": 194,
+   "i": 216,
    "date": "2026-10-04",
    "amount": 140,
    "direction": "credit",
-   "balance": 65473.1,
+   "balance": 55663.1,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -7203,11 +8039,11 @@
    }
   },
   {
-   "i": 195,
+   "i": 217,
    "date": "2026-10-04",
    "amount": 385,
    "direction": "debit",
-   "balance": 65088.1,
+   "balance": 55278.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -7239,11 +8075,11 @@
    }
   },
   {
-   "i": 196,
+   "i": 218,
    "date": "2026-10-04",
    "amount": 60,
    "direction": "debit",
-   "balance": 65028.1,
+   "balance": 55218.1,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -7275,11 +8111,11 @@
    }
   },
   {
-   "i": 197,
+   "i": 219,
    "date": "2026-10-04",
    "amount": 30,
    "direction": "debit",
-   "balance": 64998.1,
+   "balance": 55188.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -7313,11 +8149,11 @@
    }
   },
   {
-   "i": 198,
+   "i": 220,
    "date": "2026-10-04",
    "amount": 2500,
    "direction": "debit",
-   "balance": 62498.1,
+   "balance": 52688.1,
    "suggestedCategory": "Household Help",
    "suggestedType": "expense",
    "tags": [
@@ -7351,11 +8187,11 @@
    }
   },
   {
-   "i": 199,
+   "i": 221,
    "date": "2026-10-05",
    "amount": 5000,
    "direction": "debit",
-   "balance": 57498.1,
+   "balance": 47688.1,
    "suggestedCategory": "Investments",
    "suggestedType": "savings",
    "tags": [
@@ -7390,11 +8226,11 @@
    }
   },
   {
-   "i": 200,
+   "i": 222,
    "date": "2026-10-06",
    "amount": 40,
    "direction": "debit",
-   "balance": 57458.1,
+   "balance": 47648.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -7428,11 +8264,11 @@
    }
   },
   {
-   "i": 201,
+   "i": 223,
    "date": "2026-10-06",
    "amount": 138,
    "direction": "debit",
-   "balance": 57320.1,
+   "balance": 47510.1,
    "suggestedCategory": "Health",
    "suggestedType": "expense",
    "tags": [],
@@ -7464,11 +8300,49 @@
    }
   },
   {
-   "i": 202,
+   "i": 224,
+   "date": "2026-10-06",
+   "amount": 130,
+   "direction": "debit",
+   "balance": 47380.1,
+   "suggestedCategory": "Food & Dining",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000142011/DR/AMRITSARI PARATHA/PYTM/paytmqr0000demo21@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000142011",
+     "counterpartyName": "AMRITSARI PARATHA",
+     "vpa": "paytmqr0000demo21@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-AMRITSARI PARATHA-paytmqr0000demo21@paytm-PYTM0000000-621000142011-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000142011",
+     "counterpartyName": "AMRITSARI PARATHA",
+     "vpa": "paytmqr0000demo21@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 225,
    "date": "2026-10-06",
    "amount": 349,
    "direction": "debit",
-   "balance": 56971.1,
+   "balance": 47031.1,
    "suggestedCategory": "Mobile & Internet",
    "suggestedType": "expense",
    "tags": [
@@ -7502,11 +8376,11 @@
    }
   },
   {
-   "i": 203,
+   "i": 226,
    "date": "2026-10-06",
    "amount": 3500,
    "direction": "debit",
-   "balance": 53471.1,
+   "balance": 43531.1,
    "suggestedCategory": "Cash",
    "suggestedType": "expense",
    "tags": [],
@@ -7538,11 +8412,11 @@
    }
   },
   {
-   "i": 204,
+   "i": 227,
    "date": "2026-10-07",
    "amount": 3245,
    "direction": "debit",
-   "balance": 50226.1,
+   "balance": 40286.1,
    "suggestedCategory": "Loan EMI",
    "suggestedType": "expense",
    "tags": [
@@ -7577,11 +8451,49 @@
    }
   },
   {
-   "i": 205,
+   "i": 228,
+   "date": "2026-10-07",
+   "amount": 800,
+   "direction": "debit",
+   "balance": 39486.1,
+   "suggestedCategory": "Education",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000154145/DR/VIDYA COACHING/SBIN/q900000208@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000154145",
+     "counterpartyName": "VIDYA COACHING",
+     "vpa": "q900000208@ybl",
+     "bankCode": "SBIN",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-VIDYA COACHING-q900000208@ybl-SBIN0000000-621000154145-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000154145",
+     "counterpartyName": "VIDYA COACHING",
+     "vpa": "q900000208@ybl",
+     "bankCode": "SBIN",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 229,
    "date": "2026-10-07",
    "amount": 160,
    "direction": "debit",
-   "balance": 50066.1,
+   "balance": 39326.1,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [
@@ -7615,11 +8527,11 @@
    }
   },
   {
-   "i": 206,
+   "i": 230,
    "date": "2026-10-08",
    "amount": 160,
    "direction": "debit",
-   "balance": 49906.1,
+   "balance": 39166.1,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -7651,11 +8563,11 @@
    }
   },
   {
-   "i": 207,
+   "i": 231,
    "date": "2026-10-08",
    "amount": 890,
    "direction": "debit",
-   "balance": 49016.1,
+   "balance": 38276.1,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -7687,11 +8599,11 @@
    }
   },
   {
-   "i": 208,
+   "i": 232,
    "date": "2026-10-08",
    "amount": 199,
    "direction": "debit",
-   "balance": 48817.1,
+   "balance": 38077.1,
    "suggestedCategory": "Entertainment",
    "suggestedType": "expense",
    "tags": [
@@ -7726,11 +8638,49 @@
    }
   },
   {
-   "i": 209,
+   "i": 233,
+   "date": "2026-10-09",
+   "amount": 300,
+   "direction": "debit",
+   "balance": 37777.1,
+   "suggestedCategory": "Groceries",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000143433/DR/GREEN LEAF ORGANICS/YESB/q900000202@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000143433",
+     "counterpartyName": "GREEN LEAF ORGANICS",
+     "vpa": "q900000202@ybl",
+     "bankCode": "YESB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-GREEN LEAF ORGANICS-q900000202@ybl-YESB0000000-621000143433-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000143433",
+     "counterpartyName": "GREEN LEAF ORGANICS",
+     "vpa": "q900000202@ybl",
+     "bankCode": "YESB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 234,
    "date": "2026-10-09",
    "amount": 5000,
    "direction": "debit",
-   "balance": 43817.1,
+   "balance": 32777.1,
    "suggestedCategory": "Self Transfer",
    "suggestedType": "transfer",
    "tags": [
@@ -7764,11 +8714,11 @@
    }
   },
   {
-   "i": 210,
+   "i": 235,
    "date": "2026-10-09",
    "amount": 289,
    "direction": "debit",
-   "balance": 43528.1,
+   "balance": 32488.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -7800,11 +8750,11 @@
    }
   },
   {
-   "i": 211,
+   "i": 236,
    "date": "2026-10-09",
    "amount": 1098,
    "direction": "debit",
-   "balance": 42430.1,
+   "balance": 31390.1,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -7836,11 +8786,11 @@
    }
   },
   {
-   "i": 212,
+   "i": 237,
    "date": "2026-10-09",
    "amount": 206,
    "direction": "debit",
-   "balance": 42224.1,
+   "balance": 31184.1,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -7872,11 +8822,11 @@
    }
   },
   {
-   "i": 213,
+   "i": 238,
    "date": "2026-10-10",
    "amount": 236,
    "direction": "debit",
-   "balance": 41988.1,
+   "balance": 30948.1,
    "suggestedCategory": "Fees & Charges",
    "suggestedType": "expense",
    "tags": [],
@@ -7908,11 +8858,11 @@
    }
   },
   {
-   "i": 214,
+   "i": 239,
    "date": "2026-10-10",
    "amount": 120,
    "direction": "debit",
-   "balance": 41868.1,
+   "balance": 30828.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -7946,11 +8896,11 @@
    }
   },
   {
-   "i": 215,
+   "i": 240,
    "date": "2026-10-11",
    "amount": 106,
    "direction": "debit",
-   "balance": 41762.1,
+   "balance": 30722.1,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -7982,11 +8932,49 @@
    }
   },
   {
-   "i": 216,
+   "i": 241,
+   "date": "2026-10-11",
+   "amount": 130,
+   "direction": "debit",
+   "balance": 30592.1,
+   "suggestedCategory": "Utilities",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000145779/DR/AQUA WATER SUPPLY/IOBA/q900000203@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000145779",
+     "counterpartyName": "AQUA WATER SUPPLY",
+     "vpa": "q900000203@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-AQUA WATER SUPPLY-q900000203@ybl-IOBA0000000-621000145779-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000145779",
+     "counterpartyName": "AQUA WATER SUPPLY",
+     "vpa": "q900000203@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 242,
    "date": "2026-10-11",
    "amount": 119,
    "direction": "debit",
-   "balance": 41643.1,
+   "balance": 30473.1,
    "suggestedCategory": "Entertainment",
    "suggestedType": "expense",
    "tags": [
@@ -8021,11 +9009,11 @@
    }
   },
   {
-   "i": 217,
+   "i": 243,
    "date": "2026-10-11",
    "amount": 15,
    "direction": "debit",
-   "balance": 41628.1,
+   "balance": 30458.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -8059,11 +9047,11 @@
    }
   },
   {
-   "i": 218,
+   "i": 244,
    "date": "2026-10-11",
    "amount": 365,
    "direction": "debit",
-   "balance": 41263.1,
+   "balance": 30093.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -8095,11 +9083,11 @@
    }
   },
   {
-   "i": 219,
+   "i": 245,
    "date": "2026-10-12",
    "amount": 1738,
    "direction": "debit",
-   "balance": 39525.1,
+   "balance": 28355.1,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -8131,11 +9119,11 @@
    }
   },
   {
-   "i": 220,
+   "i": 246,
    "date": "2026-10-12",
    "amount": 5000,
    "direction": "credit",
-   "balance": 44525.1,
+   "balance": 33355.1,
    "suggestedCategory": "From Family",
    "suggestedType": "income",
    "tags": [],
@@ -8167,11 +9155,11 @@
    }
   },
   {
-   "i": 221,
+   "i": 247,
    "date": "2026-10-12",
    "amount": 102,
    "direction": "debit",
-   "balance": 44423.1,
+   "balance": 33253.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -8203,11 +9191,11 @@
    }
   },
   {
-   "i": 222,
+   "i": 248,
    "date": "2026-10-12",
    "amount": 707,
    "direction": "debit",
-   "balance": 43716.1,
+   "balance": 32546.1,
    "suggestedCategory": "Mobile & Internet",
    "suggestedType": "expense",
    "tags": [
@@ -8241,11 +9229,11 @@
    }
   },
   {
-   "i": 223,
+   "i": 249,
    "date": "2026-10-13",
    "amount": 40,
    "direction": "debit",
-   "balance": 43676.1,
+   "balance": 32506.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -8279,11 +9267,11 @@
    }
   },
   {
-   "i": 224,
+   "i": 250,
    "date": "2026-10-13",
    "amount": 269,
    "direction": "debit",
-   "balance": 43407.1,
+   "balance": 32237.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -8315,11 +9303,11 @@
    }
   },
   {
-   "i": 225,
+   "i": 251,
    "date": "2026-10-13",
    "amount": 60,
    "direction": "debit",
-   "balance": 43347.1,
+   "balance": 32177.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -8353,11 +9341,11 @@
    }
   },
   {
-   "i": 226,
+   "i": 252,
    "date": "2026-10-13",
    "amount": 100,
    "direction": "debit",
-   "balance": 43247.1,
+   "balance": 32077.1,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [
@@ -8391,11 +9379,11 @@
    }
   },
   {
-   "i": 227,
+   "i": 253,
    "date": "2026-10-14",
    "amount": 2367,
    "direction": "debit",
-   "balance": 40880.1,
+   "balance": 29710.1,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -8427,11 +9415,11 @@
    }
   },
   {
-   "i": 228,
+   "i": 254,
    "date": "2026-10-14",
    "amount": 367,
    "direction": "debit",
-   "balance": 40513.1,
+   "balance": 29343.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -8463,11 +9451,11 @@
    }
   },
   {
-   "i": 229,
+   "i": 255,
    "date": "2026-10-15",
    "amount": 287,
    "direction": "debit",
-   "balance": 40226.1,
+   "balance": 29056.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -8499,11 +9487,11 @@
    }
   },
   {
-   "i": 230,
+   "i": 256,
    "date": "2026-10-15",
    "amount": 1046,
    "direction": "debit",
-   "balance": 39180.1,
+   "balance": 28010.1,
    "suggestedCategory": "Utilities",
    "suggestedType": "expense",
    "tags": [
@@ -8537,11 +9525,49 @@
    }
   },
   {
-   "i": 231,
+   "i": 257,
+   "date": "2026-10-15",
+   "amount": 80,
+   "direction": "debit",
+   "balance": 27930.1,
+   "suggestedCategory": "Food & Dining",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000140272/DR/SUNRISE IDLI HOUSE/IOBA/q900000201@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000140272",
+     "counterpartyName": "SUNRISE IDLI HOUSE",
+     "vpa": "q900000201@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SUNRISE IDLI HOUSE-q900000201@ybl-IOBA0000000-621000140272-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000140272",
+     "counterpartyName": "SUNRISE IDLI HOUSE",
+     "vpa": "q900000201@ybl",
+     "bankCode": "IOBA",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 258,
    "date": "2026-10-16",
    "amount": 275,
    "direction": "debit",
-   "balance": 38905.1,
+   "balance": 27655.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -8573,11 +9599,11 @@
    }
   },
   {
-   "i": 232,
+   "i": 259,
    "date": "2026-10-16",
    "amount": 50,
    "direction": "debit",
-   "balance": 38855.1,
+   "balance": 27605.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -8611,11 +9637,11 @@
    }
   },
   {
-   "i": 233,
+   "i": 260,
    "date": "2026-10-16",
    "amount": 60,
    "direction": "debit",
-   "balance": 38795.1,
+   "balance": 27545.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -8649,11 +9675,11 @@
    }
   },
   {
-   "i": 234,
+   "i": 261,
    "date": "2026-10-17",
    "amount": 257,
    "direction": "debit",
-   "balance": 38538.1,
+   "balance": 27288.1,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -8685,11 +9711,11 @@
    }
   },
   {
-   "i": 235,
+   "i": 262,
    "date": "2026-10-18",
    "amount": 844,
    "direction": "debit",
-   "balance": 37694.1,
+   "balance": 26444.1,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -8721,11 +9747,11 @@
    }
   },
   {
-   "i": 236,
+   "i": 263,
    "date": "2026-10-18",
    "amount": 918.5,
    "direction": "debit",
-   "balance": 36775.6,
+   "balance": 25525.6,
    "suggestedCategory": "Utilities",
    "suggestedType": "expense",
    "tags": [],
@@ -8757,11 +9783,11 @@
    }
   },
   {
-   "i": 237,
+   "i": 264,
    "date": "2026-10-18",
    "amount": 810,
    "direction": "debit",
-   "balance": 35965.6,
+   "balance": 24715.6,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -8793,11 +9819,49 @@
    }
   },
   {
-   "i": 238,
+   "i": 265,
+   "date": "2026-10-18",
+   "amount": 640,
+   "direction": "debit",
+   "balance": 24075.6,
+   "suggestedCategory": "Personal Care",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000150136/DR/PRIYA BEAUTY STUDIO/HDFC/q900000206@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000150136",
+     "counterpartyName": "PRIYA BEAUTY STUDIO",
+     "vpa": "q900000206@ybl",
+     "bankCode": "HDFC",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-PRIYA BEAUTY STUDIO-q900000206@ybl-HDFC0000000-621000150136-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000150136",
+     "counterpartyName": "PRIYA BEAUTY STUDIO",
+     "vpa": "q900000206@ybl",
+     "bankCode": "HDFC",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 266,
    "date": "2026-10-18",
    "amount": 2500,
    "direction": "debit",
-   "balance": 33465.6,
+   "balance": 21575.6,
    "suggestedCategory": "Cash",
    "suggestedType": "expense",
    "tags": [],
@@ -8829,11 +9893,11 @@
    }
   },
   {
-   "i": 239,
+   "i": 267,
    "date": "2026-10-18",
    "amount": 110,
    "direction": "debit",
-   "balance": 33355.6,
+   "balance": 21465.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -8867,11 +9931,11 @@
    }
   },
   {
-   "i": 240,
+   "i": 268,
    "date": "2026-10-19",
    "amount": 60,
    "direction": "debit",
-   "balance": 33295.6,
+   "balance": 21405.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -8905,11 +9969,11 @@
    }
   },
   {
-   "i": 241,
+   "i": 269,
    "date": "2026-10-19",
    "amount": 208,
    "direction": "debit",
-   "balance": 33087.6,
+   "balance": 21197.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -8941,11 +10005,11 @@
    }
   },
   {
-   "i": 242,
+   "i": 270,
    "date": "2026-10-19",
    "amount": 8000,
    "direction": "credit",
-   "balance": 41087.6,
+   "balance": 29197.6,
    "suggestedCategory": "Self Transfer",
    "suggestedType": "transfer",
    "tags": [
@@ -8979,11 +10043,11 @@
    }
   },
   {
-   "i": 243,
+   "i": 271,
    "date": "2026-10-19",
    "amount": 1260,
    "direction": "debit",
-   "balance": 39827.6,
+   "balance": 27937.6,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -9015,11 +10079,11 @@
    }
   },
   {
-   "i": 244,
+   "i": 272,
    "date": "2026-10-20",
    "amount": 716,
    "direction": "debit",
-   "balance": 39111.6,
+   "balance": 27221.6,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -9051,11 +10115,11 @@
    }
   },
   {
-   "i": 245,
+   "i": 273,
    "date": "2026-10-20",
    "amount": 100,
    "direction": "debit",
-   "balance": 39011.6,
+   "balance": 27121.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -9089,11 +10153,11 @@
    }
   },
   {
-   "i": 246,
+   "i": 274,
    "date": "2026-10-20",
    "amount": 1180,
    "direction": "credit",
-   "balance": 40191.6,
+   "balance": 28301.6,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -9125,11 +10189,49 @@
    }
   },
   {
-   "i": 247,
+   "i": 275,
+   "date": "2026-10-21",
+   "amount": 540,
+   "direction": "debit",
+   "balance": 27761.6,
+   "suggestedCategory": "Transport",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000147262/DR/SAI AUTO SPARES/CNRB/q900000204@ybl/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000147262",
+     "counterpartyName": "SAI AUTO SPARES",
+     "vpa": "q900000204@ybl",
+     "bankCode": "CNRB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SAI AUTO SPARES-q900000204@ybl-CNRB0000000-621000147262-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000147262",
+     "counterpartyName": "SAI AUTO SPARES",
+     "vpa": "q900000204@ybl",
+     "bankCode": "CNRB",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 276,
    "date": "2026-10-21",
    "amount": 40,
    "direction": "debit",
-   "balance": 40151.6,
+   "balance": 27721.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -9163,11 +10265,11 @@
    }
   },
   {
-   "i": 248,
+   "i": 277,
    "date": "2026-10-22",
    "amount": 1380,
    "direction": "debit",
-   "balance": 38771.6,
+   "balance": 26341.6,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],
@@ -9199,11 +10301,11 @@
    }
   },
   {
-   "i": 249,
+   "i": 278,
    "date": "2026-10-22",
    "amount": 60,
    "direction": "debit",
-   "balance": 38711.6,
+   "balance": 26281.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -9237,11 +10339,11 @@
    }
   },
   {
-   "i": 250,
+   "i": 279,
    "date": "2026-10-22",
    "amount": 418,
    "direction": "debit",
-   "balance": 38293.6,
+   "balance": 25863.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -9273,11 +10375,11 @@
    }
   },
   {
-   "i": 251,
+   "i": 280,
    "date": "2026-10-22",
    "amount": 120,
    "direction": "debit",
-   "balance": 38173.6,
+   "balance": 25743.6,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [
@@ -9311,11 +10413,11 @@
    }
   },
   {
-   "i": 252,
+   "i": 281,
    "date": "2026-10-23",
    "amount": 370,
    "direction": "debit",
-   "balance": 37803.6,
+   "balance": 25373.6,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -9347,11 +10449,11 @@
    }
   },
   {
-   "i": 253,
+   "i": 282,
    "date": "2026-10-23",
    "amount": 350,
    "direction": "debit",
-   "balance": 37453.6,
+   "balance": 25023.6,
    "suggestedCategory": "Entertainment",
    "suggestedType": "expense",
    "tags": [],
@@ -9383,11 +10485,11 @@
    }
   },
   {
-   "i": 254,
+   "i": 283,
    "date": "2026-10-23",
    "amount": 40,
    "direction": "debit",
-   "balance": 37413.6,
+   "balance": 24983.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -9421,11 +10523,11 @@
    }
   },
   {
-   "i": 255,
+   "i": 284,
    "date": "2026-10-23",
    "amount": 714,
    "direction": "debit",
-   "balance": 36699.6,
+   "balance": 24269.6,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -9457,11 +10559,11 @@
    }
   },
   {
-   "i": 256,
+   "i": 285,
    "date": "2026-10-24",
    "amount": 20,
    "direction": "debit",
-   "balance": 36679.6,
+   "balance": 24249.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -9495,11 +10597,11 @@
    }
   },
   {
-   "i": 257,
+   "i": 286,
    "date": "2026-10-24",
    "amount": 2135,
    "direction": "debit",
-   "balance": 34544.6,
+   "balance": 22114.6,
    "suggestedCategory": "Shopping",
    "suggestedType": "expense",
    "tags": [],
@@ -9531,11 +10633,11 @@
    }
   },
   {
-   "i": 258,
+   "i": 287,
    "date": "2026-10-24",
    "amount": 30,
    "direction": "debit",
-   "balance": 34514.6,
+   "balance": 22084.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -9569,11 +10671,49 @@
    }
   },
   {
-   "i": 259,
+   "i": 288,
+   "date": "2026-10-24",
+   "amount": 240,
+   "direction": "debit",
+   "balance": 21844.6,
+   "suggestedCategory": "Personal Care",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000151388/DR/ROYAL DRY CLEANERS/PYTM/paytmqr0000demo25@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000151388",
+     "counterpartyName": "ROYAL DRY CLEANERS",
+     "vpa": "paytmqr0000demo25@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-ROYAL DRY CLEANERS-paytmqr0000demo25@paytm-PYTM0000000-621000151388-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000151388",
+     "counterpartyName": "ROYAL DRY CLEANERS",
+     "vpa": "paytmqr0000demo25@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 289,
    "date": "2026-10-25",
    "amount": 60,
    "direction": "debit",
-   "balance": 34454.6,
+   "balance": 21784.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -9607,11 +10747,11 @@
    }
   },
   {
-   "i": 260,
+   "i": 290,
    "date": "2026-10-25",
    "amount": 284,
    "direction": "debit",
-   "balance": 34170.6,
+   "balance": 21500.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -9643,11 +10783,11 @@
    }
   },
   {
-   "i": 261,
+   "i": 291,
    "date": "2026-10-26",
    "amount": 502,
    "direction": "debit",
-   "balance": 33668.6,
+   "balance": 20998.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [],
@@ -9679,11 +10819,11 @@
    }
   },
   {
-   "i": 262,
+   "i": 292,
    "date": "2026-10-26",
    "amount": 200,
    "direction": "debit",
-   "balance": 33468.6,
+   "balance": 20798.6,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -9715,11 +10855,11 @@
    }
   },
   {
-   "i": 263,
+   "i": 293,
    "date": "2026-10-26",
    "amount": 178,
    "direction": "debit",
-   "balance": 33290.6,
+   "balance": 20620.6,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -9751,11 +10891,11 @@
    }
   },
   {
-   "i": 264,
+   "i": 294,
    "date": "2026-10-27",
    "amount": 60,
    "direction": "debit",
-   "balance": 33230.6,
+   "balance": 20560.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -9789,11 +10929,11 @@
    }
   },
   {
-   "i": 265,
+   "i": 295,
    "date": "2026-10-28",
    "amount": 206,
    "direction": "debit",
-   "balance": 33024.6,
+   "balance": 20354.6,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -9825,11 +10965,49 @@
    }
   },
   {
-   "i": 266,
+   "i": 296,
+   "date": "2026-10-28",
+   "amount": 170,
+   "direction": "debit",
+   "balance": 20184.6,
+   "suggestedCategory": "Help & Services",
+   "suggestedType": "expense",
+   "tags": [
+    "local_shop"
+   ],
+   "pdf": {
+    "narration": "UPI/621000155614/DR/SPEEDY COURIER/PYTM/paytmqr0000demo26@paytm/UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000155614",
+     "counterpartyName": "SPEEDY COURIER",
+     "vpa": "paytmqr0000demo26@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   },
+   "csv": {
+    "narration": "UPI-SPEEDY COURIER-paytmqr0000demo26@paytm-PYTM0000000-621000155614-UPI",
+    "expected": {
+     "channel": "UPI",
+     "direction": "debit",
+     "ref": "621000155614",
+     "counterpartyName": "SPEEDY COURIER",
+     "vpa": "paytmqr0000demo26@paytm",
+     "bankCode": "PYTM",
+     "note": null,
+     "payeeKind": "merchant"
+    }
+   }
+  },
+  {
+   "i": 297,
    "date": "2026-10-28",
    "amount": 201,
    "direction": "debit",
-   "balance": 32823.6,
+   "balance": 19983.6,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -9861,11 +11039,11 @@
    }
   },
   {
-   "i": 267,
+   "i": 298,
    "date": "2026-10-28",
    "amount": 300,
    "direction": "debit",
-   "balance": 32523.6,
+   "balance": 19683.6,
    "suggestedCategory": "Fuel",
    "suggestedType": "expense",
    "tags": [],
@@ -9897,11 +11075,11 @@
    }
   },
   {
-   "i": 268,
+   "i": 299,
    "date": "2026-10-29",
    "amount": 115,
    "direction": "debit",
-   "balance": 32408.6,
+   "balance": 19568.6,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -9933,11 +11111,11 @@
    }
   },
   {
-   "i": 269,
+   "i": 300,
    "date": "2026-10-29",
    "amount": 404,
    "direction": "debit",
-   "balance": 32004.6,
+   "balance": 19164.6,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -9969,11 +11147,11 @@
    }
   },
   {
-   "i": 270,
+   "i": 301,
    "date": "2026-10-30",
    "amount": 550,
    "direction": "debit",
-   "balance": 31454.6,
+   "balance": 18614.6,
    "suggestedCategory": "Fuel",
    "suggestedType": "expense",
    "tags": [],
@@ -10005,11 +11183,11 @@
    }
   },
   {
-   "i": 271,
+   "i": 302,
    "date": "2026-10-30",
    "amount": 15,
    "direction": "debit",
-   "balance": 31439.6,
+   "balance": 18599.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -10043,11 +11221,11 @@
    }
   },
   {
-   "i": 272,
+   "i": 303,
    "date": "2026-10-30",
    "amount": 25,
    "direction": "debit",
-   "balance": 31414.6,
+   "balance": 18574.6,
    "suggestedCategory": "Food & Dining",
    "suggestedType": "expense",
    "tags": [
@@ -10081,11 +11259,11 @@
    }
   },
   {
-   "i": 273,
+   "i": 304,
    "date": "2026-10-31",
    "amount": 54,
    "direction": "debit",
-   "balance": 31360.6,
+   "balance": 18520.6,
    "suggestedCategory": "Transport",
    "suggestedType": "expense",
    "tags": [],
@@ -10117,11 +11295,11 @@
    }
   },
   {
-   "i": 274,
+   "i": 305,
    "date": "2026-10-31",
    "amount": 651,
    "direction": "debit",
-   "balance": 30709.6,
+   "balance": 17869.6,
    "suggestedCategory": "Groceries",
    "suggestedType": "expense",
    "tags": [],
@@ -10153,11 +11331,11 @@
    }
   },
   {
-   "i": 275,
+   "i": 306,
    "date": "2026-10-31",
    "amount": 1180,
    "direction": "debit",
-   "balance": 29529.6,
+   "balance": 16689.6,
    "suggestedCategory": "Friends",
    "suggestedType": "transfer",
    "tags": [],

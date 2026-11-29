@@ -216,6 +216,38 @@ add(7, 28, null, 1770, { channel: 'CHARGES', category: 'Fees & Charges', note: '
 add(8, 29, null, 1770, { channel: 'CHARGES', category: 'Fees & Charges', note: 'SMS CHARGES FOR QE SEP26' });
 add(9, 10, null, 23600, { channel: 'CHARGES', category: 'Fees & Charges', note: 'DEBIT CARD ANNUAL FEE+GST' });
 
+// Local shops the app's rules can't categorize: no dictionary entry and no shop keyword in the
+// name, but a merchant UPI ID. They reach the on-device AI step (status 'ai').
+// Keep names within 20 characters (the PDF cuts longer ones), with no space as the 15th or 16th
+// character (the PDF wraps there and the space is lost). When adding one, check it against
+// src/categorize/merchants.ts and KEYWORDS in src/categorize/categorize.ts.
+// Added after everything above so the earlier rows keep their amounts, dates and references.
+const q = (n: number) => `q900000${n}@ybl`;
+const qr = (n: number) => `paytmqr0000demo${n}@paytm`;
+const LOCAL_SHOPS: { payee: Payee; amount: [number, number]; days: [month: number, day: number][] }[] = [
+  { payee: m('SUNRISE IDLI HOUSE', q(201), 'IOBA', 'Food & Dining'), amount: [60, 180], days: [[7, 7], [8, 4], [8, 25], [9, 15]] },
+  { payee: m('AMRITSARI PARATHA', qr(21), 'PYTM', 'Food & Dining'), amount: [110, 320], days: [[7, 22], [9, 6]] },
+  { payee: m('GREEN LEAF ORGANICS', q(202), 'YESB', 'Groceries'), amount: [220, 640], days: [[7, 9], [8, 11], [9, 9]] },
+  { payee: m('ANNAI RICE TRADERS', qr(22), 'PYTM', 'Groceries'), amount: [450, 900], days: [[7, 4], [9, 3]] },
+  { payee: m('AQUA WATER SUPPLY', q(203), 'IOBA', 'Utilities'), amount: [80, 160], days: [[7, 10], [8, 10], [9, 11]] },
+  { payee: m('SAI AUTO SPARES', q(204), 'CNRB', 'Transport'), amount: [180, 760], days: [[7, 17], [9, 21]] },
+  { payee: m('ANAND CYCLE REPAIRS', qr(23), 'PYTM', 'Transport'), amount: [60, 240], days: [[8, 13]] },
+  { payee: m('MOONLIGHT OPTICS', q(205), 'YESB', 'Health'), amount: [650, 1400], days: [[8, 19]] },
+  { payee: m('SMILE ORTHOCARE', qr(24), 'PYTM', 'Health'), amount: [400, 900], days: [[7, 24], [8, 23]] },
+  { payee: m('PRIYA BEAUTY STUDIO', q(206), 'HDFC', 'Personal Care'), amount: [250, 700], days: [[7, 15], [9, 18]] },
+  { payee: m('ROYAL DRY CLEANERS', qr(25), 'PYTM', 'Personal Care'), amount: [120, 360], days: [[7, 19], [8, 8], [9, 24]] },
+  { payee: m('RAINBOW TOY HOUSE', q(207), 'UTIB', 'Shopping'), amount: [200, 650], days: [[8, 27]] },
+  { payee: m('VIDYA COACHING', q(208), 'SBIN', 'Education'), amount: [800, 800], days: [[7, 6], [8, 7], [9, 7]] },
+  { payee: m('SPEEDY COURIER', qr(26), 'PYTM', 'Help & Services'), amount: [70, 220], days: [[7, 27], [9, 28]] },
+];
+for (const shop of LOCAL_SHOPS) {
+  const { name } = shop.payee;
+  if (name.length > 20 || name[14] === ' ' || name[15] === ' ') throw new Error('shop name will not survive the PDF layout: ' + name);
+  for (const [mo, d] of shop.days) {
+    add(mo, d, shop.payee, rupees(shop.amount[0], shop.amount[1], 10), { tags: ['local_shop'] });
+  }
+}
+
 const OPENING = 4218650; // paise
 txns.sort((a, b) => a.date.getTime() - b.date.getTime() || a.order - b.order);
 let balance = OPENING;

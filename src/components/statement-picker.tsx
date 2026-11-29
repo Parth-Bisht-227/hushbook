@@ -5,12 +5,20 @@ import { FolderOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { startImport, startSampleImport, STATEMENT_ACCEPT } from '@/pipeline/importRun'
 
-export function OpenStatementButton({ children = 'Open statement', className }: { children?: ReactNode; className?: string }) {
+export function OpenStatementButton({
+  children = 'Open statement',
+  className,
+  variant = 'default',
+}: {
+  children?: ReactNode
+  className?: string
+  variant?: 'default' | 'outline'
+}) {
   const input = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
   return (
     <>
-      <Button className={className} onClick={() => input.current?.click()}>
+      <Button variant={variant} className={className} onClick={() => input.current?.click()}>
         <FolderOpen aria-hidden="true" />
         {children}
       </Button>

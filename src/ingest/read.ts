@@ -5,6 +5,8 @@ import { findHeader, tableToTxns, type TableResult } from './table'
 
 export type StatementFormat = 'csv' | 'xlsx' | 'pdf'
 export type ReadResult = TableResult & { format: StatementFormat; pages: number | null }
+/** The file as a grid of cells, before columns are matched (kept in memory only). */
+export type RawTable = { rows: string[][]; format: StatementFormat; pages: number | null }
 
 export class PasswordNeededError extends Error {
   wrongPassword: boolean
@@ -68,13 +70,18 @@ export async function pdfToItems(data: ArrayBuffer, password?: string): Promise<
   return pages
 }
 
-export async function readStatement(file: File, password?: string): Promise<ReadResult> {
+export async function readTable(file: File, password?: string): Promise<RawTable> {
   const format = formatOf(file)
   if (format === 'pdf') {
     const pages = await pdfToItems(await file.arrayBuffer(), password)
     if (!pages.some((p) => p.some((it) => it.str.trim()))) throw new ScannedPdfError()
-    return { ...tableToTxns(pdfItemsToRows(pages)), format, pages: pages.length }
+    return { rows: pdfItemsToRows(pages), format, pages: pages.length }
   }
   const rows = format === 'xlsx' ? await readXlsx(file) : await readCsv(file)
-  return { ...tableToTxns(rows), format, pages: null }
+  return { rows, format, pages: null }
+}
+
+export async function readStatement(file: File, password?: string): Promise<ReadResult> {
+  const t = await readTable(file, password)
+  return { ...tableToTxns(t.rows), format: t.format, pages: t.pages }
 }

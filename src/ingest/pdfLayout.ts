@@ -348,7 +348,9 @@ export function pdfItemsToRows(pages: PdfItem[][]): string[][] {
         if (!text) text = piece.text
         else {
           const lineStart = idx === 0
-          const glue = lineStart && (lastRight >= maxRight - 3 || /[/-]$/.test(text) || /^[/-]/.test(piece.text))
+          // "…setup for" + "Demo Cafe": a lowercase end and a capital start is a new word, not a cut one
+          const newWord = /[a-z]$/.test(text) && /^[A-Z]/.test(piece.text)
+          const glue = lineStart && ((lastRight >= maxRight - 3 && !newWord) || /[/-]$/.test(text) || /^[/-]/.test(piece.text))
           text += (glue ? '' : ' ') + piece.text
         }
         lastRight = piece.right

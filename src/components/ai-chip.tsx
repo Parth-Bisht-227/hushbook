@@ -2,6 +2,7 @@
 // Green (device) = work that stays here. Sunflower (cloud) = goes to Gemini; used only on Ask.
 import { Cloud, Cpu, Lock } from 'lucide-react'
 import { useDeviceStatus } from '@/ai/useDeviceStatus'
+import { DEVICE_STATUS_LABEL } from '@/ai/device'
 import { cn } from '@/lib/utils'
 
 export type ChipKind = 'ai' | 'local' | 'cloud'
@@ -46,7 +47,11 @@ export function AiChip({ kind = 'ai' }: { kind?: ChipKind }) {
   const ready = status === 'available'
   const downloading = status === 'downloading'
   return (
-    <span className={cn(base, ready || downloading ? device : 'bg-muted text-muted-foreground')} aria-live="polite">
+    <span
+      className={cn(base, ready || downloading ? device : 'bg-muted text-muted-foreground')}
+      aria-live="polite"
+      title={status ? `Chrome's on-device model: ${DEVICE_STATUS_LABEL[status]} (${status})` : undefined}
+    >
       <Cpu aria-hidden="true" />
       {status === null ? (
         <Label desktop="Checking on-device AI" phone="Checking" />

@@ -38,6 +38,12 @@ export type Payee = {
   vpa: string | null
   alias: string | null // what the user calls them ("Landlord"); shown instead of the raw name
   skipped?: boolean // "Skip for now" on the question card
+  // a shop's category from AI, by its sanitized name (applied to its future payments too)
+  categoryId?: string
+  categoryBy?: 'on_device' | 'in_cloud'
+  aiTried?: boolean // the AI was asked and wasn't sure: don't ask again
+  // Gemini Nano's suggested answer for a question card, per direction ('unsure' = no clue)
+  aiHints?: Partial<Record<Direction, string>>
 }
 
 export type Rule = { id?: number; payeeKey: string; direction?: Direction; categoryId: string; createdAt: string }
@@ -45,11 +51,15 @@ export type ImportRecord = { id?: number; fileName: string; format: string; rowC
 export type Receipt = {
   id?: number
   time: string
-  feature: 'categorize' | 'ask'
+  feature: 'categorize' | 'hints' | 'summary' | 'ask'
   inferenceSource: 'on_device' | 'in_cloud'
   payloadPreview: string // exactly what was sent (cloud) or processed (device)
+  items?: string[] // the strings that matter in the payload (shop names, the question, each total)
   bytes: number
 }
+
+/** A statement layout the user confirmed in "Check the columns", found again by its header row. */
+export type Layout = { signature: string; columns: Partial<Record<string, number>>; savedAt: string }
 
 export class HushbookDB extends Dexie {
   transactions!: EntityTable<Txn, 'id'>
@@ -58,6 +68,7 @@ export class HushbookDB extends Dexie {
   rules!: EntityTable<Rule, 'id'>
   imports!: EntityTable<ImportRecord, 'id'>
   receipts!: EntityTable<Receipt, 'id'>
+  layouts!: EntityTable<Layout, 'signature'>
 
   constructor(name = 'hushbook') {
     super(name)
@@ -78,6 +89,10 @@ export class HushbookDB extends Dexie {
     this.version(3).upgrade(async (tx) => {
       for (const c of DEFAULT_CATEGORIES) await tx.table('categories').update(c.id, { name: c.name, emoji: c.emoji })
     })
+    // v4: remembered column layouts ("Check the columns")
+    this.version(4).stores({ layouts: '&signature' })
+    // v5: index UPI references, so a payment already read from another source (bank / Paytm) is skipped
+    this.version(5).stores({ transactions: '++id, &dedupeKey, importId, date, payeeKey, categoryId, status, ref' })
     this.on('populate', (tx) => tx.table('categories').bulkAdd(DEFAULT_CATEGORIES))
   }
 }

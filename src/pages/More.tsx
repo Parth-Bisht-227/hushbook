@@ -4,6 +4,7 @@ import { Link, Navigate } from 'react-router'
 import { Brand } from '@/components/brand'
 import { Page } from '@/components/layout/Page'
 import { ThemeSwitch } from '@/components/theme-switch'
+import { resetIfFinished } from '@/pipeline/importRun'
 
 const LINKS = [
   { to: '/add', label: 'Add statement', Icon: FileUp },
@@ -21,6 +22,8 @@ export default function MorePage() {
           <Link
             key={to}
             to={to}
+            // a finished import (its result card) shouldn't greet the next statement
+            onClick={() => to === '/add' && resetIfFinished()}
             className="flex items-center gap-3 border-t border-border py-3.5 font-medium first:border-t-0 [&_svg]:size-[18px]"
           >
             <Icon aria-hidden="true" className="text-primary" />

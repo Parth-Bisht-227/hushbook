@@ -40,12 +40,13 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [ ] Nano fallback for low-confidence narrations (ONLY_ON_DEVICE)
 - [x] Payee classification (merchant / person / unknown) (`src/categorize/payee.ts`)
 - [x] Categorization: user rules → channel rules → ~330-merchant dictionary → shop keywords (sample: 242/276 auto, 100% right; 34 rows → 9 payees ask)
-- [ ] AI step: unknown merchants → PREFER_ON_DEVICE (sanitized names) + on-device hints for people
+- [x] Phase C AI step: unknown shops → `sanitizedModel` (PREFER_ON_DEVICE, names only; runs on Nano, or after the Privacy Preview when there's no Nano) + Gemini Nano hints for people (ONLY_ON_DEVICE) + Nano month sentence (numbers checked against the facts) (`src/ai/shops.ts`, `hints.ts`, `summary.ts`)
 - [x] App shell (Phase A): Leaf theme + fonts, sidebar / phone tab bar, AI state chip, System/Light/Dark switch, routes for all screens
 - [x] Phase B: Home (AI states + Nano download), Add statement (reading / done / password / scanned / error), People (one at a time, list, answered + change/undo, skip, keyboard 1–7, one-off payments, new category on the spot)
-- [ ] Dashboard + insights (recurring, small leaks)
+- [x] Phase C: Overview (month sentence, totals, people to-do, where it went, every month, sent to Gemini, latest entries, empty month) (`src/pages/Overview.tsx`, `src/insights/month.ts`)
+- [x] Phase C: "Check the columns" when no header matches or the balance doesn't add up; guessed columns, remembered per bank layout (Dexie `layouts`)
 - [ ] Ask: cloud chat with local function tools (incl. savings goal / what-if projection)
-- [ ] Privacy Preview + Receipt
+- [ ] Privacy Preview + Receipt (shop-name preview + receipt logging done in Phase C; Privacy screen and Ask approval in Phase D)
 - [ ] Manual add/edit, custom categories, backup export + data-loss warning
 - [ ] Remote Config, Firestore merchant dictionary, PWA
 - [ ] Deploy to Firebase Hosting with reCAPTCHA Enterprise App Check
@@ -72,6 +73,9 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-29 · main · Committed Phase C + UPI-app (Paytm-style) histories: year-less dates, "Money sent to…" wording, notes column, +/− amounts; same UPI ref + amount = already added (db v5 `ref` index); totals sized by container, new-category Cancel, phone Add statement button; 26 tests green.
+- 2026-11-29 · main · Phase C: AI step (Nano shops / cloud preview, people hints, month sentence), Check the columns, Overview; 23 tests green.
+- 2026-11-29 · research · Added 14 local shops (31 rows) to the sample so 31 rows are status `ai`; sample now 307 rows, bank PDFs regenerated, checker 14/14 (committed with Phase C).
 - 2026-11-29 · main · Committed parser fixes (14/14 bank PDFs) + research PDFs; "A service" answers now save to "Help & Services" (db v3 renames it).
 - 2026-11-29 · pdf-parser · `src/ingest` reads all 14 synthetic bank PDFs (checker 14/14): per-document row spacing, split dates, narration x-alignment, headerless column inference, §7.5 synonyms; +6 layout tests (17 green, uncommitted).
 - 2026-11-29 · research · Per-bank PDF layouts + 14 synthetic PDFs; parser fails on SBI split dates, HDFC/Axis narration wrap and others (uncommitted).

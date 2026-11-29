@@ -29,10 +29,28 @@ export async function processRows(
   meta: { fileName: string; format: string; warnings?: string[] },
 ): Promise<ImportSummary> {
   const rules = await db.rules.toArray()
+  const knownPayees = new Map((await db.payees.toArray()).map((p) => [p.key, p]))
   const existing = new Set(
     (await db.transactions.where('dedupeKey').anyOf(raw.map(dedupeKey)).toArray()).map((t) => t.dedupeKey),
   )
-  const fresh = raw.filter((r) => !existing.has(dedupeKey(r)))
+  const parsed = new Map(
+    raw.map((r) => {
+      const p = parseNarration(r.narration, r.direction)
+      if (!p.ref && r.refColumn && /^\d{12}$/.test(r.refColumn)) p.ref = r.refColumn
+      return [r, p] as const
+    }),
+  )
+  // The same UPI payment in the bank statement and in Paytm's history is worded differently, but both
+  // carry its 12-digit UPI reference: same reference, amount and direction = already in Hushbook.
+  const refs = [...new Set([...parsed.values()].flatMap((p) => (p.ref && /^\d{12}$/.test(p.ref) ? [p.ref] : [])))]
+  const refKey = (ref: string | null, amount: number, direction: Direction) => `${ref}|${amount.toFixed(2)}|${direction}`
+  const knownRefs = new Set(
+    (refs.length ? await db.transactions.where('ref').anyOf(refs).toArray() : []).map((t) => refKey(t.ref, t.amount, t.direction)),
+  )
+  const fresh = raw.filter((r) => {
+    const p = parsed.get(r)!
+    return !existing.has(dedupeKey(r)) && !(p.ref && /^\d{12}$/.test(p.ref) && knownRefs.has(refKey(p.ref, r.amount, r.direction)))
+  })
 
   return db.transaction('rw', [db.transactions, db.payees, db.imports], async () => {
     const importId = await db.imports.add({
@@ -44,10 +62,12 @@ export async function processRows(
     })
     const payees = new Map<string, Payee>()
     const txns: Txn[] = fresh.map((r) => {
-      const p = parseNarration(r.narration, r.direction)
-      if (!p.ref && r.refColumn && /^\d{12}$/.test(r.refColumn)) p.ref = r.refColumn
+      const p = parsed.get(r)!
       const payee = classifyPayee(p)
-      const result = categorize(p, payee, rules)
+      let result = categorize(p, payee, rules)
+      // a shop the AI already categorized (by its name) keeps that category for new payments
+      const shopCat = payee.key ? knownPayees.get(payee.key)?.categoryId : undefined
+      if (result.status === 'ai' && shopCat) result = { status: 'done', categoryId: shopCat, source: 'ai' }
       if (payee.key && payee.kind && !payees.has(payee.key)) {
         payees.set(payee.key, { key: payee.key, displayName: payee.displayName ?? payee.key, kind: payee.kind, vpa: p.vpa, alias: null })
       }
@@ -184,6 +204,7 @@ export type QuestionCard = {
   all: Pick<Txn, 'id' | 'date' | 'amount' | 'note'>[]
   notes: string[] // distinct UPI notes, most recent first
   hint: string | null
+  hintBy: 'code' | 'nano' | null // from the payment note (code), or Gemini Nano's guess on this device
   skipped: boolean
 }
 
@@ -200,6 +221,8 @@ export async function questionCards(db: HushbookDB): Promise<QuestionCard[]> {
     const hints = sorted.map((t) => t.hint).filter(Boolean) as string[]
     const topHint = hints.sort((a, b) => hints.filter((h) => h === b).length - hints.filter((h) => h === a).length)[0] ?? null
     const key = sorted[0].payeeKey ?? sorted[0].dedupeKey
+    const nano = payees.get(key)?.aiHints?.[sorted[0].direction]
+    const nanoHint = nano && nano !== 'unsure' ? nano : null
     return {
       payeeKey: key,
       payee: payees.get(key),
@@ -211,10 +234,54 @@ export async function questionCards(db: HushbookDB): Promise<QuestionCard[]> {
       latest: sorted.slice(0, 3).map(({ id, date, amount, note }) => ({ id, date, amount, note })),
       all: sorted.map(({ id, date, amount, note }) => ({ id, date, amount, note })),
       notes: [...new Set(sorted.map((t) => t.note?.trim()).filter((n): n is string => !!n))],
-      hint: topHint,
+      hint: topHint ?? nanoHint,
+      hintBy: topHint ? 'code' : nanoHint ? 'nano' : null,
       skipped: !!payees.get(key)?.skipped,
     }
   })
   // skipped cards go last; otherwise biggest money first
   return cards.sort((a, b) => Number(a.skipped) - Number(b.skipped) || b.total - a.total)
+}
+
+// ---------- AI step: unknown shops (names only) ----------
+
+/** A shop the rules couldn't categorize. Only its name may be used by the AI, never its payments. */
+export type PendingShop = { payeeKey: string; displayName: string; income: boolean; count: number }
+
+export async function pendingShops(db: HushbookDB): Promise<PendingShop[]> {
+  const txns = await db.transactions.where('status').equals('ai').toArray()
+  const groups = new Map<string, Txn[]>()
+  for (const t of txns) if (t.payeeKey) groups.set(t.payeeKey, [...(groups.get(t.payeeKey) ?? []), t])
+  const payees = await db.payees.bulkGet([...groups.keys()])
+  return payees
+    .filter((p): p is Payee => !!p && p.kind === 'merchant' && !p.aiTried && !p.categoryId)
+    .map((p) => {
+      const list = groups.get(p.key)!
+      return { payeeKey: p.key, displayName: p.displayName, income: list.every((t) => t.direction === 'credit'), count: list.length }
+    })
+    .sort((a, b) => b.count - a.count)
+}
+
+/** Save the AI's answers: the shop keeps the category, and its waiting payments get it. */
+export async function applyShopCategories(
+  db: HushbookDB,
+  answers: { payeeKey: string; categoryId: string | null }[],
+  by: 'on_device' | 'in_cloud',
+): Promise<number> {
+  let changed = 0
+  await db.transaction('rw', [db.payees, db.transactions], async () => {
+    for (const { payeeKey, categoryId } of answers) {
+      if (!categoryId) {
+        await db.payees.update(payeeKey, { aiTried: true })
+        continue
+      }
+      await db.payees.update(payeeKey, { categoryId, categoryBy: by })
+      changed += await db.transactions
+        .where('payeeKey')
+        .equals(payeeKey)
+        .filter((t) => t.status === 'ai')
+        .modify({ categoryId, status: 'done', source: 'ai' })
+    }
+  })
+  return changed
 }

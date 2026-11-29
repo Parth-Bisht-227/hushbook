@@ -20,6 +20,15 @@ export const app = initializeApp(firebaseConfig)
 if (import.meta.env.DEV) {
   ;(self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
     import.meta.env.VITE_APPCHECK_DEBUG_TOKEN || true
+  // The SDK always console.logs the debug token in debug mode. When ours comes from .env.local,
+  // hide that one line so the token never shows up in screenshots or shared console logs.
+  if (import.meta.env.VITE_APPCHECK_DEBUG_TOKEN) {
+    const log = console.log
+    console.log = (...args: unknown[]) => {
+      if (typeof args[0] === 'string' && args[0].startsWith('Firebase App Check debug token')) return
+      log(...args)
+    }
+  }
 }
 
 export const appCheck = initializeAppCheck(app, {

@@ -30,7 +30,8 @@ export function ThemeSwitch({ labels = false, className }: { labels?: boolean; c
             )}
           >
             <Icon aria-hidden="true" />
-            {(showLabel || labels) && <span>{label}</span>}
+            {/* Mukta sits high in its line box: nudge the label down to the icon's centre */}
+            {(showLabel || labels) && <span className="translate-y-[1.5px] leading-none">{label}</span>}
           </button>
         )
       })}

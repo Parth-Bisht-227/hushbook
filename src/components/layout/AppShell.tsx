@@ -71,7 +71,7 @@ function Sidebar({ waiting }: { waiting: number }) {
         ))}
       </nav>
       <div className="mt-auto flex flex-col gap-3">
-        <ThemeSwitch />
+        <ThemeSwitch className="w-full" />
         <Button className="w-full" onClick={() => {
             resetIfFinished()
             navigate('/add')

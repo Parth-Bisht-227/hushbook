@@ -340,6 +340,38 @@ function parseOther(s: string): Fields {
   return genericFields(bp ? s.slice(bp[0].length) : s)
 }
 
+// ---------- UPI apps (Paytm, PhonePe, Google Pay history) ----------
+// "Money sent to Asha Demo UPI ID: ******1234@ybl on UPI Ref No: 123456789012 Tag: # Money Transfer"
+// "Automatic payment of ₹199 setup for Demo Cafe UPI ID: democafe@okaxis UPI Ref No: … Note: …"
+// "Paid to Demo Cafe … UTR No: 123456789012", "Received from Asha Demo … UPI transaction ID: …"
+const APP_LEAD =
+  /^(Money sent to|Sent to|Paid to|Payment to|Money received from|Received from|Automatic payment of\s*(?:₹|Rs\.?)?\s*[\d,.]+\s*(?:setup|set up)?\s*(?:for|to)|Auto ?pay(?:ment)?\s+(?:for|to))\s+/i
+const APP_MARK = /\b(?:UPI ID|UPI Ref(?:erence)?\.? No|UPI transaction ID|UTR No|Transaction ID|Note|Tag)\b\.?:?/i
+
+export function isUpiAppLine(s: string): boolean {
+  return APP_LEAD.test(s) && /\b(?:UPI|UTR)\b/i.test(s)
+}
+
+function parseUpiApp(s: string): Fields {
+  const lead = APP_LEAD.exec(s)!
+  const rest = s.slice(lead[0].length)
+  const cut = APP_MARK.exec(rest)
+  const name = (cut ? rest.slice(0, cut.index) : rest).replace(/[\s,;-]+$/, '').trim()
+  const vpa = /UPI ID:?\s*([\w.*-]+@[A-Za-z][A-Za-z0-9.]*)/i.exec(s)?.[1] ?? null
+  const ref = /(?:UPI Ref(?:erence)?\.? No|UPI transaction ID|UTR No|Transaction ID)\.?:?\s*(\d{12})(?!\d)/i.exec(s)?.[1] ?? null
+  const note = /\bNote:\s*(.*?)(?=\s+Tag:|$)/i.exec(s)?.[1] ?? null
+  const mandate = /^Auto/i.test(lead[1])
+  return {
+    ...EMPTY,
+    counterpartyName: name || null,
+    // apps mask the payee's UPI ID ("******1234@ybl"): useless for telling people apart, so not kept
+    vpa: vpa && !vpa.includes('*') ? vpa : null,
+    ref,
+    note,
+    p2x: mandate ? 'P2M' : null,
+  }
+}
+
 // ---------- entry point ----------
 // Short bank codes some banks print where the note would be ("…/Asha Demo/UBI/NA"); not a note.
 const BANK_SHORT = new Set(
@@ -359,9 +391,11 @@ function realNote(note: string | null | undefined): string | null {
 
 export function parseNarration(raw: string, direction: Direction): ParsedNarration {
   const s = cleanNarration(raw)
-  const channel = detectChannel(s, direction)
+  const app = isUpiAppLine(s)
+  const channel = app ? 'UPI' : detectChannel(s, direction)
   let f: Fields
-  switch (channel) {
+  if (app) f = parseUpiApp(s)
+  else switch (channel) {
     case 'UPI': f = parseUpi(s); break
     case 'NEFT': case 'IMPS': case 'RTGS': f = parseBankTransfer(s, channel); break
     case 'ATM': f = parseAtm(s); break
