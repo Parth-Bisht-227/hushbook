@@ -80,3 +80,20 @@ describe('Ask tools on the sample statement', async () => {
     expect(rec.every_month.some((r) => /^Person [A-Z]$/.test(r.to))).toBe(true)
   })
 })
+
+describe('long chats', () => {
+  it('keeps only the last questions, each with its tool turns and answer', async () => {
+    const { trimHistory } = await import('./history')
+    const turn = (n: number) => [
+      { role: 'user', parts: [{ text: `question ${n}` }] },
+      { role: 'model', parts: [{ functionCall: { name: 'get_overview', args: {} } }] },
+      { role: 'user', parts: [{ functionResponse: { name: 'get_overview', response: {} } }] },
+      { role: 'model', parts: [{ text: `answer ${n}` }] },
+    ]
+    const history = [1, 2, 3, 4, 5].flatMap(turn) as never[]
+    const kept = trimHistory(history, 2) as { parts: { text?: string }[] }[]
+    expect(kept).toHaveLength(8)
+    expect(kept[0].parts[0].text).toBe('question 4')
+    expect(trimHistory(history.slice(0, 4), 2)).toHaveLength(4)
+  })
+})

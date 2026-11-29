@@ -14,6 +14,7 @@ import { byteSize, logReceipt } from '@/ai/receipt'
 import { addMonths, monthLabel } from '@/insights/month'
 import { getSetting, setSetting } from '@/lib/settings'
 import { PeopleMask } from './mask'
+import { KEEP_QUESTIONS, trimHistory } from './history'
 import { describeCall, runTool, TOOL_DECLARATIONS, type AskData } from './tools'
 
 const MAX_ROUNDS = 6
@@ -165,7 +166,13 @@ export async function ask(question: string): Promise<void> {
   const sent: SentPart[] = [{ label: 'Your question', payload: sentQuestion }]
   const gen = generation
   try {
-    chat ??= chatModel([{ functionDeclarations: TOOL_DECLARATIONS }], systemPrompt(data)).startChat({ history: resume?.history ?? [] })
+    const model = () => chatModel([{ functionDeclarations: TOOL_DECLARATIONS }], systemPrompt(data))
+    if (!chat) chat = model().startChat({ history: trimHistory(resume?.history ?? [], KEEP_QUESTIONS - 1) })
+    else {
+      const history = await chat.getHistory()
+      const trimmed = trimHistory(history, KEEP_QUESTIONS - 1) // room for this question
+      if (trimmed.length < history.length) chat = model().startChat({ history: trimmed })
+    }
     await logReceipt({ feature: 'ask', inferenceSource: 'in_cloud', payloadPreview: sentQuestion, items: [sentQuestion] })
     let res = await chat.sendMessage(sentQuestion)
     if (gen !== generation) return

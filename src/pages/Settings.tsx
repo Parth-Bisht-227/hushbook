@@ -1,6 +1,7 @@
 // Settings: how the app looks, installing it, your data (backup / restore / clear) and what may go
 // to Gemini. Privacy keeps the receipt, your statements and the note about the cloud AI.
-import { Download, Smartphone } from "lucide-react";
+import { Download, ExternalLink, Smartphone } from "lucide-react";
+import { Brand } from "@/components/brand";
 import { Page } from "@/components/layout/Page";
 import { Panel, PanelTitle } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
@@ -60,6 +61,20 @@ export default function SettingsPage() {
           <InstallApp />
         </div>
       </div>
+      <footer className="mt-auto flex flex-col items-center gap-1.5 pt-8 text-center text-[14px] text-muted-foreground">
+        <Brand />
+        <p className="m-0 mt-1 text-[16px] font-semibold text-foreground">Thank you for trying Hushbook! ❤️</p>
+        <p className="m-0">Built with love &amp; tokens by Parth &amp; Claude.</p>
+        <a
+          href="https://github.com/Parth-Bisht-227/hushbook"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Source code on GitHub
+          <ExternalLink className="size-3.5" aria-hidden="true" />
+        </a>
+      </footer>
     </Page>
   );
 }

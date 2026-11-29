@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { ArrowUp, Cloud, LoaderCircle, MessageCircle, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
 import { Page } from "@/components/layout/Page";
-import { EmptyState } from "@/components/blocks";
+import { EmptyState, linkClass } from "@/components/blocks";
 import { OpenStatementButton, TrySampleButton } from "@/components/statement-picker";
 import { Button } from "@/components/ui/button";
 import { db } from "@/db/db";
@@ -12,6 +12,7 @@ import { byteSize } from "@/ai/receipt";
 import { answerApproval, ask, deleteChat, newChat, openChat, previewMask, restoreLatest, useAsk, type AskMessage, type PendingCall } from "@/ask/session";
 import type { PeopleMask } from "@/ask/mask";
 import { cn } from "@/lib/utils";
+import { KEEP_QUESTIONS } from "@/ask/history";
 
 // Starters that work with the data there is: month-to-month questions only once there are 2+ months.
 const STARTERS_ONE_MONTH = [
@@ -333,6 +334,15 @@ export default function AskPage() {
           send();
         }}
       >
+        {s.messages.filter((m) => m.role === "user").length >= 20 && (
+          <p className="m-0 text-[13px] text-muted-foreground">
+            Long chat: Gemini now remembers only your last {KEEP_QUESTIONS} questions.{" "}
+            <button type="button" className={cn(linkClass, "text-[13px]")} onClick={() => newChat()}>
+              Start a new chat
+            </button>{" "}
+            for a fresh topic.
+          </p>
+        )}
         <WillSee text={text} mask={mask} />
         <div className="flex items-end gap-2">
           <textarea
