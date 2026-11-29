@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaf coin: making the coin read</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600&family=Mukta:wght@400;600&display=swap">
+<style>
+:root { --bg:#f6f6f7; --surface:#fff; --text:#18181b; --muted:#5c5c66; --border:#e4e4e8; --soft:#e1f5e8; --soft-t:#0b5e2e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111113; --surface:#1a1a1e; --text:#ededf0; --muted:#a3a3ad; --border:#2b2b31; --soft:#12321f; --soft-t:#9ce8b8; color-scheme: dark; } }
+body { margin:0; background:var(--bg); color:var(--text); font:400 16px/1.55 Mukta, system-ui, sans-serif; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font: 600 32px/1.15 "Anek Latin", sans-serif; margin: 0 0 6px; }
+.intro { color: var(--muted); margin: 0 0 20px; max-width: 68ch; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display:flex; flex-direction:column; gap: 10px; }
+.card h2 { font: 600 20px/1.2 "Anek Latin", sans-serif; margin: 0; display:flex; gap: 8px; align-items:center; flex-wrap: wrap; }
+.rec { font: 600 12px/1 Mukta, sans-serif; padding: 5px 9px; border-radius: 999px; background: var(--soft); color: var(--soft-t); }
+.sizes { display:flex; align-items:flex-end; gap: 14px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+</style>
+<div class="wrap">
+  <h1>Leaf coin: making the coin read</h1>
+  <p class="intro">The same leaf in four versions of the coin, each at app-icon size, 32 px and 16 px (browser tab). The goal: someone should see “coin” without being told.</p>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const G = '#11803f';
+const LEAF = (cx, cy, s) => `<g transform="translate(${cx} ${cy}) scale(${s}) translate(-32 -32)"><path d="M17 47 C15 29 29 15 47 17 C49 35 35 49 17 47 Z" fill="${G}"/><path d="M21 43 C25 36 30 31 37 27" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></g>`;
+const V = [
+  { name: 'Now', note: 'A leaf in a white circle. Reads as a badge or button, not money.',
+    art: () => `<circle cx="32" cy="32" r="22" fill="#fff"/><circle cx="32" cy="32" r="18.5" fill="none" stroke="${G}" stroke-width="1.2" stroke-opacity=".35"/>${LEAF(32, 32, .62)}` },
+  { name: 'Ridged edge', note: 'Notches around the rim, like a real coin. Clear when large, but the ridges blur at tab size.',
+    art: () => `<circle cx="32" cy="32" r="22" fill="#fff"/><circle cx="32" cy="32" r="20.6" fill="none" stroke="${G}" stroke-width="2.2" stroke-dasharray="1.6 2.1"/>${LEAF(32, 32, .56)}` },
+  { name: 'Thickness', note: 'A visible edge under the face, as if the coin is tilted slightly. Reads as a coin at every size.',
+    art: () => `<circle cx="32" cy="35.5" r="21" fill="#fff" fill-opacity=".55"/><circle cx="32" cy="31" r="21" fill="#fff"/>${LEAF(32, 31, .58)}` },
+  { name: 'Thickness + ridges', rec: true, note: 'The tilted edge plus a soft ridge ring on the face. The most “coin” and still clean small. My pick.',
+    art: () => `<circle cx="32" cy="35.5" r="21" fill="#fff" fill-opacity=".55"/><circle cx="32" cy="31" r="21" fill="#fff"/><circle cx="32" cy="31" r="18.4" fill="none" stroke="${G}" stroke-width="1.6" stroke-dasharray="1.4 2" stroke-opacity=".55"/>${LEAF(32, 31, .52)}` },
+  { name: 'Small stack', note: 'The leaf coin on two coin edges. Unmistakably money, but busier and less like a single mark.',
+    art: () => `<rect x="12" y="45" width="40" height="7" rx="3.5" fill="#fff" fill-opacity=".5"/><rect x="12" y="39" width="40" height="7" rx="3.5" fill="#fff" fill-opacity=".75"/><circle cx="32" cy="26" r="17" fill="#fff"/>${LEAF(32, 26, .47)}` },
+];
+const tile = (v, size) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-label="${v.name}"><rect width="64" height="64" rx="14" fill="${G}"/>${v.art()}</svg>`;
+document.getElementById('grid').innerHTML = V.map(v => `<section class="card"><h2>${v.name}${v.rec ? ' <span class="rec">My pick</span>' : ''}</h2><div class="sizes">${tile(v, 120)}${tile(v, 32)}${tile(v, 16)}</div><p>${v.note}</p></section>`).join('');
+</script>

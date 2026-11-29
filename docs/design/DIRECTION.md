@@ -1,8 +1,8 @@
 # Direction contract: Leaf (v2)
 
-Scope: the Hushbook app, all eight screens (Home, Import, Questions, Overview, Entries, Ask, Categories, Privacy), desktop and phone (PWA), light and dark. Mode: Operate. First review batch: Overview and Ask.
+Scope: the Hushbook app, all eight screens (Home, Add statement, People, Overview, Entries, Ask, Categories, Privacy), desktop and phone (PWA), light and dark. Mode: Operate. First review batch: Overview and Ask.
 
-Unresolved: logo (owner's idea: money shaped like a leaf); the sidebar shows a placeholder mark until it is chosen.
+Logo: Leaf book (chosen 2026-11-29): two leaves opening like a book's pages, with a stem for the spine. Assets in docs/design/assets/ (hushbook-mark.svg, hushbook-mark-dark.svg, hushbook-app-icon.svg, hushbook-app-icon-maskable.svg).
 
 ## Direction contract
 
@@ -12,11 +12,11 @@ OWN-WORLD: Leaf. Untinted neutral greys, one fresh green (#11803f light, #4ccf7f
 
 STORY: The visitor reads one sentence and knows the month, sees four totals on one line, is told which people need an answer, and approves every word that leaves the device before it goes.
 
-FIRST VIEWPORT: White sidebar (wordmark, six nav items, Import button) on the left. Main: month switcher and AI state chip on top, the lead sentence at 27px, the totals strip (In, Out, Into savings, Left over), the questions row with "Answer questions", then "Where it went" ranked bars beside "Every month" and "Sent to Gemini".
+FIRST VIEWPORT: White sidebar (Leaf book tile, two-tone wordmark, six nav items, System/Light/Dark switch, Add statement button) on the left. Main: month switcher and AI state chip on top, the lead sentence at 27px, the totals strip (In, Out, Into savings, Left over), the people row with "Choose categories", then "Where it went" ranked bars beside "Every month" and "Sent to Gemini".
 
-FORM: seed: none (pinned). Owner's words: "i like leaf" (themes page) and "Sentence + ranked bars" (dashboard).
+FORM: seed: none (pinned). Owner's words: "i like leaf" (themes page) and "Sentence + ranked bars" (dashboard layout round, 2026-11-28, answered by the owner in the Design session).
 
-SIGNATURE MOVE: the sunflower highlight. Only text that is about to be, or was, sent to Gemini is marked in sunflower: Ask's two approval steps, the Privacy Preview and the Privacy Receipt.
+SIGNATURE MOVE: the sunflower marker (italic text with a sunflower underline, no fill). Only the exact strings that are about to be, or were, sent to Gemini carry it; labels and counts never do: Ask's two approval steps, the Privacy Preview and the Privacy Receipt (quoted questions; payload blocks get a sunflower hairline).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 

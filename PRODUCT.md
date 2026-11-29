@@ -47,8 +47,8 @@ Private by construction. The statement never leaves the device: parsing and cate
 - Name: Hushbook. Lowercase "hushbook" in the logo; "Hushbook" in sentences.
 - Voice: calm, plain, specific; second person; Indian English; numbers over adjectives; says where data is ("on this device", "sent to Gemini"); no "AI magic", sparkles, exclamation marks or emoji.
 - Copy says "spending insights", never financial or investment advice.
-- Owner direction (2026-11-28): no "AI slop" look; a useful product with simple, straightforward UI/UX that still feels pleasing. Light and dark themes both matter (light is the lead). Visual direction chosen for exploration: "paper notebook".
-- Logo: open decision (refine the current ledger mark for the new look, or a new one).
+- Owner direction (2026-11-28): no "AI slop" look; a useful product with simple, straightforward UI/UX that still feels pleasing. Light and dark themes both matter (light is the lead). Visual direction: "Leaf" (chosen 2026-11-28; "paper notebook" was explored and rejected). Rules in DESIGN.md.
+- Logo: Leaf book (chosen 2026-11-29), with the two-tone wordmark ("hush" in green). Headline "Your spending is your business. Not ours."; brand line "Money talk, kept hush."
 
 ## Evidence on Hand
 

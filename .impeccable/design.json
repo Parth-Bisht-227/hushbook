@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: Hushbook",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Leaf Green", "canonical": "#11803f", "dark": "#4ccf7f", "tonalRamp": ["#04210f", "#0b5e2e", "#11803f", "#2fa862", "#4ccf7f", "#9ce8b8", "#c6f0d5", "#e1f5e8"] },
+      "device-soft": { "role": "primary", "displayName": "Leaf Mist", "canonical": "#e1f5e8", "dark": "#12321f" },
+      "device-foreground": { "role": "primary", "displayName": "Deep Leaf", "canonical": "#0b5e2e", "dark": "#9ce8b8" },
+      "cloud": { "role": "secondary", "displayName": "Sunflower", "canonical": "#f7b500", "dark": "#ffc83d", "tonalRamp": ["#2b1f00", "#7a5600", "#b8921f", "#d99a00", "#f7b500", "#ffc83d", "#ffd56b", "#fff4d1"] },
+      "cloud-soft": { "role": "secondary", "displayName": "Sunflower Wash", "canonical": "#fff4d1", "dark": "#1f1f1f" },
+      "cloud-foreground": { "role": "secondary", "displayName": "Sunflower Ink", "canonical": "#7a5600", "dark": "#ffd56b" },
+      "cloud-border": { "role": "secondary", "displayName": "Sunflower Edge", "canonical": "#e0a400", "dark": "#b8921f" },
+      "cloud-underline": { "role": "secondary", "displayName": "Sunflower Underline", "canonical": "#d99a00", "dark": "#ffc83d" },
+      "money-saved": { "role": "tertiary", "displayName": "Saved Blue", "canonical": "#2563eb", "dark": "#8fb4ff", "tonalRamp": ["#0f2a66", "#1a44a8", "#2563eb", "#4f86f0", "#8fb4ff", "#b6cefd", "#d6e3fe", "#eef3ff"] },
+      "background": { "role": "neutral", "displayName": "Paper Grey", "canonical": "#f6f6f6", "dark": "#111111", "tonalRamp": ["#111111", "#1a1a1a", "#262626", "#5e5e5e", "#8a8a8a", "#e4e4e4", "#eeeeee", "#f6f6f6"] },
+      "card": { "role": "neutral", "displayName": "Card White", "canonical": "#ffffff", "dark": "#1a1a1a" },
+      "foreground": { "role": "neutral", "displayName": "Ink", "canonical": "#181818", "dark": "#ededed" },
+      "muted-foreground": { "role": "neutral", "displayName": "Pencil Grey", "canonical": "#5e5e5e", "dark": "#a3a3a3" },
+      "muted": { "role": "neutral", "displayName": "Shelf Grey", "canonical": "#eeeeee", "dark": "#262626" },
+      "border": { "role": "neutral", "displayName": "Hairline", "canonical": "#e4e4e4", "dark": "#2b2b2b" },
+      "input": { "role": "neutral", "displayName": "Field Edge", "canonical": "#8a8a8a", "dark": "#6e6e6e" },
+      "destructive": { "role": "neutral", "displayName": "Delete Red", "canonical": "#c8281c", "dark": "#ff7a6e", "tonalRamp": ["#2a0603", "#6e150e", "#9f1f15", "#c8281c", "#ff7a6e", "#ffb4ab", "#fbd5d1", "#fdecea"] },
+      "chart-2": { "role": "tertiary", "displayName": "Chart Gold", "canonical": "#e0a000", "dark": "#ffc83d" },
+      "chart-3": { "role": "tertiary", "displayName": "Chart Coral", "canonical": "#ff6b4a", "dark": "#ff8a6e" },
+      "chart-4": { "role": "tertiary", "displayName": "Chart Blue", "canonical": "#2a7de1", "dark": "#6aa8ff" },
+      "chart-5": { "role": "tertiary", "displayName": "Chart Violet", "canonical": "#9b59d0", "dark": "#c08cf0" },
+      "chart-6": { "role": "tertiary", "displayName": "Chart Teal", "canonical": "#18a5a7", "dark": "#3cc9c9" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home headline only. 31px on phone." },
+      "lead": { "displayName": "Lead", "purpose": "The one-sentence month summary and the Privacy hero. 21px on phone." },
+      "headline": { "displayName": "Headline", "purpose": "Page titles in the top bar. 21px on phone." },
+      "figure": { "displayName": "Figure", "purpose": "Totals-strip values, tabular. 21px on phone." },
+      "title-lg": { "displayName": "Title Large", "purpose": "Section and dialog headings; 24px for empty states and the People question." },
+      "title": { "displayName": "Title", "purpose": "Panel headings and the payee name." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "\"hush\" in primary, \"book\" in foreground, same weight." },
+      "body": { "displayName": "Body", "purpose": "Default UI text." },
+      "body-sm": { "displayName": "Body Small", "purpose": "Rows, lists, table cells, meta." },
+      "label": { "displayName": "Label", "purpose": "Buttons, chips, segmented controls." },
+      "caption": { "displayName": "Caption", "purpose": "Hints, table headers, day separators; 12px tab labels are the floor." },
+      "mono": { "displayName": "Mono", "purpose": "Exact payloads sent to Gemini and raw statement lines only." }
+    },
+    "shadows": [
+      { "name": "pop", "value": "0 8px 24px rgba(16,16,20,.12), 0 2px 6px rgba(16,16,20,.08)", "dark": "0 8px 24px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.4)", "purpose": "Menus, popovers and dialogs only. Panels have no shadow." },
+      { "name": "seated", "value": "0 1px 2px rgba(0,0,0,.08)", "purpose": "Selected segment inside a segmented control." },
+      { "name": "cloud-hairline", "value": "inset 0 0 0 1px var(--cloud-border)", "purpose": "Border on cloud chips, the step pill, the Gemini avatar and payload blocks." },
+      { "name": "scrim", "value": "rgba(10,10,12,.5)", "purpose": "Backdrop behind dialogs and sheets." }
+    ],
+    "motion": [
+      { "name": "state-change", "value": "background-color .15s ease-out, border-color .15s ease-out", "purpose": "Hover on buttons, nav items, icon buttons and suggestion chips; only under prefers-reduced-motion: no-preference." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "700px", "purpose": "Container query on the app root (max-width: 700px): bottom tab bar, single column, bottom sheets." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The default action on a screen; Leaf Green.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z\"/><polyline points=\"14 2 14 8 20 8\"/></svg>Open statement</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 18px; border-radius:10px; border:0; font:600 15px/1 \"Mukta\", system-ui, sans-serif; cursor:pointer; white-space:nowrap; transition: background-color .15s ease-out, border-color .15s ease-out; } .ds-btn:focus-visible { outline:2px solid var(--ring, #11803f); outline-offset:2px; } .ds-btn-primary { background: var(--primary, #11803f); color: var(--primary-foreground, #ffffff); } .ds-btn-primary:hover { background: #0b5e2e; }"
+    },
+    {
+      "name": "Cloud Confirm Button",
+      "kind": "button",
+      "refersTo": "button-cloud",
+      "description": "Only the confirm button of an approval step: the one Sunflower fill.",
+      "html": "<button class=\"ds-btn-cloud\">Send question</button>",
+      "css": ".ds-btn-cloud { display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 18px; border-radius:10px; border:0; background: var(--cloud, #f7b500); color: var(--on-cloud, #2b1f00); font:600 15px/1 \"Mukta\", system-ui, sans-serif; cursor:pointer; } .ds-btn-cloud:hover { background: var(--cloud-border, #e0a400); } .ds-btn-cloud:focus-visible { outline:2px solid var(--ring, #11803f); outline-offset:2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions on card fill with a hairline.",
+      "html": "<button class=\"ds-btn-outline\">Don't send</button>",
+      "css": ".ds-btn-outline { display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 18px; border-radius:10px; background: var(--card, #ffffff); color: var(--foreground, #181818); border:1px solid var(--border, #e4e4e4); font:600 15px/1 \"Mukta\", system-ui, sans-serif; cursor:pointer; transition: background-color .15s ease-out; } .ds-btn-outline:hover { background: var(--accent, #f0f0f0); } .ds-btn-outline:focus-visible { outline:2px solid var(--ring, #11803f); outline-offset:2px; }"
+    },
+    {
+      "name": "AI State Chips",
+      "kind": "chip",
+      "refersTo": "chip-device",
+      "description": "Where work happens: device chip in Leaf Mist, Gemini chip in Sunflower Wash with an inset edge.",
+      "html": "<span class=\"ds-chip ds-chip-dev\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg>On-device AI ready</span> <span class=\"ds-chip ds-chip-cld\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/></svg>Gemini, cloud</span>",
+      "css": ".ds-chip { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; border-radius:999px; font:600 14px/1 \"Mukta\", system-ui, sans-serif; white-space:nowrap; } .ds-chip-dev { background: var(--device-soft, #e1f5e8); color: var(--device-foreground, #0b5e2e); } .ds-chip-cld { background: var(--cloud-soft, #fff4d1); color: var(--cloud-foreground, #7a5600); box-shadow: inset 0 0 0 1px var(--cloud-border, #e0a400); }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Items in the 240px white sidebar; active is Leaf Mist.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-on\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"M7 16V9M12 16V5M17 16v-3\"/></svg>Overview</a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2\"/></svg>People<span class=\"ds-count\">9</span></a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/></svg>Entries</a></nav>",
+      "css": ".ds-nav { display:flex; flex-direction:column; gap:2px; width:212px; padding:14px; background: var(--sidebar, #ffffff); border-right:1px solid var(--sidebar-border, #e4e4e4); } .ds-nav-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; font:500 15px/1.2 \"Mukta\", system-ui, sans-serif; color: var(--sidebar-muted, #5e5e5e); text-decoration:none; transition: background-color .15s ease-out; } .ds-nav-item:hover { background: var(--accent, #f0f0f0); color: var(--sidebar-foreground, #181818); } .ds-nav-item:focus-visible { outline:2px solid var(--ring, #11803f); outline-offset:2px; } .ds-nav-item.ds-on { background: var(--sidebar-accent, #e1f5e8); color: var(--sidebar-accent-foreground, #0b5e2e); font-weight:600; } .ds-count { margin-left:auto; font:600 12px/1 \"Mukta\", sans-serif; padding:4px 7px; border-radius:999px; background: var(--primary, #11803f); color: var(--primary-foreground, #ffffff); }"
+    },
+    {
+      "name": "Ask Composer",
+      "kind": "input",
+      "refersTo": "composer",
+      "description": "Question input with a Field Edge border and an inline primary send button.",
+      "html": "<label class=\"ds-composer\"><input placeholder=\"Ask about your spending\" /><button class=\"ds-send\" aria-label=\"Send\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button></label>",
+      "css": ".ds-composer { display:flex; gap:8px; align-items:center; width:420px; background: var(--card, #ffffff); border:1px solid var(--input, #8a8a8a); border-radius:12px; padding:6px 6px 6px 14px; } .ds-composer:focus-within { outline:2px solid var(--ring, #11803f); outline-offset:1px; } .ds-composer input { flex:1; min-width:0; border:0; background:transparent; color: var(--foreground, #181818); font:400 16px/1.4 \"Mukta\", system-ui, sans-serif; outline:none; } .ds-composer input::placeholder { color: var(--muted-foreground, #5e5e5e); } .ds-send { width:36px; height:36px; display:grid; place-items:center; border:0; border-radius:10px; background: var(--primary, #11803f); color: var(--primary-foreground, #ffffff); cursor:pointer; }"
+    },
+    {
+      "name": "Totals Strip",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Four totals on one line in one hairline container; Left over in Leaf Mist.",
+      "html": "<div class=\"ds-totals\"><div><span>In</span><b style=\"color:var(--money-in,#11803f)\">₹52,000</b></div><div><span>Out</span><b>₹41,236</b></div><div><span>Into savings</span><b style=\"color:var(--money-saved,#2563eb)\">₹5,000</b></div><div class=\"ds-net\"><span>Left over</span><b>₹5,764</b></div></div>",
+      "css": ".ds-totals { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:640px; background: var(--card, #ffffff); border:1px solid var(--border, #e4e4e4); border-radius:14px; } .ds-totals > div { display:flex; flex-direction:column; gap:2px; padding:14px 20px; } .ds-totals > div + div { border-left:1px solid var(--border, #e4e4e4); } .ds-totals span { font:400 14px/1.4 \"Mukta\", sans-serif; color: var(--muted-foreground, #5e5e5e); } .ds-totals b { font:600 26px/1.2 \"Anek Latin\", \"Mukta\", sans-serif; font-variant-numeric: tabular-nums; white-space:nowrap; color: var(--foreground, #181818); } .ds-totals .ds-net { background: var(--device-soft, #e1f5e8); border-radius:0 13px 13px 0; } .ds-totals .ds-net span, .ds-totals .ds-net b { color: var(--device-foreground, #0b5e2e); }"
+    },
+    {
+      "name": "Ranked Bars",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Where it went: category rows sorted by amount, with the striped No category yet row.",
+      "html": "<div class=\"ds-bars\"><div class=\"ds-bar\"><span><i style=\"background:var(--chart-1,#11803f)\"></i>Rent</span><div class=\"ds-track\"><i style=\"width:100%;background:var(--chart-1,#11803f)\"></i></div><b>₹12,000</b></div><div class=\"ds-bar\"><span><i style=\"background:var(--chart-2,#e0a000)\"></i>Food delivery</span><div class=\"ds-track\"><i style=\"width:52%;background:var(--chart-2,#e0a000)\"></i></div><b>₹6,240</b></div><div class=\"ds-bar ds-none\"><span><i class=\"ds-hollow\"></i>No category yet</span><div class=\"ds-track\"><i style=\"width:36%\"></i></div><b>₹4,300</b></div></div>",
+      "css": ".ds-bars { width:520px; } .ds-bar { display:grid; grid-template-columns:172px minmax(0,1fr) 78px; gap:12px; align-items:center; padding:6px 0; font:400 15px/1.4 \"Mukta\", sans-serif; color: var(--foreground, #181818); } .ds-bar > span { display:flex; align-items:center; gap:8px; white-space:nowrap; } .ds-bar > span i { width:10px; height:10px; border-radius:50%; display:inline-block; } .ds-bar b { text-align:right; font-weight:600; font-variant-numeric: tabular-nums; } .ds-track { height:12px; background: var(--chart-track, #eeeeee); border-radius:6px; overflow:hidden; } .ds-track i { display:block; height:100%; border-radius:6px; } .ds-none > span { color: var(--muted-foreground, #5e5e5e); } .ds-hollow { border:2px solid var(--muted-foreground, #5e5e5e); box-sizing:border-box; } .ds-none .ds-track i { background: repeating-linear-gradient(135deg, var(--chart-other, #8a8a8a) 0 2px, transparent 2px 6px); }"
+    },
+    {
+      "name": "Approval Card",
+      "kind": "custom",
+      "refersTo": "approval-card",
+      "description": "The two-step consent surface: Sunflower edge, marked sent strings, payload hairline, Sunflower confirm.",
+      "html": "<section class=\"ds-appr\"><header><h3>Send this question to Gemini?</h3><span class=\"ds-step\">Step 1 of 2</span></header><div class=\"ds-appr-b\"><div><h4>Will be sent</h4><p><mark>“How much went on food delivery?”</mark></p><pre>{\"question\": \"How much went on food delivery?\"}</pre></div><div class=\"ds-keep\"><h4>Stays on this device</h4><p>Your statement, names, UPI IDs</p></div></div><footer><span>If Gemini needs numbers to answer, you'll approve those next.</span><span><button class=\"ds-o\">Don't send</button> <button class=\"ds-c\">Send question</button></span></footer></section>",
+      "css": ".ds-appr { width:620px; border:1.5px solid var(--cloud-border, #e0a400); background: var(--card, #ffffff); border-radius:14px; overflow:hidden; color: var(--foreground, #181818); font:400 16px/1.5 \"Mukta\", sans-serif; } .ds-appr header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 20px 0; } .ds-appr h3 { font:600 21px/1.3 \"Anek Latin\", \"Mukta\", sans-serif; margin:0; } .ds-step { font:600 13px/1 \"Mukta\", sans-serif; padding:7px 10px; border-radius:999px; background: var(--cloud-soft, #fff4d1); color: var(--cloud-foreground, #7a5600); box-shadow: inset 0 0 0 1px var(--cloud-border, #e0a400); } .ds-appr-b { display:grid; grid-template-columns:1.25fr 1fr; gap:16px; padding:16px 20px 18px; } .ds-appr h4 { font:600 14px/1.3 \"Mukta\", sans-serif; margin:0 0 10px; color: var(--cloud-foreground, #7a5600); } .ds-appr p { margin:0; } .ds-keep { background: var(--muted, #eeeeee); border-radius:10px; padding:12px 14px; color: var(--muted-foreground, #5e5e5e); } .ds-keep h4 { color: var(--foreground, #181818); } .ds-appr mark { background:none; color: var(--foreground, #181818); font-style:italic; font-weight:600; text-decoration: underline 2px var(--cloud-underline, #d99a00); text-underline-offset:4px; text-decoration-skip-ink:none; } .ds-appr pre { margin:8px 0 0; padding:10px 12px; border-radius:8px; background: var(--muted, #eeeeee); font:400 13px/1.55 \"JetBrains Mono\", ui-monospace, monospace; white-space:pre-wrap; box-shadow: inset 0 0 0 1px var(--cloud-border, #e0a400); } .ds-appr footer { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px; border-top:1px solid var(--border, #e4e4e4); background: var(--background, #f6f6f6); font-size:15px; color: var(--muted-foreground, #5e5e5e); } .ds-appr button { height:42px; padding:0 18px; border-radius:10px; font:600 15px/1 \"Mukta\", sans-serif; cursor:pointer; } .ds-o { background: var(--card, #ffffff); color: var(--foreground, #181818); border:1px solid var(--border, #e4e4e4); } .ds-c { background: var(--cloud, #f7b500); color: var(--on-cloud, #2b1f00); border:0; } .ds-appr button:focus-visible { outline:2px solid var(--ring, #11803f); outline-offset:2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Ledger",
+    "overview": "Hushbook writes the month down in one plain sentence, shows four totals on one line, asks only about people, and makes you approve every word that leaves the device. The system is a standard web app on purpose: white cards on a light grey ground, hairline borders, a 240px sidebar, ordinary controls. What makes it Hushbook is not ornament but discipline about colour: one fresh green means \"you, here, on this device\", one sunflower means \"this goes to Gemini\", and nothing else gets to borrow either meaning.\n\nDensity is moderate and calm. Sentences carry the information first (the lead sentence at 27px), numbers second (a totals strip), charts third (ranked horizontal bars, never a donut). Neutrals are pure greys with R=G=B, so the green and the sunflower are the only temperature on screen. Light is the lead theme; dark is a full peer with its own values, not an inversion.\n\nThe world rejects the fintech default: no KPI tile grid, no donut, no gradient hero, no red for spending. It also rejects \"AI magic\": no sparkles, no glow, no emoji.",
+    "keyCharacteristics": [
+      "Untinted grey neutrals; green for actions, on-device work and money in; sunflower only for what is sent to Gemini.",
+      "Sentence-led screens in Anek Latin; UI in Mukta; JetBrains Mono only for exact payloads and raw statement lines.",
+      "Flat panels with 1px hairline borders and 14px corners; shadows only on menus, popovers and dialogs.",
+      "Ranked horizontal bars with six bright chart hues and a striped \"No category yet\" bar.",
+      "240px sidebar on desktop; bottom tab bar and bottom sheets below 700px."
+    ],
+    "rules": [
+      { "name": "The Sunflower Rule", "body": "Sunflower means \"goes to Gemini\" and nothing else. Its solid fill appears on one control only: the confirm button of an approval step. Labels, counts, decoration, highlights and warnings never use it.", "section": "colors" },
+      { "name": "The Ink Rule", "body": "Money out is ink (`money-out`), never red. Red is for deleting data and for errors.", "section": "colors" },
+      { "name": "The Pure Grey Rule", "body": "Every neutral has R=G=B. No warm or cool tinting, in either theme.", "section": "colors" },
+      { "name": "The Chart Fence Rule", "body": "Chart hues stay inside chart marks (dots, bars, category icons). They never become button, chip or text colours.", "section": "colors" },
+      { "name": "The Sentence First Rule", "body": "Every data screen opens with words in Anek Latin before it shows a chart. Numbers in sentences are bold and tabular.", "section": "typography" },
+      { "name": "The Mono Means Literal Rule", "body": "JetBrains Mono appears only for an exact string that is about to be or was sent to Gemini, or a raw statement line as the bank wrote it. Never for decoration, codes or labels.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every amount uses tabular numbers, no wrapping, Indian digit grouping (₹1,24,580).", "section": "typography" },
+      { "name": "The Flat Panel Rule", "body": "Nothing that sits in the page flow gets a shadow. If it does not float, it gets a hairline.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** paste `docs/design/hushbook-tokens.css` into `src/index.css` and use the token utilities (`bg-card`, `text-money-in`, `bg-cloud-soft`, `border-cloud-border`); never hard-code a hex in a component.",
+      "**Do** open every data screen with a sentence in Anek Latin, with figures bold and tabular.",
+      "**Do** keep Sunflower for what goes to Gemini: solid only on the approval confirm button, wash and edge on Gemini chips, pills, avatars and payload hairlines.",
+      "**Do** put the sent-string marker (italic, 2px `cloud-underline` underline) on every exact string sent to Gemini, and only there.",
+      "**Do** show money out in ink, money in in Leaf Green, savings in Saved Blue.",
+      "**Do** use 1px hairlines and 14px corners for panels, 10px for controls, pills for chips.",
+      "**Do** say where data is in the copy next to the control: \"On this device\", \"Sent to Gemini\", \"Stays on this device\".",
+      "**Do** switch to the bottom tab bar, single columns, full-width buttons and bottom sheets below 700px.",
+      "**Do** keep visible 2px focus rings, a 12px text floor, and transitions only under `prefers-reduced-motion: no-preference`."
+    ],
+    "donts": [
+      "**Don't** use red for spending; red is only for deleting data and errors.",
+      "**Don't** fill anything else with Sunflower, or use it for warnings, highlights, badges or labels.",
+      "**Don't** let chart hues leave the chart (no gold or coral buttons, chips or text).",
+      "**Don't** tint the neutrals; every grey is R=G=B.",
+      "**Don't** add shadows to panels, cards or the totals strip; shadow is for menus, popovers and dialogs.",
+      "**Don't** build a KPI tile grid or a donut for the month; use the totals strip and ranked bars.",
+      "**Don't** use JetBrains Mono for anything but exact payloads and raw statement lines.",
+      "**Don't** add uppercase eyebrows, kickers, sparkles, glows, gradients or emoji.",
+      "**Don't** write \"sort\" for categorizing, \"upload\" or \"import\" for opening a file, or anything that reads as financial advice; it is \"spending insights\"."
+    ]
+  }
+}
