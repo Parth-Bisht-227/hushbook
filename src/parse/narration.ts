@@ -389,11 +389,18 @@ const isBankShortCode = (note: string | null | undefined) => !!note && BANK_SHOR
 const BOILERPLATE =
   /^(N\.?A\.?|NULL|NONE|NO ?REMARKS?|REMARKS?|UPI|PAY(MENT)?( (T|TO|F|FR|FRO|FROM)\b.*)?|SENT( (U|US|USI|USIN|USING|F|FR|FRO|FROM|VIA)\b.*)?|PAID( (V|VI|VIA|USING|FROM)\b.*)?|STATIC ?QR|DYNAMIC ?QR|QR|MANDATE\w*|COLLECT( REQUEST)?|REQUEST( \w.*)?|TRANSFER|P2[AMP])$/i
 function realNote(note: string | null | undefined): string | null {
-  const n = note?.trim()
+  // NEFT remarks often arrive as "//WORDS": the slashes are the bank's separator, not the note
+  const n = note?.trim().replace(/^[/\\]+\s*/, '')
   if (!n || isBankShortCode(n) || BOILERPLATE.test(n)) return null
   // reference codes ("12ABCDEF G"): digits, capitals, at most two pieces: not something a person wrote
   if (!/[a-z]/.test(n) && n.split(/\s+/).length <= 2 && /\b(?=[A-Z]*\d)(?=\d*[A-Z])[A-Z\d]{5,}\b/.test(n)) return null
   return n
+}
+
+/** A code where a name should be ("AB123456": a few letters then a date or number), e.g. a bank's
+ *  verification credit. Not a person or a shop, so it shouldn't become one. */
+function codeName(name: string | null | undefined): boolean {
+  return !!name && /^[A-Z]{1,4}\d{5,}$/i.test(name.trim())
 }
 
 export function parseNarration(raw: string, direction: Direction): ParsedNarration {
@@ -424,7 +431,7 @@ export function parseNarration(raw: string, direction: Direction): ParsedNarrati
     channel,
     direction,
     ref: f.ref,
-    counterpartyName: f.counterpartyName?.trim() || null,
+    counterpartyName: codeName(f.counterpartyName) ? null : f.counterpartyName?.trim() || null,
     vpa: f.vpa,
     bankCode: f.bankCode ?? (isBankShortCode(f.note) ? f.note!.trim().toUpperCase() : null),
     note: realNote(f.note),

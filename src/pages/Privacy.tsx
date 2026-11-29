@@ -1,8 +1,9 @@
-// Privacy: what was sent to Gemini (the receipt), what may be sent, your statements, your data,
-// and a plain note about the cloud AI. Everything here reads this browser's own database.
+// Privacy: what was sent to Gemini (the receipt), what may be sent, your statements and a plain
+// note about the cloud AI. Backup / restore / clear live in Settings (YourData is shared with it). Everything here reads this browser's own database.
 import { useRef, useState, type ReactNode } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Cloud, Cpu, Download, FileText, Lock, RotateCcw, Trash2, Upload } from "lucide-react";
+import { ChevronRight, Cloud, Cpu, Download, FileText, Lock, RotateCcw, Settings as SettingsIcon, Trash2, Upload } from "lucide-react";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { Page } from "@/components/layout/Page";
 import { EmptyState, linkClass, Panel, PanelTitle } from "@/components/blocks";
@@ -183,7 +184,7 @@ function Toggle({ label, sub, on, onChange }: { label: string; sub: string; on: 
   );
 }
 
-function WhatMayGo() {
+export function WhatMayGo() {
   const [shops, setShops] = useState(() => getSetting("allowShopNames"));
   const [totals, setTotals] = useState(() => getSetting("allowAskTotals"));
   return (
@@ -287,7 +288,7 @@ function Statements() {
   );
 }
 
-function YourData() {
+export function YourData() {
   const file = useRef<HTMLInputElement>(null);
   const [restore, setRestore] = useState<BackupInfo | null>(null);
   const [clearing, setClearing] = useState(false);
@@ -398,6 +399,19 @@ function AboutCloud() {
   );
 }
 
+function SettingsLink() {
+  return (
+    <Link to="/settings" className="flex items-center gap-3 rounded-[14px] border border-border bg-card px-4 py-3.5 hover:bg-accent">
+      <SettingsIcon className="size-[18px] shrink-0 text-primary" aria-hidden="true" />
+      <span className="flex-1">
+        <b className="font-semibold">Backup, restore and clear</b>
+        <span className="block text-[14px] text-muted-foreground">In Settings</span>
+      </span>
+      <ChevronRight className="size-[18px] text-muted-foreground" aria-hidden="true" />
+    </Link>
+  );
+}
+
 export default function PrivacyPage() {
   const any = useLiveQuery(async () => (await db.transactions.count()) + (await db.receipts.count()));
   return (
@@ -411,7 +425,7 @@ export default function PrivacyPage() {
       </div>
       {any === 0 ? (
         <EmptyState Icon={RotateCcw} title="Nothing here yet">
-          Add a statement or restore a backup below. Every AI run will show up in the Privacy Receipt.
+          Add a statement, or restore a backup in Settings. Every AI run will show up in the Privacy Receipt.
         </EmptyState>
       ) : (
         <div className="grid items-start gap-4 md:gap-[22px] xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -421,12 +435,12 @@ export default function PrivacyPage() {
           </div>
           <div className="flex min-w-0 flex-col gap-4 md:gap-[22px]">
             <Statements />
-            <YourData />
             <AboutCloud />
+            <SettingsLink />
           </div>
         </div>
       )}
-      {any === 0 && <YourData />}
+      {any === 0 && <SettingsLink />}
     </Page>
   );
 }

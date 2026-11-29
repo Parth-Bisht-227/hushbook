@@ -9,6 +9,7 @@ import { dedupeKey } from '@/ingest/table'
 import { readStatement } from '@/ingest/read'
 import type { HushbookDB, Payee, Rule, Txn } from '@/db/db'
 import type { Category } from '@/categorize/categories'
+import { isBankCheck } from '@/lib/entry'
 
 export type ImportSummary = {
   fileName: string
@@ -68,6 +69,9 @@ export async function processRows(
       // a shop the AI already categorized (by its name) keeps that category for new payments
       const shopCat = payee.key ? knownPayees.get(payee.key)?.categoryId : undefined
       if (result.status === 'ai' && shopCat) result = { status: 'done', categoryId: shopCat, source: 'ai' }
+      // ₹1 from your bank checking the account (mandate set-up, penny drop): not income, nothing to ask
+      if (isBankCheck({ direction: r.direction, amount: r.amount, counterpartyName: p.counterpartyName, vpa: p.vpa }))
+        result = { status: 'done', categoryId: 'refunds', source: 'channel' }
       if (payee.key && payee.kind && !payees.has(payee.key)) {
         payees.set(payee.key, { key: payee.key, displayName: payee.displayName ?? payee.key, kind: payee.kind, vpa: p.vpa, alias: null })
       }
@@ -191,6 +195,57 @@ export async function answeredPeople(db: HushbookDB): Promise<AnsweredRow[]> {
   )
 }
 
+/** Everyone you paid or got money from (not shops), with their category: People's "all done" view. */
+export type PersonRow = {
+  payeeKey: string
+  payee: Payee | undefined
+  direction: Direction
+  count: number
+  total: number
+  categoryId: string | null // the most used one
+  mixed: boolean // some payments have another category (one-off answers)
+}
+
+export async function peopleSummary(db: HushbookDB): Promise<PersonRow[]> {
+  const payees = await db.payees.where('kind').anyOf('person', 'unknown').toArray()
+  const byKey = new Map(payees.map((p) => [p.key, p]))
+  const txns = await db.transactions.where('payeeKey').anyOf([...byKey.keys()]).toArray()
+  const groups = new Map<string, Txn[]>()
+  for (const t of txns) {
+    const k = `${t.payeeKey}|${t.direction}`
+    groups.set(k, [...(groups.get(k) ?? []), t])
+  }
+  return [...groups.values()]
+    .map((list) => {
+      const counts = new Map<string, number>()
+      for (const t of list) if (t.categoryId) counts.set(t.categoryId, (counts.get(t.categoryId) ?? 0) + 1)
+      const top = [...counts].sort((a, b) => b[1] - a[1])[0]
+      return {
+        payeeKey: list[0].payeeKey!,
+        payee: byKey.get(list[0].payeeKey!),
+        direction: list[0].direction,
+        count: list.length,
+        total: list.reduce((s, t) => s + t.amount, 0),
+        categoryId: top?.[0] ?? null,
+        mixed: counts.size > 1,
+      }
+    })
+    .sort((a, b) => b.total - a.total)
+}
+
+/** Change a person's category for all their payments in one direction (and future ones). */
+export async function setPersonCategory(db: HushbookDB, payeeKey: string, direction: Direction, categoryId: string): Promise<number> {
+  return db.transaction('rw', [db.rules, db.transactions], async () => {
+    await db.rules.filter((r) => r.payeeKey === payeeKey && (!r.direction || r.direction === direction)).delete()
+    await db.rules.add({ payeeKey, categoryId, direction, createdAt: new Date().toISOString() })
+    return db.transactions
+      .where('payeeKey')
+      .equals(payeeKey)
+      .filter((t) => t.direction === direction)
+      .modify({ categoryId, status: 'done', source: 'rule' })
+  })
+}
+
 /** One question card per payee, biggest money first ("5 answers cover 80% of unclear money"). */
 export type QuestionCard = {
   payeeKey: string
@@ -260,6 +315,22 @@ export async function pendingShops(db: HushbookDB): Promise<PendingShop[]> {
       return { payeeKey: p.key, displayName: p.displayName, income: list.every((t) => t.direction === 'credit'), count: list.length }
     })
     .sort((a, b) => b.count - a.count)
+}
+
+/** The user picks a shop's category (e.g. one the AI wasn't sure about): its payments and future ones get it. */
+export async function chooseShopCategory(db: HushbookDB, payeeKeys: string[], categoryId: string): Promise<number> {
+  let changed = 0
+  await db.transaction('rw', [db.payees, db.transactions], async () => {
+    for (const key of payeeKeys) {
+      await db.payees.update(key, { categoryId, categoryBy: 'user' })
+      changed += await db.transactions
+        .where('payeeKey')
+        .equals(key)
+        .filter((t) => t.status !== 'done' || t.source === 'ai')
+        .modify({ categoryId, status: 'done', source: 'user' })
+    }
+  })
+  return changed
 }
 
 /** Save the AI's answers: the shop keeps the category, and its waiting payments get it. */

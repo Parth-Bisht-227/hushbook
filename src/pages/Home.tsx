@@ -130,7 +130,7 @@ export default function Home() {
             <OpenStatementButton />
             <TrySampleButton />
           </div>
-          <button type="button" className={`${linkClass} mt-0.5 w-fit text-[13px]`} onClick={() => navigate('/privacy')}>
+          <button type="button" className={`${linkClass} mt-0.5 w-fit text-[13px]`} onClick={() => navigate('/settings')}>
             Have a backup file? Restore it
           </button>
         </section>

@@ -1,5 +1,5 @@
 // App frame: 240px sidebar on desktop; sticky bottom tab bar on phones (< 700px). DESIGN.md › Layout.
-import { FileUp, LayoutDashboard, List, Menu, MessageCircle, ShieldCheck, Tags, Users, type LucideIcon } from 'lucide-react'
+import { FileUp, LayoutDashboard, List, Menu, MessageCircle, Settings, ShieldCheck, Tags, Users, type LucideIcon } from 'lucide-react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Brand } from '@/components/brand'
@@ -17,9 +17,10 @@ const NAV: NavItem[] = [
   { to: '/ask', label: 'Ask', Icon: MessageCircle },
   { to: '/categories', label: 'Categories', Icon: Tags },
   { to: '/privacy', label: 'Privacy', Icon: ShieldCheck },
+  { to: '/settings', label: 'Settings', Icon: Settings },
 ]
 const TABS: NavItem[] = [...NAV.slice(0, 4), { to: '/more', label: 'More', Icon: Menu }]
-const MORE_PATHS = ['/more', '/categories', '/privacy']
+const MORE_PATHS = ['/more', '/categories', '/privacy', '/settings']
 
 /** People waiting for an answer = distinct payees with "ask" transactions (same count as the import summary). */
 function usePeopleWaiting() {

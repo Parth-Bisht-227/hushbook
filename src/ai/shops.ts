@@ -125,7 +125,8 @@ export type ShopRun = {
   unsure: number
   failed: number // shops in batches that errored (they stay waiting)
   payments: number // payments that got a category
-  answers: { name: string; categoryId: string | null }[] // what the AI chose for each name sent
+  // what the AI chose for each name sent (payeeKeys: the shops with that name, so the user can pick for unsure ones)
+  answers: { name: string; categoryId: string | null; payeeKeys: string[]; income: boolean }[]
 }
 
 export async function categorizeShops(
@@ -153,7 +154,14 @@ export async function categorizeShops(
         const name = batch.names[r.n - 1]
         if (name && valid.has(r.category)) byName.set(name, r.category)
       }
-      run.answers.push(...batch.names.map((name) => ({ name, categoryId: byName.get(name) ?? null })))
+      run.answers.push(
+        ...batch.names.map((name) => ({
+          name,
+          categoryId: byName.get(name) ?? null,
+          payeeKeys: batch.shops.filter((s) => s.name === name).map((s) => s.payeeKey),
+          income: batch.income,
+        })),
+      )
       const answers = batch.shops.map((s) => ({ payeeKey: s.payeeKey, categoryId: byName.get(s.name) ?? null }))
       run.payments += await applyShopCategories(db, answers, source)
       run.categorized += answers.filter((a) => a.categoryId).length

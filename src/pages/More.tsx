@@ -1,5 +1,5 @@
-// Phone only: the "More" tab holds Categories, Privacy, Appearance and the brand line (DESIGN.md).
-import { ChevronRight, FileUp, ShieldCheck, Tags } from 'lucide-react'
+// Phone only: the "More" tab holds Categories, Privacy, Settings, Appearance and the brand line (DESIGN.md).
+import { ChevronRight, FileUp, Settings, ShieldCheck, Tags } from 'lucide-react'
 import { Link, Navigate } from 'react-router'
 import { Brand } from '@/components/brand'
 import { Page } from '@/components/layout/Page'
@@ -10,6 +10,7 @@ const LINKS = [
   { to: '/add', label: 'Add statement', Icon: FileUp },
   { to: '/categories', label: 'Categories', Icon: Tags },
   { to: '/privacy', label: 'Privacy', Icon: ShieldCheck },
+  { to: '/settings', label: 'Settings: backup, theme, install', Icon: Settings },
 ]
 
 export default function MorePage() {

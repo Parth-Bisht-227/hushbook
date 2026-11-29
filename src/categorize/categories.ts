@@ -51,6 +51,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
   { id: 'friends', name: 'Friends', type: 'transfer', emoji: '🤝' },
   { id: 'cash-deposit', name: 'Cash Deposit', type: 'transfer', emoji: '🏧' },
   { id: 'card-bill', name: 'Credit Card Bill', type: 'transfer', emoji: '💳' },
+  { id: 'refunds', name: 'Refunds & Reversals', type: 'transfer', emoji: '↩️' },
 ]
 
 export const CATEGORY_BY_ID = new Map(DEFAULT_CATEGORIES.map((c) => [c.id, c]))

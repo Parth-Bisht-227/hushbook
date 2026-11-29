@@ -14,7 +14,8 @@ import { useDeviceStatus } from '@/ai/useDeviceStatus'
 import { turnOnDeviceAi } from '@/ai/download'
 import { byteSize } from '@/ai/receipt'
 import { categoryColor } from '@/categorize/colors'
-import { pendingShops } from '@/pipeline/pipeline'
+import { chooseShopCategory, pendingShops } from '@/pipeline/pipeline'
+import { CategoryPicker } from '@/components/category-picker'
 import { getSetting, setSetting } from '@/lib/settings'
 import { plural } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -26,35 +27,64 @@ function useWaitingShops(): ShopToSend[] | undefined {
 
 const dialogClass = 'max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[14px] bg-card sm:max-w-[560px]'
 
-/** What the AI chose for each name. */
+/** What the AI chose for each name. Names it wasn't sure about get a Choose button. */
 function ResultList({ run }: { run: ShopRun }) {
   const cats = useLiveQuery(() => db.categories.toArray())
   const byId = new Map((cats ?? []).map((c) => [c.id, c]))
+  const [picked, setPicked] = useState<Record<string, string>>({})
+  const [choosing, setChoosing] = useState<ShopRun['answers'][number] | null>(null)
   return (
-    <ul className="m-0 flex list-none flex-col rounded-[10px] border border-border p-0">
-      {run.answers.map((a, i) => {
-        const cat = a.categoryId ? byId.get(a.categoryId) : undefined
-        return (
-          <li key={a.name} className={cn('flex items-center justify-between gap-3 px-3 py-2', i > 0 && 'border-t border-border')}>
-            <span className="truncate font-medium">{a.name}</span>
-            {cat ? (
-              <span className="flex shrink-0 items-center gap-2 text-sm">
-                <i className="inline-block size-2.5 rounded-full" style={{ background: categoryColor(cat.id, cat.type) }} aria-hidden="true" />
-                {cat.name}
-              </span>
-            ) : (
-              <span className="shrink-0 text-sm text-muted-foreground">Not sure: left for you</span>
-            )}
-          </li>
-        )
-      })}
-    </ul>
+    <>
+      <ul className="m-0 flex list-none flex-col rounded-[10px] border border-border p-0">
+        {run.answers.map((a, i) => {
+          const id = a.categoryId ?? picked[a.name]
+          const cat = id ? byId.get(id) : undefined
+          return (
+            <li key={a.name} className={cn('flex min-h-12 items-center justify-between gap-3 px-3 py-2', i > 0 && 'border-t border-border')}>
+              <span className="truncate font-medium">{a.name}</span>
+              {cat ? (
+                <span className="flex shrink-0 items-center gap-2 text-sm">
+                  <i className="inline-block size-2.5 rounded-full" style={{ background: categoryColor(cat.id, cat.type) }} aria-hidden="true" />
+                  {cat.name}
+                  {!a.categoryId && <span className="text-muted-foreground">· yours</span>}
+                </span>
+              ) : (
+                <span className="flex shrink-0 items-center gap-2 text-sm">
+                  <span className="text-muted-foreground max-[380px]:hidden">Not sure</span>
+                  <Button size="sm" variant="outline" onClick={() => setChoosing(a)}>
+                    Choose
+                  </Button>
+                </span>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      {cats && (
+        <CategoryPicker
+          open={!!choosing}
+          onOpenChange={(o) => !o && setChoosing(null)}
+          cats={cats}
+          direction={choosing?.income ? 'credit' : 'debit'}
+          title="Choose a category"
+          subtitle={choosing ? `${choosing.name} · also for its future payments` : undefined}
+          onPick={async (categoryId) => {
+            if (!choosing) return
+            const n = await chooseShopCategory(db, choosing.payeeKeys, categoryId)
+            setPicked((p) => ({ ...p, [choosing.name]: categoryId }))
+            toast(`${choosing.name}: ${byId.get(categoryId)?.name ?? 'saved'} · ${plural(n, 'payment')}`)
+          }}
+        />
+      )}
+    </>
   )
 }
 
 function resultTitle(run: ShopRun) {
   if (!run.source) return "The AI didn't answer"
-  return `${run.source === 'on_device' ? 'Gemini Nano' : 'Gemini'} categorized ${plural(run.categorized, 'shop')}`
+  const who = run.source === 'on_device' ? 'Gemini Nano' : 'Gemini'
+  if (!run.categorized && run.unsure) return `${who} wasn't sure about ${plural(run.unsure, 'shop')}`
+  return `${who} categorized ${plural(run.categorized, 'shop')}`
 }
 
 /** "See what it chose": the results of an AI run, after the fact. */
@@ -66,7 +96,8 @@ export function ShopResultsDialog({ run, open, onOpenChange }: { run: ShopRun; o
           <DialogTitle className="font-display text-[22px] leading-tight">{resultTitle(run)}</DialogTitle>
           <DialogDescription className="text-[15px] text-muted-foreground">
             {run.source === 'on_device' ? 'Read on this device from the shop names only.' : 'From the shop names only.'} Each
-            choice also applies to that shop's future payments. You can change any of them in Entries.
+            choice also applies to that shop's future payments.
+            {run.unsure ? ' Pick the ones it wasn’t sure about below.' : ''} You can change any of them in Entries.
           </DialogDescription>
         </DialogHeader>
         {run.source ? <ResultList run={run} /> : <p className="m-0">Try again in a moment.</p>}

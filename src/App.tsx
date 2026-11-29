@@ -9,6 +9,7 @@ import MorePage from '@/pages/More'
 import CategoriesPage from '@/pages/Categories'
 import EntriesPage from '@/pages/Entries'
 import PrivacyPage from '@/pages/Privacy'
+import SettingsPage from '@/pages/Settings'
 import AskPage from '@/pages/Ask'
 import OverviewPage from '@/pages/Overview'
 
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/ask" element={<AskPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="/add" element={<AddStatementPage />} />
           <Route path="/more" element={<MorePage />} />
         </Route>

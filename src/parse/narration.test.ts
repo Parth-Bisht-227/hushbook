@@ -93,3 +93,14 @@ describe('note clean-up (synthetic shapes seen in real statements)', () => {
     expect(note('UPI/600000000003/DR/ASHA DEMO/YES/rent oct')).toBe('rent oct')
   })
 })
+
+describe('codes and bank separators', () => {
+  it('a letters-and-date code is not a name (bank verification credit)', () => {
+    const p = parseNarration('UPI/CR/123456789012/QX010125', 'credit')
+    expect(p.counterpartyName).toBeNull()
+  })
+  it('a NEFT remark keeps its words without the slashes', () => {
+    const p = parseNarration('NEFT-DEMO0000000001-Demo Works Ltd-//PAY DEMO', 'credit')
+    expect(p.note).not.toMatch(/^\//)
+  })
+})

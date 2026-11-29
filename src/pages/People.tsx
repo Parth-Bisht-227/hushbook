@@ -38,6 +38,9 @@ import { CategoryPicker, useFavourites, type Suggestion } from "@/components/cat
 import {
   answeredPeople,
   answerPayee,
+  peopleSummary,
+  setPersonCategory,
+  type PersonRow,
   answerTxn,
   questionCards,
   skipPayee,
@@ -605,6 +608,65 @@ function AnsweredPanel({
   );
 }
 
+/** All done: everyone you paid and everyone who paid you, with their category and Change. */
+function PeopleSummary({ rows, cats, catById }: { rows: PersonRow[]; cats: Category[]; catById: Map<string, Category> }) {
+  const [changing, setChanging] = useState<PersonRow | null>(null);
+  const name = (r: PersonRow) => r.payee?.alias ?? titleCase(r.payee?.displayName ?? r.payeeKey);
+  const groups = [
+    { title: "You paid", list: rows.filter((r) => r.direction === "debit") },
+    { title: "You received from", list: rows.filter((r) => r.direction === "credit") },
+  ].filter((g) => g.list.length);
+  return (
+    <div className="grid items-start gap-4 md:gap-[22px] xl:grid-cols-2">
+      {groups.map((g) => (
+        <Panel key={g.title}>
+          <PanelTitle>
+            {g.title} · {plural(g.list.length, "person", "people")}
+          </PanelTitle>
+          {g.list.map((r) => {
+            const cat = r.categoryId ? catById.get(r.categoryId) : undefined;
+            return (
+              <div
+                key={`${r.payeeKey}|${r.direction}`}
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1 border-t border-border py-2.5 first:border-t-0 first:pt-0"
+              >
+                <Avatar name={name(r)} small />
+                <div className="flex min-w-0 flex-col">
+                  <b className="truncate font-semibold">{name(r)}</b>
+                  <span className="text-[13px] text-muted-foreground tabular-nums">
+                    {plural(r.count, "payment")} · {r.direction === "credit" ? "+" : ""}
+                    {rupees(r.total)}
+                  </span>
+                </div>
+                <button type="button" className={cn(linkClass, "text-[13px]")} onClick={() => setChanging(r)} aria-label={`Change the category for ${name(r)}`}>
+                  Change
+                </button>
+                <span className="col-start-2 col-end-4 inline-flex items-center gap-[7px] text-sm whitespace-nowrap text-muted-foreground">
+                  <i className="inline-block size-2.5 rounded-full" style={{ background: categoryColor(r.categoryId ?? "", cat?.type) }} />
+                  {cat?.name ?? "No category"}
+                  {r.mixed && " + others"}
+                </span>
+              </div>
+            );
+          })}
+        </Panel>
+      ))}
+      <CategoryPicker
+        open={!!changing}
+        onOpenChange={(o) => !o && setChanging(null)}
+        cats={cats}
+        direction={changing?.direction ?? "debit"}
+        subtitle={changing ? `All ${plural(changing.count, "payment")} ${changing.direction === "credit" ? "from" : "to"} ${name(changing)}` : undefined}
+        onPick={async (id) => {
+          if (!changing) return;
+          const n = await setPersonCategory(db, changing.payeeKey, changing.direction, id);
+          toast(`${name(changing)}: ${catById.get(id)?.name ?? id} · ${plural(n, "payment")}`);
+        }}
+      />
+    </div>
+  );
+}
+
 const TITLE = (
   <>
     <span className="md:hidden">People</span>
@@ -617,6 +679,7 @@ export default function PeoplePage() {
   const cats = useCategories();
   const cards = useLiveQuery(() => questionCards(db));
   const answered = useLiveQuery(() => answeredPeople(db)) ?? [];
+  const people = useLiveQuery(() => peopleSummary(db));
   const [view, setView] = useState<"one" | "list">("one");
 
   const total = (cards?.length ?? 0) + answered.length;
@@ -690,32 +753,26 @@ export default function PeoplePage() {
     </div>
   );
 
-  if (!cards) return <Page title={TITLE} chip={null} />;
+  if (!cards || !people) return <Page title={TITLE} chip={null} />;
 
   if (cards.length === 0)
     return (
       <Page title={TITLE} chip="local">
-        {answered.length ? (
+        {people?.length ? (
           <>
             <EmptyState
               Icon={CheckCheck}
-              title={`All ${plural(answered.length, "person", "people")} have a category`}
+              title={`All ${plural(new Set(people.map((p) => p.payeeKey)).size, "person", "people")} have a category`}
               actions={
                 <Button onClick={() => navigate("/overview")}>
                   See Overview
                 </Button>
               }
             >
-              Every payment to a person has a category now, and future ones will
+              Every payment to or from a person has a category now, and future ones will
               get the same.
             </EmptyState>
-            <div className="max-w-[680px]">
-              <AnsweredPanel
-                answered={answered}
-                catById={catById}
-                onChange={change}
-              />
-            </div>
+            <PeopleSummary rows={people} cats={cats} catById={catById} />
           </>
         ) : (
           <EmptyState

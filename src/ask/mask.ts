@@ -44,12 +44,29 @@ export class PeopleMask {
   label(person: Person): string {
     let l = this.labelOf.get(person.id)
     if (!l) {
-      const n = this.labelOf.size
-      l = `Person ${n < 26 ? String.fromCharCode(65 + n) : n + 1}`
+      const name = (n: number) => `Person ${n < 26 ? String.fromCharCode(65 + n) : n + 1}`
+      let n = this.labelOf.size
+      while (this.byLabel.has(name(n).toLowerCase())) n++ // skip stand-ins a restored chat already used
+      l = name(n)
       this.labelOf.set(person.id, l)
       this.byLabel.set(l.toLowerCase(), person)
     }
     return l
+  }
+
+  /** The stand-ins handed out so far (person id → label), to save with a chat. */
+  snapshot(): [string, string][] {
+    return [...this.labelOf]
+  }
+
+  /** Give people the stand-ins a saved chat used, so a continued chat stays consistent. */
+  restore(labels: [string, string][]): void {
+    for (const [id, label] of labels) {
+      const person = this.people.find((p) => p.id === id)
+      if (!person || this.labelOf.has(id)) continue
+      this.labelOf.set(id, label)
+      this.byLabel.set(label.toLowerCase(), person)
+    }
   }
 
   labelForPayee(payeeKey: string): string | null {

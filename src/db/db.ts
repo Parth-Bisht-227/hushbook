@@ -2,6 +2,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { Channel, Direction, PayeeKind } from '@/core/types'
 import type { CategorySource } from '@/categorize/categorize'
+import type { AskMessage } from '@/ask/session'
 import { DEFAULT_CATEGORIES, type Category } from '@/categorize/categories'
 
 export type Txn = {
@@ -40,7 +41,7 @@ export type Payee = {
   skipped?: boolean // "Skip for now" on the question card
   // a shop's category from AI, by its sanitized name (applied to its future payments too)
   categoryId?: string
-  categoryBy?: 'on_device' | 'in_cloud'
+  categoryBy?: 'on_device' | 'in_cloud' | 'user'
   aiTried?: boolean // the AI was asked and wasn't sure: don't ask again
   // Gemini Nano's suggested answer for a question card, per direction ('unsure' = no clue)
   aiHints?: Partial<Record<Direction, string>>
@@ -59,6 +60,17 @@ export type Receipt = {
 }
 
 /** A statement layout the user confirmed in "Check the columns", found again by its header row. */
+/** An Ask conversation, kept on this device. `history` is what Gemini saw (people as stand-ins);
+ *  `labels` keeps the same stand-ins when the chat is continued after a reload. */
+export type ChatRecord = {
+  id?: number
+  title: string
+  createdAt: string
+  updatedAt: string
+  messages: AskMessage[]
+  history: unknown[] // firebase/ai Content[] (kept loose: Dexie's update types can't map it)
+  labels: [string, string][]
+}
 export type Layout = { signature: string; columns: Partial<Record<string, number>>; savedAt: string }
 
 export class HushbookDB extends Dexie {
@@ -69,6 +81,7 @@ export class HushbookDB extends Dexie {
   imports!: EntityTable<ImportRecord, 'id'>
   receipts!: EntityTable<Receipt, 'id'>
   layouts!: EntityTable<Layout, 'signature'>
+  chats!: EntityTable<ChatRecord, 'id'>
 
   constructor(name = 'hushbook') {
     super(name)
@@ -93,6 +106,13 @@ export class HushbookDB extends Dexie {
     this.version(4).stores({ layouts: '&signature' })
     // v5: index UPI references, so a payment already read from another source (bank / Paytm) is skipped
     this.version(5).stores({ transactions: '++id, &dedupeKey, importId, date, payeeKey, categoryId, status, ref' })
+    // v6: "Refunds & Reversals" (bank verification credits, refunds) for databases created before
+    this.version(6).upgrade(async (tx) => {
+      const have = new Set(await tx.table('categories').toCollection().primaryKeys())
+      await tx.table('categories').bulkAdd(DEFAULT_CATEGORIES.filter((c) => !have.has(c.id)))
+    })
+    // v7: Ask chats survive a reload
+    this.version(7).stores({ chats: '++id, updatedAt' })
     this.on('populate', (tx) => tx.table('categories').bulkAdd(DEFAULT_CATEGORIES))
   }
 }

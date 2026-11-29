@@ -37,6 +37,7 @@ export const CATEGORY_WORDS: Record<string, string> = {
   friends: 'friend split splitwise lend borrow owe paid back',
   'cash-deposit': 'cash deposit',
   'card-bill': 'credit card bill card payment',
+  refunds: 'refund reversal returned cashback failed verification mandate penny chargeback',
 }
 
 /** What most people pick most of the time; the rest sit under "More categories" (search finds all). */

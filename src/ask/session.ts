@@ -4,9 +4,10 @@
 //      screen shows exactly what Gemini will see while you type), and
 //   2. tool results: totals computed in this browser, shown for approval before they're sent
 //      (unless "Always send totals" is on).
-// Every send goes into the Privacy Receipt. The chat lives in memory only: a reload starts fresh.
+// Every send goes into the Privacy Receipt. Chats are saved in this browser (db.chats) after each
+// answer, so a reload picks up where you left off; nothing about them is stored anywhere else.
 import { useSyncExternalStore } from 'react'
-import type { ChatSession, FunctionCall, Part } from 'firebase/ai'
+import type { ChatSession, Content, FunctionCall, Part } from 'firebase/ai'
 import { db } from '@/db/db'
 import { chatModel } from '@/ai/models'
 import { byteSize, logReceipt } from '@/ai/receipt'
@@ -24,13 +25,14 @@ export type AskMessage =
   | { id: number; role: 'error'; text: string }
 export type PendingCall = { name: string; description: string; result: Record<string, unknown> }
 export type AskState = {
+  chatId: number | null // the saved chat this is (db.chats)
   messages: AskMessage[]
   busy: null | 'thinking' | 'tools' | 'waiting'
   pending: PendingCall[] | null
 }
 
 // ---------- a small store, so the chat survives switching screens ----------
-let state: AskState = { messages: [], busy: null, pending: null }
+let state: AskState = { chatId: null, messages: [], busy: null, pending: null }
 const listeners = new Set<() => void>()
 const set = (patch: Partial<AskState>) => {
   state = { ...state, ...patch }
@@ -47,6 +49,8 @@ let mask: PeopleMask | null = null
 let nextId = 1
 let decide: ((approved: boolean) => void) | null = null
 let generation = 0 // bumped by New chat: late answers from the old chat are dropped
+let resume: { history: Content[]; labels: [string, string][] } | null = null // a saved chat being continued
+let restored = false
 
 async function loadData(): Promise<AskData> {
   const [txns, categories, payees] = await Promise.all([db.transactions.toArray(), db.categories.toArray(), db.payees.toArray()])
@@ -81,7 +85,48 @@ export function newChat(): void {
   chat = null
   mask = null
   decide = null
-  set({ messages: [], busy: null, pending: null })
+  resume = null
+  set({ chatId: null, messages: [], busy: null, pending: null })
+}
+
+/** Open a saved chat; asking again continues it with the same history and stand-ins. */
+export async function openChat(id: number): Promise<void> {
+  const rec = await db.chats.get(id)
+  if (!rec) return
+  newChat()
+  resume = { history: rec.history as Content[], labels: rec.labels }
+  nextId = Math.max(0, ...rec.messages.map((m) => m.id)) + 1
+  set({ chatId: id, messages: rec.messages })
+}
+
+/** On first visit after a reload: bring back the latest chat. */
+export async function restoreLatest(): Promise<void> {
+  if (restored) return
+  restored = true
+  if (state.messages.length) return
+  const last = await db.chats.orderBy('updatedAt').last()
+  if (last?.id && !state.messages.length) await openChat(last.id)
+}
+
+export async function deleteChat(id: number): Promise<void> {
+  await db.chats.delete(id)
+  if (state.chatId === id) newChat()
+}
+
+async function saveChat(gen: number): Promise<void> {
+  if (gen !== generation || !chat || !mask) return
+  const now = new Date().toISOString()
+  const firstQ = state.messages.find((m) => m.role === 'user')?.text ?? 'Chat'
+  const rec = {
+    title: firstQ.length > 70 ? `${firstQ.slice(0, 70)}…` : firstQ,
+    updatedAt: now,
+    messages: state.messages,
+    history: await chat.getHistory(),
+    labels: mask.snapshot(),
+  }
+  if (gen !== generation) return
+  if (state.chatId) await db.chats.update(state.chatId, rec)
+  else set({ chatId: (await db.chats.add({ ...rec, createdAt: now })) as number })
 }
 
 /** The approval card's buttons. */
@@ -109,7 +154,10 @@ export async function ask(question: string): Promise<void> {
     set({ messages: [...state.messages, { id: nextId++, role: 'error', text: 'Add a statement first: there is nothing to ask about yet.' }] })
     return
   }
-  mask ??= new PeopleMask(data.payees)
+  if (!mask) {
+    mask = new PeopleMask(data.payees)
+    if (resume) mask.restore(resume.labels)
+  }
   const m = mask
   const sentQuestion = m.mask(q)
   set({ messages: [...state.messages, { id: nextId++, role: 'user', text: q }], busy: 'thinking' })
@@ -117,7 +165,7 @@ export async function ask(question: string): Promise<void> {
   const sent: SentPart[] = [{ label: 'Your question', payload: sentQuestion }]
   const gen = generation
   try {
-    chat ??= chatModel([{ functionDeclarations: TOOL_DECLARATIONS }], systemPrompt(data)).startChat()
+    chat ??= chatModel([{ functionDeclarations: TOOL_DECLARATIONS }], systemPrompt(data)).startChat({ history: resume?.history ?? [] })
     await logReceipt({ feature: 'ask', inferenceSource: 'in_cloud', payloadPreview: sentQuestion, items: [sentQuestion] })
     let res = await chat.sendMessage(sentQuestion)
     if (gen !== generation) return
@@ -175,6 +223,7 @@ export async function ask(question: string): Promise<void> {
       busy: null,
       pending: null,
     })
+    await saveChat(gen)
   } catch (e) {
     if (gen !== generation) return
     console.warn('Ask failed', e)

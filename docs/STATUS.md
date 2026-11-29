@@ -73,6 +73,7 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-30 · main · Phone feedback: sheets sit above the keyboard, Choose for shops the AI wasn't sure about, People done view (paid / received, Change), Settings page (backup, theme, Install app), saved Ask chats, data-aware Ask starters, Categories in columns, NEFT note slashes, ₹1 bank checks → Refunds & Reversals; 37 tests green.
 - 2026-11-30 · main · Category picker (search + suggestions + chips), multi-select and same-note answers in People, UPI note clean-up, Privacy, Entries (+ add by hand), Categories, PWA, "From your balance"; 35 tests green.
 - 2026-11-30 · main · Ask live (gemini-3.5-flash-lite; 3.8-flash hung); deployed to hushbook.web.app with App Check enforced.
 - 2026-11-29 · main · Committed Phase C + UPI-app (Paytm-style) histories: year-less dates, "Money sent to…" wording, notes column, +/− amounts; same UPI ref + amount = already added (db v5 `ref` index); totals sized by container, new-category Cancel, phone Add statement button; 26 tests green.

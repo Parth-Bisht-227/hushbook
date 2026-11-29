@@ -20,6 +20,7 @@ import { channelLabel, entryName } from "@/lib/entry";
 import { addManualEntry, deleteEntry, recategorize, updateManualEntry, type ManualInput } from "@/lib/manual";
 import { plural, rupees } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useSheetStyle } from "@/lib/useKeyboardInset";
 
 type Filter = "all" | "uncategorized" | "out" | "in" | "manual";
 const FILTERS: [Filter, string][] = [
@@ -35,11 +36,13 @@ const dayLabel = (iso: string) =>
 
 /** Bottom sheet on phones, centred dialog on laptops. */
 function Sheet({ open, onOpenChange, title, children }: { open: boolean; onOpenChange: (o: boolean) => void; title: string; children: ReactNode }) {
+  const style = useSheetStyle(open);
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50" />
         <DialogPrimitive.Content
+          style={style}
           className={cn(
             "fixed z-50 flex flex-col gap-3.5 overflow-y-auto border border-border bg-background shadow-lg outline-none",
             "inset-x-0 bottom-0 max-h-[90dvh] rounded-t-[18px] px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]",
@@ -294,14 +297,22 @@ export default function EntriesPage() {
               </button>
             )}
           </label>
-          <select value={month} onChange={(e) => setMonth(e.target.value)} aria-label="Month" className="h-10 rounded-[10px] border border-input bg-card px-3 text-[15px]">
-            <option value="all">All months</option>
-            {months.map((m) => (
-              <option key={m} value={m}>
-                {monthLabel(m)}
-              </option>
-            ))}
-          </select>
+          <span className="relative inline-flex w-fit">
+            <select
+              value={month}
+              onChange={(e) => setMonth(e.target.value)}
+              aria-label="Month"
+              className="h-10 cursor-pointer appearance-none rounded-[10px] border border-input bg-card pr-9 pl-3 text-[15px]"
+            >
+              <option value="all">All months</option>
+              {months.map((m) => (
+                <option key={m} value={m}>
+                  {monthLabel(m)}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          </span>
         </div>
         <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] md:mx-0 md:px-0">
           {FILTERS.map(([f, l]) => (

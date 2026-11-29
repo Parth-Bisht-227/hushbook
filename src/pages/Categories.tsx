@@ -14,6 +14,7 @@ import { categoryColor } from "@/categorize/colors";
 import { addCategory } from "@/pipeline/pipeline";
 import { plural, rupees } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useSheetStyle } from "@/lib/useKeyboardInset";
 
 const GROUPS: [Category["type"], string][] = [
   ["expense", "Spending"],
@@ -134,6 +135,7 @@ export default function CategoriesPage() {
     return { cats, use };
   });
   const [editing, setEditing] = useState<Category | "new" | null>(null);
+  const sheetStyle = useSheetStyle(!!editing);
   if (!data) return <Page title="Categories" chip="local" />;
 
   return (
@@ -147,8 +149,8 @@ export default function CategoriesPage() {
         </Button>
       }
     >
-      <div className="grid items-start gap-4 md:gap-[22px] xl:grid-cols-2">
-        {GROUPS.map(([type, label]) => {
+      {(() => {
+        const panel = (type: Category["type"], label: string, wide: boolean) => {
           const list = data.cats
             .filter((c) => c.type === type)
             .sort((a, b) => (data.use.get(b.id)?.n ?? 0) - (data.use.get(a.id)?.n ?? 0) || a.name.localeCompare(b.name));
@@ -156,39 +158,51 @@ export default function CategoriesPage() {
           return (
             <Panel key={type} className="px-2 py-2 md:px-3">
               <PanelTitle className="mb-1 px-2">{label}</PanelTitle>
-              {list.map((c) => {
-                const u = data.use.get(c.id);
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setEditing(c)}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-[10px] px-2 py-2 text-left hover:bg-accent"
-                  >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full text-[18px]" style={{ background: `color-mix(in oklab, ${categoryColor(c.id, c.type)} 22%, transparent)` }} aria-hidden="true">
-                      {c.emoji}
-                    </span>
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate font-semibold">
-                        {c.name}
-                        {c.custom && <span className="ml-1.5 text-[12px] font-normal text-muted-foreground">yours</span>}
+              {/* long lists flow into columns on wide screens instead of one tall strip */}
+              <div className={cn("grid gap-x-2", wide && "sm:grid-cols-2 lg:grid-cols-3")}>
+                {list.map((c) => {
+                  const u = data.use.get(c.id);
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setEditing(c)}
+                      className="flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-[10px] px-2 py-2 text-left hover:bg-accent"
+                    >
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full text-[18px]" style={{ background: `color-mix(in oklab, ${categoryColor(c.id, c.type)} 22%, transparent)` }} aria-hidden="true">
+                        {c.emoji}
                       </span>
-                      <span className="text-[13px] text-muted-foreground tabular-nums">{u ? `${plural(u.n, "entry", "entries")} · ${rupees(Math.round(u.total))}` : "Not used yet"}</span>
-                    </span>
-                  </button>
-                );
-              })}
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="truncate font-semibold">
+                          {c.name}
+                          {c.custom && <span className="ml-1.5 text-[12px] font-normal text-muted-foreground">yours</span>}
+                        </span>
+                        <span className="text-[13px] text-muted-foreground tabular-nums">{u ? `${plural(u.n, "entry", "entries")} · ${rupees(Math.round(u.total))}` : "Not used yet"}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </Panel>
           );
-        })}
-      </div>
+        };
+        return (
+          <div className="flex w-full max-w-[1180px] flex-col gap-4 md:gap-[22px]">
+            {panel("expense", "Spending", true)}
+            <div className="grid items-start gap-4 md:gap-[22px] lg:grid-cols-3">
+              {GROUPS.filter(([t]) => t !== "expense").map(([t, l]) => panel(t, l, false))}
+            </div>
+          </div>
+        );
+      })()}
 
       <DialogPrimitive.Root open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50" />
           <DialogPrimitive.Content
+            style={sheetStyle}
             className={cn(
-              "fixed z-50 flex flex-col gap-3.5 border border-border bg-background shadow-lg outline-none",
+              "fixed z-50 flex flex-col gap-3.5 overflow-y-auto border border-border bg-background shadow-lg outline-none",
               "inset-x-0 bottom-0 max-h-[90dvh] rounded-t-[18px] px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))]",
               "sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-[440px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[16px] sm:p-5",
             )}

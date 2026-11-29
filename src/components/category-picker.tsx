@@ -12,6 +12,7 @@ import { addCategory } from "@/pipeline/pipeline";
 import type { Direction } from "@/core/types";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useSheetStyle } from "@/lib/useKeyboardInset";
 
 export type Suggestion = { id: string; why: string };
 
@@ -95,6 +96,7 @@ export function CategoryPicker({
   const favourites = useFavourites();
   const search = useRef<HTMLInputElement>(null);
   const byId = useMemo(() => new Map(cats.map((c) => [c.id, c])), [cats]);
+  const sheetStyle = useSheetStyle(open);
 
   const reset = () => {
     setQ("");
@@ -148,6 +150,7 @@ export function CategoryPicker({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <DialogPrimitive.Content
+          style={sheetStyle}
           onOpenAutoFocus={(e) => {
             // phones: show the chips first; the keyboard opens only when you tap search
             e.preventDefault();

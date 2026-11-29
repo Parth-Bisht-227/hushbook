@@ -2,22 +2,29 @@
 // What Gemini will see is shown while you type (people → stand-ins); totals need one approval.
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ArrowUp, Cloud, LoaderCircle, MessageCircle, RotateCcw, ShieldCheck } from "lucide-react";
+import { ArrowUp, Cloud, LoaderCircle, MessageCircle, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
 import { Page } from "@/components/layout/Page";
 import { EmptyState } from "@/components/blocks";
 import { OpenStatementButton, TrySampleButton } from "@/components/statement-picker";
 import { Button } from "@/components/ui/button";
 import { db } from "@/db/db";
 import { byteSize } from "@/ai/receipt";
-import { answerApproval, ask, newChat, previewMask, useAsk, type AskMessage, type PendingCall } from "@/ask/session";
+import { answerApproval, ask, deleteChat, newChat, openChat, previewMask, restoreLatest, useAsk, type AskMessage, type PendingCall } from "@/ask/session";
 import type { PeopleMask } from "@/ask/mask";
 import { cn } from "@/lib/utils";
 
-const STARTERS = [
-  "Where did my money go last month?",
-  "Can I save ₹50,000 by June?",
-  "What if I spent 30% less on food?",
+// Starters that work with the data there is: month-to-month questions only once there are 2+ months.
+const STARTERS_ONE_MONTH = [
+  "Where does most of my money go?",
+  "Which shops do I spend the most at?",
+  "How much could I save in 6 months at this rate?",
+  "What if I spent 20% less on food?",
+];
+const STARTERS_MORE = [
+  "How did this month compare with last month?",
   "What do I pay every month?",
+  "How much could I save in 6 months at this rate?",
+  "What if I spent 20% less on food?",
 ];
 
 /** **bold**, "- " lists and paragraphs: all Gemini's answers need. */
@@ -172,6 +179,35 @@ function WillSee({ text, mask }: { text: string; mask: PeopleMask | null }) {
   );
 }
 
+/** Saved chats (this browser only): open one to read or continue it. */
+function EarlierChats() {
+  const chats = useLiveQuery(() => db.chats.orderBy("updatedAt").reverse().limit(12).toArray());
+  if (!chats?.length) return null;
+  return (
+    <section className="flex flex-col gap-1 rounded-[14px] border border-border bg-card px-2 py-2 md:px-3">
+      <h2 className="m-0 px-2 pt-1 pb-1 text-[14px] font-semibold text-muted-foreground">Earlier chats · saved on this device</h2>
+      {chats.map((c) => (
+        <div key={c.id} className="flex items-center gap-1 rounded-[10px] hover:bg-accent">
+          <button type="button" onClick={() => void openChat(c.id!)} className="flex min-w-0 flex-1 cursor-pointer flex-col px-2 py-2 text-left">
+            <span className="truncate font-medium">{c.title}</span>
+            <span className="text-[13px] text-muted-foreground">
+              {new Date(c.updatedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · {c.messages.filter((m) => m.role === "user").length} questions
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => void deleteChat(c.id!)}
+            aria-label={`Delete the chat “${c.title}”`}
+            className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground hover:text-destructive"
+          >
+            <Trash2 className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export default function AskPage() {
   const s = useAsk();
   const count = useLiveQuery(() => db.transactions.count());
@@ -184,8 +220,28 @@ export default function AskPage() {
     void previewMask().then(setMask);
   }, [s.messages.length]);
   useEffect(() => {
-    end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [s.messages.length, s.pending, s.busy]);
+    void restoreLatest();
+  }, []);
+  const monthCount = useLiveQuery(async () => new Set((await db.transactions.orderBy("date").keys()).map((d) => String(d).slice(0, 7))).size);
+  const starters = (monthCount ?? 0) > 1 ? STARTERS_MORE : STARTERS_ONE_MONTH;
+
+  // Follow the conversation to the bottom of the page, but only while you're already near the bottom
+  // (scrolling up to read stays put). After layout settles, so a shrinking message box doesn't jump.
+  const atBottom = useRef(true);
+  useEffect(() => {
+    const onScroll = () => {
+      const el = document.documentElement;
+      atBottom.current = window.scrollY + window.innerHeight >= el.scrollHeight - 160;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const lastRole = s.messages[s.messages.length - 1]?.role;
+  useEffect(() => {
+    if (!atBottom.current && lastRole !== "user") return;
+    const id = requestAnimationFrame(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }));
+    return () => cancelAnimationFrame(id);
+  }, [s.messages.length, s.pending, s.busy, lastRole]);
 
   const send = () => {
     if (!text.trim() || s.busy) return;
@@ -237,7 +293,7 @@ export default function AskPage() {
               </span>
             </p>
             <div className="flex flex-wrap gap-2">
-              {STARTERS.map((q) => (
+              {starters.map((q) => (
                 <button
                   key={q}
                   type="button"
@@ -253,6 +309,7 @@ export default function AskPage() {
             </div>
           </section>
         )}
+        {s.messages.length === 0 && <EarlierChats />}
 
         <div className="flex flex-col gap-3" aria-live="polite">
           {s.messages.map((m) => (
