@@ -6,13 +6,14 @@ import type { Direction, RawTxn } from '@/core/types'
 export type Field = 'date' | 'valueDate' | 'narration' | 'ref' | 'debit' | 'credit' | 'amount' | 'type' | 'balance'
 
 const SYNONYMS: Record<Field, string[]> = {
-  date: ['date', 'txn date', 'tran date', 'transaction date', 'posting date', 'trans date'],
-  valueDate: ['value date', 'value dt'],
-  narration: ['narration', 'description', 'particulars', 'remarks', 'transaction remarks', 'transaction details', 'details'],
-  ref: ['ref no', 'ref no cheque no', 'chq ref no', 'chq no', 'cheque no', 'cheque number', 'instrument id', 'transaction id', 'trxn id', 'reference', 'chq ref number', 'ref no chq no'],
-  debit: ['debit', 'withdrawal', 'withdrawals', 'withdrawal amt', 'withdrawal dr', 'dr amount', 'debit rs', 'debit amount', 'withdrawal amount'],
-  credit: ['credit', 'deposit', 'deposits', 'deposit amt', 'deposit cr', 'cr amount', 'credit rs', 'credit amount', 'deposit amount'],
-  amount: ['amount', 'txn amount', 'amount inr', 'transaction amount', 'amount rs'],
+  date: ['date', 'txn date', 'tran date', 'transaction date', 'posting date', 'trans date', 'date and time', 'date time', 'post date', 'txn posted date', 'entry date'],
+  valueDate: ['value date', 'value dt', 'val date'],
+  narration: ['narration', 'description', 'particulars', 'remarks', 'transaction remarks', 'transaction details', 'details', 'transaction description', 'tran particulars', 'transaction particulars'],
+  ref: ['ref no', 'ref no cheque no', 'chq ref no', 'chq no', 'cheque no', 'cheque number', 'instrument id', 'transaction id', 'trxn id', 'reference', 'chq ref number', 'ref no chq no', 'ref cheque no', 'cheque details', 'cheque no reference no', 'tran id', 'utr number', 'instr id'],
+  debit: ['debit', 'debits', 'withdrawal', 'withdrawals', 'withdrawal amt', 'withdrawal dr', 'dr amount', 'debit rs', 'debit amount', 'withdrawal amount'],
+  credit: ['credit', 'credits', 'deposit', 'deposits', 'deposit amt', 'deposit cr', 'cr amount', 'credit rs', 'credit amount', 'deposit amount'],
+  // one signed column: "Withdrawal (DR) / Deposit (CR)"
+  amount: ['amount', 'txn amount', 'amount inr', 'transaction amount', 'amount rs', 'withdrawal dr deposit cr', 'withdrawal deposit', 'debit credit', 'dr cr amount'],
   type: ['type', 'dr cr', 'cr dr', 'txn type', 'transaction type'],
   balance: ['balance', 'closing balance', 'running balance', 'current balance', 'balance inr', 'available balance', 'balance rs'],
 }
@@ -128,7 +129,7 @@ export function tableToTxns(rows: string[][]): TableResult {
       direction: direction ?? 'debit',
       balance: bal ? (bal.dc === 'debit' ? -bal.value : bal.value) : null,
       narration: cell(row, 'narration'),
-      refColumn: cell(row, 'ref') || null,
+      refColumn: /^[-\s]*$/.test(cell(row, 'ref')) ? null : cell(row, 'ref'), // "-" = empty cell
     })
   }
 

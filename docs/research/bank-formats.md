@@ -16,9 +16,12 @@ Research date: 2026-11-28. All names, numbers, VPAs and references below are **p
 1. There is no binding national narration template. RBI sets *what information* must appear, not the layout **[O]**. NPCI Circular 43 *recommends* a UPI shape **[Ss]**; banks deviate.
 2. Therefore parse by **classifying segments** (what does each piece look like?), not by fixed positions.
 3. Narrations **wrap mid-token** in PDFs (VPAs, names, IFSCs split across lines) **[S]**.
-4. **IOB is the weakest-evidenced bank here.** Tune on the user's real PDF locally (never share it).
+4. IOB's e-statement layout is now confirmed from the user's own file (layout facts only).
 
-**Not obtained:** NPCI Circular 43 full text (NPCI site returned an empty page); first-hand statement text for HDFC, Axis, Kotak, BoB, Canara, Union, IOB, Paytm, Airtel (only search summaries); official PDF-password rules for most banks; official CSV/XLS availability.
+**Update 29 Nov:** §7 has per-bank **PDF layouts** (many measured on public samples) and parser
+results. Where §7 and §2 differ, trust §7.
+
+**Not obtained (28 Nov):** NPCI Circular 43 full text (NPCI site returned an empty page); first-hand statement text for HDFC, Axis, Kotak, BoB, Canara, Union, IOB, Paytm, Airtel (only search summaries); official PDF-password rules for most banks; official CSV/XLS availability.
 
 ## 1. Rules from the regulator and NPCI
 
@@ -75,7 +78,7 @@ All banks offer PDF. Excel/CSV availability below is mostly **[K]/[V]** — the 
 | BoB | Date, Narration, Chq No, Withdrawal (Dr), Deposit (Cr), Balance | `dd-mm-yyyy` | two columns; balance with `Cr`/`Dr` | K |
 | Canara | `Date, Particulars, Deposits, Withdrawals, Balance` | `dd-mm-yyyy` (date may sit *inside* the wrapped particulars) | two columns | Ss |
 | Union | Date, Transaction Id, Remarks, Amount `(Dr)/(Cr)`, Balance | `dd-mm-yyyy` / `dd/mm/yyyy` | single amount with suffix | K |
-| IOB | Conflicting reports: (a) `Date, Narration, Chq./Ref.No., Value Dt, Withdrawal Amt., Deposit Amt., Closing Balance`; (b) `Trxn ID, Value Date, Transaction Time, Mode, Narration, Type, Amount, Current Balance, Reference`; app statements are commonly `Date, Particulars, Chq No, Debit, Credit, Balance` | `dd-Mon-yyyy` or `dd/mm/yyyy` | both styles possible | Ss/K — **verify** |
+| IOB | `Date(Value Date), Particulars, Ref No./Cheque No, Transaction Type, Debit(Rs), Credit(Rs), Balance(Rs)` | `dd-Mon-yy` | two columns, `-` when empty | user file |
 
 **Column-mapping synonyms** (case-insensitive, strip punctuation):
 
@@ -178,10 +181,15 @@ Codes [V]/[K]: `ATM-CASH/…` or `ATM-CASH-AXIS/…`, `POS/…`, `PUR/…`, `ECO
 - [Ss] (2019): `UPI/<REF12>/hh:mm:ss/UPI/<VPA>/<NOTE>` — no DR/CR; contains a time.
 - [K]: `NEFT-<UTR>-<NAME>`, `IMPS/P2A/<REF12>/…`, `BY CASH`, `ATM/CASH/…`, `<ACCT>:Int.Pd:…`, `SMS Charges …`.
 
-### IOB — verify against the real file
-- [Ss]: `UPI/<REF12>/CR/<NAME>…` and `…/DR/…` (reference before direction), names truncated hard; `IMPS/<REF12>/…`; `TRF…` entries.
-- A search summary also showed `UPI-<NAME>-<VPA>` in an IOB-tagged upload, but it looks like another bank's shape.
-- [K]: `ATM WDL…`, `NEFT-<UTR>-<NAME>`, `SBINT…` / `Int…` credits, SMS and min-balance charge lines.
+### IOB — layout confirmed on a real e-statement (29 Nov)
+From the user's own file, read locally by the main session; only layout facts were shared.
+- Columns: `Date(Value Date) | Particulars | Ref No./Cheque No | Transaction Type | Debit(Rs) | Credit(Rs) | Balance(Rs)`; the header spans **4 text lines**.
+- Rows are blocks: date; ref, type and amounts about 4pt lower; value date in brackets about 9pt lower; narration over 2 lines, the second often starting with `/`.
+- Dates `dd-Mon-yy`; empty amount `-`; ref like `S` + 8 digits; narration starts (x≈112) left of the `Particulars` word (x≈167).
+- Narration shape `UPI/<REF12>/<DR|CR>/ <NAME>/<bank>/<…>`.
+- Not known: multi-page behaviour, opening/closing lines, row order, password.
+
+Other shapes, second-hand [Ss]/[K]: `IMPS/<REF12>/…`, `NEFT-<UTR>-<NAME>`, `SBINT…` interest, SMS and minimum-balance charge lines.
 
 ### Payments banks (Paytm, Airtel)
 No reliable narration samples found. Rely on the generic parser.
@@ -349,3 +357,105 @@ Aggregators (Razorpay, PayU, Cashfree, PhonePe/Paytm/BharatPe QR) are **payment 
 - StatementDock abbreviations — https://statementdock.com/blog/bank-statement-abbreviations [V]
 - ClearTax password pages — https://cleartax.in/s/sbi-statement-password and siblings [V]
 - Public samples read as masked shapes: SBI (court filing; a vendor sample report), PNB (court filing), ICICI (court filing). URLs are deliberately not listed because those files contain real people's data. [S]
+
+## 7. PDF statement layouts and parser results (29 Nov 2026)
+
+Evidence: **M** measured on a public real statement (text positions read with all values masked) ·
+**U** the user's own file (layout facts only) · **R** read from an open-source parser's code
+([akhilnarang/bank-statement-parser](https://github.com/akhilnarang/bank-statement-parser), not run) ·
+**G** guess from search summaries or background knowledge. Measured samples are older downloads
+(roughly 2017–2025); banks change layouts, so keep the parser tolerant. "?" = not known.
+
+### 7.1 Table shape
+
+| Bank / layout | Ev. | Header words (⏎ = wraps) | Date | Amounts / empty cell |
+|---|---|---|---|---|
+| IOB e-statement | U | Date(Value ⏎ Date) · Particulars · Ref No. ⏎ /Cheque No · Transaction ⏎ Type · Debit(Rs) · Credit(Rs) · Balance(Rs) | `dd-Mon-yy` | two columns, `-` |
+| SBI net banking | M | Txn Date · Value ⏎ Date · Description · Ref No./Cheque ⏎ No. · Debit · Credit · Balance | `d Mon yyyy`, often **split into `dd Mon` ⏎ `yyyy`** when the cell is narrow | two columns, blank |
+| SBI YONO "Statement of Account" | R | Txn Date, Value Date, Description, Chq/Ref, Debit, Credit, Balance, but **only "Balance" is in the text layer** | `dd/mm/yyyy` | two columns, `-` |
+| SBI monthly e-statement | R | Date · Transaction Reference · Ref.No./Chq.No. · Credit · Debit · Balance (**credit first**) | `dd-mm-yy` | two columns, `0` |
+| HDFC net banking | M | Date · Narration · Chq./Ref.No. · Value Dt · Withdrawal Amt. · Deposit Amt. · Closing Balance | `dd/mm/yy` | two columns, blank |
+| HDFC variants | R | same words; some PDFs collapse spaces (`WithdrawalAmt`); one puts all rows of a page in one table cell | `dd/mm/yyyy` or `yy` | `0.00` or blank |
+| ICICI detailed | M | DATE · MODE** · PARTICULARS · **DEPOSITS · WITHDRAWALS** · BALANCE | `dd-mm-yyyy` | two columns, blank |
+| Axis | M | Tran Date · Chq No · Particulars · Debit · Credit · Balance · Init. ⏎ Br | `dd-mm-yyyy` | two columns, blank; no digit grouping |
+| Kotak | R | # · Date · Description · Chq/Ref. No. · Withdrawal (Dr.) · Deposit (Cr.) · Balance | `dd Mon yyyy` | two columns, blank (`-` in the opening row) |
+| PNB e-passbook | M | Date · Instrument ID · Amount · Type · Balance · Remarks | `dd/mm/yyyy` | single amount + `DR/CR` column |
+| PNB-looking net banking | M (bank unconfirmed) | Transaction ⏎ Date · Cheque ⏎ Number · Withdrawal · Deposit · Balance · Narration | `dd/mm/yyyy` | two columns; balance `Cr.` |
+| Union | M | S.No · Date · Transaction Id · Remarks · Amount(Rs.) · Balance(Rs.) | `dd/mm/yyyy` | single amount with `(Dr)`/`(Cr)` |
+| Union variant | R | SI · Date · Particulars · Chq Num · Withdrawal · Deposit · Balance | `dd-mm-yyyy` | two columns; balance `Cr`/`Dr` |
+| Bank of Baroda branch print-out | M | DATE · PARTICULARS · CHQ.NO. · WITHDRAWALS · DEPOSITS · BALANCE between dashed rules | `dd-mm-yy` | two columns, blank. **bob World / net-banking layout: ?** |
+| Canara e-passbook | G | Date · Particulars · Deposits · Withdrawals · Balance | `dd-mm-yyyy` | two columns |
+| IDFC FIRST | R | Date and ⏎ Time · Value Date · Transaction Details · Ref/Cheque No. · Withdrawals (INR) · Deposits (INR) · Balance (INR) | `dd Mon yy` ⏎ `HH:MM` | blank; balance ` CR` |
+| Federal | G | Date · Value Date · Particulars · Tran Type · Cheque Details · Withdrawals · Deposits · Balance · DR/CR | `dd-MON-yyyy` | `0.00` assumed |
+
+The value date is bracketed under the date for IOB, a separate column for SBI, HDFC, IDFC and
+Federal, and absent elsewhere.
+
+### 7.2 Row and page behaviour
+
+| Bank | Row shape / narration wrap | Opening, closing, totals | Page furniture | Order | Password (§2.1; vendor claims unless noted) |
+|---|---|---|---|---|---|
+| IOB | block, ~9pt pitch, starts left of header | ? | ? | ? | customer ID + mobile digits |
+| SBI | 2–5 lines at 9pt from the date line; `TRANSFER TO <acct>` in the ref column | "Balance as on …" in the account block | header every page; computer-generated footer | oldest first | conflicting (mobile / DOB combinations) |
+| SBI YONO | multi-line cell | "Brought Forward … Closing Balance" summary | ? | table order | same |
+| HDFC | date line, then wrap lines **~17pt** below; starts left of "Narration" | "STATEMENT SUMMARY :-" with opening, counts, closing | **table header on page 1 only**; account block and footer repeat; page 638×842 | oldest first | customer ID [O] |
+| ICICI | narration **centred** on the date line (about ±5pt) | B/F row, TOTAL, legend; summary table *before* the header | header on pages with rows | oldest first | name + DOB |
+| Axis | **first narration line ~9pt above** the date line, second on it; starts far left of "Particulars" | OPENING BALANCE, TRANSACTION TOTAL, CLOSING BALANCE | **header on page 1 only** in 2-page samples | oldest first | name + DOB / customer ID |
+| Kotak | multi-line cell | Opening Balance row; Account Summary table | ? | table order | DOB or CRN |
+| PNB e-passbook | wrap 9pt below, **centred** under "Remarks" | none seen | header page 1 only (2-page sample) | **newest first** | DOB |
+| Union | second line 9pt below, starts under "Transaction Id", left of "Remarks" | Closing Balance line | **landscape, /Rotate 180**; 2 cover pages; header repeats | **newest first** | name + DOB |
+| BoB print-out | second particulars line **~23pt** below; some samples put text above the date line | B/F, Page Total, Grand Total | header on every page, or every 3rd | oldest first | name + DOB |
+| Canara | multi-line block with a timestamp and `Chq:` inside (G) | opening/closing lines (G) | ? | ? | ? |
+| IDFC | multi-line cell | summary table before the rows | page 1 header may be garbled | table order | name + DOB |
+| Federal | ? | ? | ? | ? | name + DOB (conflicting) |
+
+### 7.3 Parser results on public real statements (counts only, `src/ingest` as of 29 Nov)
+
+| Layout | Rows read | Verdict |
+|---|---|---|
+| HDFC ×5 | 10, 22, 40, 55 and 350 rows; dated lines matched, balances chain | rows right, but **about a third to half of narration pieces dropped** (11/33, 32/72, 282/654 in the three counted) |
+| ICICI | 34 rows, balances chain 33/33 | rows right; 3 of 60 text pieces not found |
+| Axis ×3 | 24, 6, 2 rows (all dated lines) | rows right; narration text missing or mixed between rows (3 empty narrations in one file) |
+| PNB e-passbook | 15/15 | right |
+| Union | 84 rows, balances chain 83/83 | rows right; 22 of 106 narration pieces dropped |
+| SBI ×3 | **0 of ~16, 23 of ~127, 41 of ~98** | fails, split dates (expected counts estimated from the balance column) |
+| BoB print-outs ×4 | 22, 21 (balances broken), 0, 0 | mostly fails (old layout, low priority) |
+| BoB ledger reports ×2 | no header / 0 | fails (not customer statements) |
+| Two unidentified layouts | 139 rows with no balance; 78 with broken balances | not diagnosed (one is grouped by category with per-group totals) |
+
+### 7.4 Synthetic PDFs: failures and the layout fact behind each
+
+`npx tsx scripts/check-bank-pdfs.ts` (values = date, amount, direction, balance).
+
+| PDF | Result | Layout fact → suggested fix (`pdfLayout.ts` / `table.ts`) |
+|---|---|---|
+| sbi | 92/276 rows | `dd Mon` and `yyyy` on separate lines → join them in the date column before testing `dated` |
+| sbi-yono (R) | no table | only "Balance" in the header → infer columns from date/amount x-positions, direction from the balance |
+| idfc (R) | no table | "Date and Time" unknown → add synonyms |
+| hdfc, hdfc-locked | rows ok, narration 19/276 | wrap line 17pt below, `ROW_GAP` is 16. A copy with 20 gives 275/276 and loses no text on the real files tried |
+| axis | rows ok, narration 4/276 | first line 9pt above the date, `ABOVE` is 6 |
+| bob | rows ok, narration 12/276 | second line 23pt below |
+| union | rows ok, narration 122/276 | short second line is nearer "Transaction Id" than "Remarks" and lands in `ref` → a continuation piece starting at the same x as the first narration line belongs to the narration |
+| canara (G) | rows ok, narration 27/276 | lines well above the date line |
+| iob | 275/276 | a wrapped line that begins with a date, left of the header word, goes to the date column → same x-alignment rule |
+| icici, kotak (R), pnb, federal (G) | pass | |
+
+**Do not just raise the constants.** Tried on a copy: `ROW_GAP=25` fixes bob but loses a row in icici
+(and one in two real Axis files); `ABOVE=10` fixes canara but drops icici to 232/276 narrations, and
+axis only reaches 51/276. Derive both **per document**: measure the pitch between narration lines and
+between dated lines, and attach each undated line to a dated row using the statement's own pattern
+(text above the date, centred, or below).
+
+### 7.5 Header words missing from `SYNONYMS`
+
+| Field | Add |
+|---|---|
+| date | `date and time`, `date time`, `post date`, `txn posted date`, `entry date` |
+| valueDate | `val date` |
+| narration | `transaction description`, `tran particulars`, `transaction particulars` |
+| ref | `ref cheque no`, `cheque details`, `cheque no reference no`, `tran id`, `utr number`, `instr id` |
+| debit / credit | `debits` / `credits` |
+| type | `tran type` only with care: Federal-style files use it for the channel (`TFR`) and `dr cr` for the **balance** sign |
+
+A combined header such as `Withdrawal (DR) / Deposit (CR)` currently maps to `debit`; it should map to
+`amount`.

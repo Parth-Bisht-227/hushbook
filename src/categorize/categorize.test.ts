@@ -35,7 +35,7 @@ function score(layout: 'pdf' | 'csv') {
     if (p.channel === e.channel && p.ref === e.ref && p.vpa === e.vpa && sq(p.counterpartyName) === sq(e.counterpartyName)) parseOk++
     const payee = classifyPayee(p)
     const res = categorize(p, payee)
-    const want = idByName.get(r.suggestedCategory)
+    const want = idByName.get(r.suggestedCategory) ?? (r.suggestedCategory === 'Household Help' ? 'household-help' : undefined) // fixture uses the old name
     if (!want) throw new Error(`unknown category ${r.suggestedCategory}`)
     if (res.status === 'done') {
       auto++

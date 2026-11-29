@@ -28,9 +28,10 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [x] Handoff notes for implementation (`docs/design/HANDOFF.md`)
 
 ### Research & data (research session)
-- [x] Bank statement format research for major Indian banks (`docs/research/bank-formats.md`) — IOB layout still unverified
+- [x] Bank statement format research for major Indian banks (`docs/research/bank-formats.md`) — IOB layout confirmed 29 Nov
 - [x] Narration test fixtures (`tests/fixtures/narrations.json`, 174 synthetic cases)
 - [x] Synthetic sample statement generator (`scripts/`) → IOB-style PDF + HDFC-style CSV + ground truth (276 txns)
+- [x] Per-bank PDF layouts (§7), 14 synthetic bank PDFs + `scripts/check-bank-pdfs.ts` — all 14 pass after the parser fixes
 - [x] (main) `!scripts/out/` added to `.gitignore`; `tsx` added as a devDependency
 
 ### Core build (main chat)
@@ -71,6 +72,9 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-29 · main · Committed parser fixes (14/14 bank PDFs) + research PDFs; "A service" answers now save to "Help & Services" (db v3 renames it).
+- 2026-11-29 · pdf-parser · `src/ingest` reads all 14 synthetic bank PDFs (checker 14/14): per-document row spacing, split dates, narration x-alignment, headerless column inference, §7.5 synonyms; +6 layout tests (17 green, uncommitted).
+- 2026-11-29 · research · Per-bank PDF layouts + 14 synthetic PDFs; parser fails on SBI split dates, HDFC/Axis narration wrap and others (uncommitted).
 - 2026-11-29 · main · PDF layout rewrite for real IOB e-statements (multi-line header, block rows, type-aware columns) + synthetic layout test; People feedback fixes (one-off payments, new category, Change).
 - 2026-11-29 · main · Phase B done: Home, Add statement, People wired to the real pipeline; sample PDF import from Home in < 1 s.
 - 2026-11-29 · main · Phase A done: Leaf theme in `src/index.css`, app shell (`src/components/layout/`), AI chip, theme switch, placeholder routes.

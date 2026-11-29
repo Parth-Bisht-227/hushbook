@@ -74,6 +74,10 @@ export class HushbookDB extends Dexie {
       const have = new Set(await tx.table('categories').toCollection().primaryKeys())
       await tx.table('categories').bulkAdd(DEFAULT_CATEGORIES.filter((c) => !have.has(c.id)))
     })
+    // v3: renamed defaults ("Household Help" → "Help & Services") for databases created before
+    this.version(3).upgrade(async (tx) => {
+      for (const c of DEFAULT_CATEGORIES) await tx.table('categories').update(c.id, { name: c.name, emoji: c.emoji })
+    })
     this.on('populate', (tx) => tx.table('categories').bulkAdd(DEFAULT_CATEGORIES))
   }
 }

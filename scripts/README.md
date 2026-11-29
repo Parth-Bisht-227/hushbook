@@ -22,11 +22,29 @@ dates, amounts, directions and balances from either.
 
 Notes for the parser:
 - PDF wrapped lines of one narration must be joined **without** adding a space.
-- The "IOB-style" layout is an approximation (public IOB evidence is weak, see
-  `docs/research/bank-formats.md`). The bank name in the PDF is deliberately fictional.
+- `sample-iob-style.pdf` predates the real IOB layout; `bank-iob.pdf` (below) follows it. The bank
+  name in the sample is deliberately fictional.
 - For `NACH`, `ATM` and `POS` rows the CSV ref column may hold a number that the narration does not.
 - `payeeKind` in the truth file is the ideal answer; `unknown` instead of `person` is acceptable.
 - Refund and reversal rows share the `ref` of the original debit, so a dedupe key must include direction.
 - To bundle as "Try a sample statement", copy the files into the app's `public/` folder.
 
-> `.gitignore` has an `out` rule, which also ignores `scripts/out/`. Add `!scripts/out/` to commit the outputs.
+## generate-bank-pdfs.ts and check-bank-pdfs.ts
+
+```powershell
+npx tsx scripts/generate-bank-pdfs.ts
+```
+
+```powershell
+npx tsx scripts/check-bank-pdfs.ts
+```
+
+The first writes `out/bank-<layout>.pdf` for 14 layouts plus `out/bank-truth.json`, from the same
+276-row ledger (run `generate-sample.ts` first if the ledger changes). `bank-hdfc-locked.pdf` has the
+password `demo1234`. The second runs the app's importer on each one and prints rows read, values and
+narrations matched, and the first wrong row per bank; pass bank ids to limit it. It exits 1 while any
+layout fails.
+
+Each layout is labelled `measured`, `reported` or `guess` (see `docs/research/bank-formats.md` §7);
+a pass on a `reported` or `guess` layout says little about the real bank. The PDFs use a fixed-width
+font, carry no bank branding, and do not reproduce page rotation, cover pages or proportional fonts.

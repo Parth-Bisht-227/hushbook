@@ -26,7 +26,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
   { id: 'health', name: 'Health', type: 'expense', emoji: '💊' },
   { id: 'education', name: 'Education', type: 'expense', emoji: '📚' },
   { id: 'personal', name: 'Personal Care', type: 'expense', emoji: '💇' },
-  { id: 'household-help', name: 'Household Help', type: 'expense', emoji: '🧹' },
+  { id: 'household-help', name: 'Help & Services', type: 'expense', emoji: '🛠️' },
   { id: 'family', name: 'Family', type: 'expense', emoji: '👪' },
   { id: 'gifts', name: 'Gifts & Donations', type: 'expense', emoji: '🎁' },
   { id: 'insurance', name: 'Insurance', type: 'expense', emoji: '🛡️' },

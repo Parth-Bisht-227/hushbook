@@ -87,7 +87,7 @@ const LOOKS_LIKE: Record<string, string> = {
   family: "money to family",
   "from-family": "money from family",
   rent: "rent",
-  "household-help": "paying for help at home",
+  "household-help": "paying for a service",
   self: "a transfer between your own accounts",
 };
 
