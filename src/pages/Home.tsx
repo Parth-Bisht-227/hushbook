@@ -1,8 +1,7 @@
 // Home: the first visit, before any statement is imported (no sidebar yet). screens-v2 › Home.
 import { CircleCheck, CloudUpload, Cpu, Download, FileUp, Lock, Moon, Sun } from 'lucide-react'
-import { Navigate } from 'react-router'
+import { Navigate, useNavigate } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { toast } from 'sonner'
 import { Brand } from '@/components/brand'
 import { IconHeading, linkClass, Panel, ProgressBar } from '@/components/blocks'
 import { OpenStatementButton, TrySampleButton } from '@/components/statement-picker'
@@ -100,6 +99,7 @@ const HOW = [
 
 export default function Home() {
   const count = useLiveQuery(() => db.transactions.count())
+  const navigate = useNavigate()
   if (count) return <Navigate to="/overview" replace />
 
   return (
@@ -130,7 +130,7 @@ export default function Home() {
             <OpenStatementButton />
             <TrySampleButton />
           </div>
-          <button type="button" className={`${linkClass} mt-0.5 w-fit text-[13px]`} onClick={() => toast('Restore from backup arrives with the Privacy screen.')}>
+          <button type="button" className={`${linkClass} mt-0.5 w-fit text-[13px]`} onClick={() => navigate('/privacy')}>
             Have a backup file? Restore it
           </button>
         </section>

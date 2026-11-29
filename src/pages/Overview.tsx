@@ -91,7 +91,8 @@ function Totals({ t }: { t: MonthStats["totals"] }) {
     { label: "Money in", value: `+${whole(t.in)}`, className: "text-money-in" },
     { label: "Money out", value: whole(t.out) },
     { label: "Into savings", value: whole(t.saved), className: "text-money-saved" },
-    { label: "Left over", value: t.left < 0 ? `−${whole(-t.left)}` : whole(t.left) },
+    // more went out than came in: say where it came from instead of a negative "left over"
+    t.left < 0 ? { label: "From your balance", value: whole(-t.left) } : { label: "Left over", value: whole(t.left) },
   ];
   // sized by the room the page actually has (sidebar included), not the window: 4 across only when they fit
   return (

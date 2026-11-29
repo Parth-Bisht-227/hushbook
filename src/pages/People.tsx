@@ -1,17 +1,19 @@
 // People: payments to people, one person at a time (or as a list). screens-v2 › People.
 // Everything here stays on the device: names and UPI IDs are only used to ask the user.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
   CheckCheck,
+  ChevronDown,
+  Clock,
   FileUp,
   Heart,
   House,
   Lightbulb,
   Lock,
   Repeat,
-  Tag,
+  Search,
   Undo2,
   Users,
   Wallet,
@@ -32,8 +34,8 @@ import { Button } from "@/components/ui/button";
 import { db } from "@/db/db";
 import type { Category } from "@/categorize/categories";
 import { categoryColor } from "@/categorize/colors";
+import { CategoryPicker, useFavourites, type Suggestion } from "@/components/category-picker";
 import {
-  addCategory,
   answeredPeople,
   answerPayee,
   answerTxn,
@@ -150,109 +152,55 @@ function factSentence(card: QuestionCard) {
   );
 }
 
-/** Category dropdown with "New category…" at the end (made on the spot, typed by the payment's direction). */
-function CategorySelect({
+/** A button that opens the category picker (search, suggestions, chips, new category). */
+function PickerButton({
   cats,
-  onPick,
   direction,
-  placeholder = "Choose a category",
+  onPick,
+  suggestions,
+  subtitle,
   className,
+  children,
+  "aria-label": ariaLabel,
 }: {
   cats: Category[];
-  onPick: (id: string) => void;
   direction: Direction;
-  placeholder?: string;
+  onPick: (id: string) => void;
+  suggestions?: Suggestion[];
+  subtitle?: string;
   className?: string;
+  children: ReactNode;
+  "aria-label"?: string;
 }) {
-  const [making, setMaking] = useState(false);
-  const [name, setName] = useState("");
-  const groups = ["expense", "income", "transfer", "savings"] as const;
-  const field =
-    "h-10 rounded-[10px] border border-input bg-card px-3 text-[15px] text-foreground";
-
-  if (making)
-    return (
-      <form
-        className={cn("flex min-w-0 gap-2", className)}
-        onSubmit={async (e) => {
-          e.preventDefault();
-          if (!name.trim()) return;
-          onPick(
-            await addCategory(
-              db,
-              name,
-              direction === "credit" ? "income" : "expense",
-            ),
-          );
-        }}
-      >
-        <input
-          autoFocus
-          aria-label="New category name"
-          placeholder={
-            direction === "credit" ? "e.g. Diwali bonus" : "e.g. Wedding gifts"
-          }
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key !== "Escape") return;
-            e.preventDefault();
-            setMaking(false);
-            setName("");
-          }}
-          className={cn(field, "min-w-0 flex-1")}
-        />
-        <Button
-          type="submit"
-          size="sm"
-          className="h-10"
-          disabled={!name.trim()}
-        >
-          Add
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-10"
-          onClick={() => {
-            setMaking(false);
-            setName("");
-          }}
-        >
-          Cancel
-        </Button>
-      </form>
-    );
-
+  const [open, setOpen] = useState(false);
   return (
-    <select
-      aria-label={placeholder}
-      value=""
-      onChange={(e) => {
-        if (e.target.value === "__new") setMaking(true);
-        else if (e.target.value) onPick(e.target.value);
-      }}
-      className={cn(field, className)}
-    >
-      <option value="" disabled>
-        {placeholder}
-      </option>
-      {groups.map((g) => (
-        <optgroup key={g} label={g[0].toUpperCase() + g.slice(1)}>
-          {cats
-            .filter((c) => c.type === g)
-            .map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-        </optgroup>
-      ))}
-      <option value="__new">+ New category…</option>
-    </select>
+    <>
+      <button
+        type="button"
+        aria-label={ariaLabel}
+        onClick={() => setOpen(true)}
+        className={cn(
+          "flex h-10 min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[10px] border border-input bg-card px-3 text-left text-[15px] hover:border-primary",
+          className,
+        )}
+      >
+        {children}
+      </button>
+      <CategoryPicker
+        open={open}
+        onOpenChange={setOpen}
+        cats={cats}
+        direction={direction}
+        onPick={onPick}
+        suggestions={suggestions}
+        subtitle={subtitle}
+      />
+    </>
   );
 }
+
+const hintSuggestion = (c: QuestionCard): Suggestion[] =>
+  c.hint ? [{ id: c.hint, why: c.hintBy === "nano" ? "Gemini Nano's guess" : "suggested" }] : [];
 
 function QuestionCardView({
   card,
@@ -268,7 +216,18 @@ function QuestionCardView({
   const [showAll, setShowAll] = useState(false);
   const [picking, setPicking] = useState(false);
   const [oneByOne, setOneByOne] = useState(false);
-  const options = optionsFor(card, cats);
+  const favourites = useFavourites();
+  const base = optionsFor(card, cats);
+  // up to two of your most-used categories that aren't tiles already: one tap instead of a search
+  const fits = (c: Category) => (card.direction === "credit" ? c.type !== "expense" : c.type !== "income");
+  const options: Option[] = [
+    ...base,
+    ...favourites
+      .map((id) => cats.find((c) => c.id === id))
+      .filter((c): c is Category => !!c && fits(c) && !base.some((o) => o.id === c.id))
+      .slice(0, 2)
+      .map((c) => ({ id: c.id, label: c.name, sub: "you use often", Icon: Clock })),
+  ];
   const hint = hintSentence(card, cats);
   const rows = showAll ? card.all : card.latest;
 
@@ -319,10 +278,11 @@ function QuestionCardView({
               {t.note ? `“${t.note}”` : "No note"}
             </span>
             {oneByOne && (
-              <CategorySelect
+              <PickerButton
                 cats={cats}
                 direction={card.direction}
-                placeholder="Just this one…"
+                subtitle={`Just the ${rupees(t.amount)} on ${shortDate(t.date)}`}
+                suggestions={hintSuggestion(card)}
                 onPick={(id) =>
                   void answerTxn(db, t.id!, id).then(() =>
                     toast(
@@ -330,8 +290,11 @@ function QuestionCardView({
                     ),
                   )
                 }
-                className="col-span-3 h-9 text-sm @[480px]:col-span-1"
-              />
+                className="col-span-3 h-9 text-sm text-muted-foreground @[480px]:col-span-1"
+              >
+                Just this one…
+                <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+              </PickerButton>
             )}
           </div>
         ))}
@@ -419,31 +382,31 @@ function QuestionCardView({
             </button>
           );
         })}
-        {picking ? (
-          <CategorySelect
-            cats={cats}
-            onPick={onAnswer}
-            direction={card.direction}
-            className="col-span-2 h-12 @[540px]:col-span-1"
+        <button
+          type="button"
+          onClick={() => setPicking(true)}
+          className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2 text-left text-[15px] leading-tight font-semibold transition-colors hover:border-primary"
+        >
+          <Search
+            aria-hidden="true"
+            className="size-[18px] shrink-0 text-muted-foreground"
           />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setPicking(true)}
-            className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2 text-left text-[15px] leading-tight font-semibold transition-colors hover:border-primary"
-          >
-            <Tag
-              aria-hidden="true"
-              className="size-[18px] shrink-0 text-muted-foreground"
-            />
-            <span className="flex min-w-0 flex-col gap-px">
-              <span>Something else</span>
-              <small className="text-[13px] leading-tight font-normal text-muted-foreground">
-                choose a category
-              </small>
-            </span>
-          </button>
-        )}
+          <span className="flex min-w-0 flex-col gap-px">
+            <span>Something else</span>
+            <small className="text-[13px] leading-tight font-normal text-muted-foreground">
+              search all categories
+            </small>
+          </span>
+        </button>
+        <CategoryPicker
+          open={picking}
+          onOpenChange={setPicking}
+          cats={cats}
+          direction={card.direction}
+          onPick={onAnswer}
+          suggestions={hintSuggestion(card)}
+          subtitle={`${plural(card.count, "payment")} ${card.direction === "debit" ? "to" : "from"} ${nameOf(card)}`}
+        />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3.5 text-[15px]">
@@ -463,23 +426,46 @@ function QuestionCardView({
   );
 }
 
+const cardKey = (c: QuestionCard) => `${c.payeeKey}|${c.direction}`;
+
 function ListView({
   cards,
   cats,
   onAnswer,
+  onAnswerMany,
 }: {
   cards: QuestionCard[];
   cats: Category[];
   onAnswer: (c: QuestionCard, id: string) => void;
+  onAnswerMany: (cs: QuestionCard[], id: string) => void;
 }) {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [bulk, setBulk] = useState(false);
+  const chosen = cards.filter((c) => selected.has(cardKey(c)));
+  const toggle = (k: string) =>
+    setSelected((s) => {
+      const n = new Set(s);
+      if (n.has(k)) n.delete(k);
+      else n.add(k);
+      return n;
+    });
+  const bulkDirection: Direction = chosen.every((c) => c.direction === "credit") ? "credit" : "debit";
   return (
+    <div className="flex min-w-0 flex-col gap-3">
     <Panel className="@container max-w-[860px] px-3.5 py-1 md:px-5 md:py-2">
       {cards.map((c) => (
         <div
-          key={`${c.payeeKey}|${c.direction}`}
+          key={cardKey(c)}
           className="flex flex-col gap-2.5 border-t border-border py-3 first:border-t-0 @[600px]:flex-row @[600px]:items-center @[600px]:gap-3"
         >
           <div className="flex min-w-0 flex-1 items-center gap-3">
+            <input
+              type="checkbox"
+              checked={selected.has(cardKey(c))}
+              onChange={() => toggle(cardKey(c))}
+              aria-label={`Select ${nameOf(c)}`}
+              className="size-5 shrink-0 cursor-pointer accent-[var(--primary)]"
+            />
             <Avatar name={nameOf(c)} small />
             <div className="flex min-w-0 flex-col">
               <b className="truncate font-semibold">{nameOf(c)}</b>
@@ -495,18 +481,19 @@ function ListView({
             </div>
           </div>
           <div className="flex gap-2 @[600px]:shrink-0">
-            <CategorySelect
-              key={`${c.payeeKey}|${c.direction}`}
+            <PickerButton
               cats={cats}
               direction={c.direction}
               onPick={(id) => onAnswer(c, id)}
-              placeholder={
-                c.hint
-                  ? `Suggested: ${cats.find((x) => x.id === c.hint)?.name ?? c.hint}`
-                  : "Choose a category"
-              }
-              className="min-w-0 flex-1 @[600px]:w-60 @[600px]:flex-none"
-            />
+              suggestions={hintSuggestion(c)}
+              subtitle={`${plural(c.count, "payment")} ${c.direction === "debit" ? "to" : "from"} ${nameOf(c)}`}
+              className="flex-1 @[600px]:w-56 @[600px]:flex-none"
+            >
+              <span className={cn("truncate", !c.hint && "text-muted-foreground")}>
+                {c.hint ? `Suggested: ${cats.find((x) => x.id === c.hint)?.name ?? c.hint}` : "Choose a category"}
+              </span>
+              <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </PickerButton>
             {c.hint && (
               <Button
                 size="sm"
@@ -521,6 +508,29 @@ function ListView({
         </div>
       ))}
     </Panel>
+    {chosen.length > 0 && (
+      <div className="sticky bottom-3 z-10 flex max-w-[860px] flex-wrap items-center gap-2 rounded-[14px] border border-primary bg-card px-4 py-2.5 shadow-lg max-md:bottom-[calc(63px+max(14px,env(safe-area-inset-bottom)))]">
+        <b className="mr-auto">{plural(chosen.length, "person", "people")} selected</b>
+        <Button variant="ghost" size="sm" onClick={() => setSelected(new Set())}>
+          Clear
+        </Button>
+        <Button size="sm" onClick={() => setBulk(true)}>
+          Choose a category
+        </Button>
+        <CategoryPicker
+          open={bulk}
+          onOpenChange={setBulk}
+          cats={cats}
+          direction={bulkDirection}
+          subtitle={`For all ${plural(chosen.length, "person", "people")} you selected`}
+          onPick={(id) => {
+            onAnswerMany(chosen, id);
+            setSelected(new Set());
+          }}
+        />
+      </div>
+    )}
+    </div>
   );
 }
 
@@ -621,13 +631,33 @@ export default function PeoplePage() {
     toast("Answer removed. Pick a new one.");
   }
 
+  const catName = (id: string) => catById.get(id)?.name ?? id;
+
+  async function answerMany(list: QuestionCard[], categoryId: string) {
+    let n = 0;
+    for (const c of list) n += await answerPayee(db, c.payeeKey, categoryId, { direction: c.direction });
+    toast(`${catName(categoryId)}: ${plural(list.length, "person", "people")} · ${plural(n, "payment")}`);
+  }
+
   async function answer(card: QuestionCard, categoryId: string) {
     const n = await answerPayee(db, card.payeeKey, categoryId, {
       direction: card.direction,
     });
-    toast(
-      `${nameOf(card)}: ${catById.get(categoryId)?.name ?? categoryId} · ${plural(n, "payment")}`,
-    );
+    // "Same note, same answer": others still waiting whose UPI notes match this card's
+    const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+    const mine = new Set(card.notes.map(norm));
+    const alike = mine.size
+      ? (cards ?? []).filter(
+          (c) => cardKey(c) !== cardKey(card) && c.direction === card.direction && c.notes.some((x) => mine.has(norm(x))),
+        )
+      : [];
+    if (alike.length) {
+      const note = card.notes.find((x) => alike.some((c) => c.notes.some((y) => norm(y) === norm(x))));
+      toast(`${nameOf(card)}: ${catName(categoryId)}. ${plural(alike.length, "more person", "more people")} wrote “${note}”. ${catName(categoryId)} too?`, {
+        duration: 10_000,
+        action: { label: `Yes, ${alike.length === 1 ? "that one" : `all ${alike.length}`}`, onClick: () => void answerMany(alike, categoryId) },
+      });
+    } else toast(`${nameOf(card)}: ${catName(categoryId)} · ${plural(n, "payment")}`);
   }
 
   const header = (
@@ -744,6 +774,7 @@ export default function PeoplePage() {
             cards={cards}
             cats={cats}
             onAnswer={(c, id) => void answer(c, id)}
+            onAnswerMany={(cs, id) => void answerMany(cs, id)}
           />
         )}
 

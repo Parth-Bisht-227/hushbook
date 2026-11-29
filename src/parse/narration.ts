@@ -136,6 +136,11 @@ function upiSlash(rest: string): Fields {
   const lastText = texts.length ? l.segs[texts[texts.length - 1]] : null
 
   if (structuralRev) return { ...base, note: lastText, structuralReversal: true }
+  // IOB / SBI: UPI/<ref>/DR/<NAME>/<BANK>/<filler>: a 3–4 letter capitals code right after the name
+  // with only filler after it is the payer's bank, not a note
+  if (texts.length === 2 && texts[1] === texts[0] + 1 && /^[A-Z]{3,4}$/.test(l.segs[texts[1]]) && l.labels.slice(texts[1] + 1).every((x) => x === 'filler')) {
+    return { ...base, counterpartyName: l.segs[texts[0]], bankCode: base.bankCode ?? l.segs[texts[1]], note: null }
+  }
   // PNB: UPI/<ref>/P2M/<vpa>/<NAME>
   if (p2x && vpaIdx >= 0 && texts.some((i) => i > vpaIdx)) {
     return { ...base, counterpartyName: l.segs[texts.find((i) => i > vpaIdx)!] }
@@ -382,10 +387,12 @@ const BANK_SHORT = new Set(
 const isBankShortCode = (note: string | null | undefined) => !!note && BANK_SHORT.has(note.trim().toUpperCase())
 // What payment apps write when the payer typed nothing: "Sent using Paytm", "Payment from PhonePe", "NA"…
 const BOILERPLATE =
-  /^(N\.?A\.?|NULL|NONE|NO ?REMARKS?|REMARKS?|UPI|PAY(MENT)?( (T|TO|F|FR|FRO|FROM)\b.*)?|SENT( (U|US|USI|USIN|USING|F|FR|FRO|FROM|VIA)\b.*)?|PAID( (V|VI|VIA|USING|FROM)\b.*)?|STATIC ?QR|DYNAMIC ?QR|QR|MANDATE\w*|COLLECT( REQUEST)?|REQUEST|TRANSFER|P2[AMP])$/i
+  /^(N\.?A\.?|NULL|NONE|NO ?REMARKS?|REMARKS?|UPI|PAY(MENT)?( (T|TO|F|FR|FRO|FROM)\b.*)?|SENT( (U|US|USI|USIN|USING|F|FR|FRO|FROM|VIA)\b.*)?|PAID( (V|VI|VIA|USING|FROM)\b.*)?|STATIC ?QR|DYNAMIC ?QR|QR|MANDATE\w*|COLLECT( REQUEST)?|REQUEST( \w.*)?|TRANSFER|P2[AMP])$/i
 function realNote(note: string | null | undefined): string | null {
   const n = note?.trim()
   if (!n || isBankShortCode(n) || BOILERPLATE.test(n)) return null
+  // reference codes ("12ABCDEF G"): digits, capitals, at most two pieces: not something a person wrote
+  if (!/[a-z]/.test(n) && n.split(/\s+/).length <= 2 && /\b(?=[A-Z]*\d)(?=\d*[A-Z])[A-Z\d]{5,}\b/.test(n)) return null
   return n
 }
 

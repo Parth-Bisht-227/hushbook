@@ -45,11 +45,11 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [x] Phase B: Home (AI states + Nano download), Add statement (reading / done / password / scanned / error), People (one at a time, list, answered + change/undo, skip, keyboard 1–7, one-off payments, new category on the spot)
 - [x] Phase C: Overview (month sentence, totals, people to-do, where it went, every month, sent to Gemini, latest entries, empty month) (`src/pages/Overview.tsx`, `src/insights/month.ts`)
 - [x] Phase C: "Check the columns" when no header matches or the balance doesn't add up; guessed columns, remembered per bank layout (Dexie `layouts`)
-- [ ] Ask: cloud chat with local function tools (incl. savings goal / what-if projection)
-- [ ] Privacy Preview + Receipt (shop-name preview + receipt logging done in Phase C; Privacy screen and Ask approval in Phase D)
-- [ ] Manual add/edit, custom categories, backup export + data-loss warning
-- [ ] Remote Config, Firestore merchant dictionary, PWA
-- [ ] Deploy to Firebase Hosting with reCAPTCHA Enterprise App Check
+- [x] Ask: cloud chat with local function tools (incl. savings goal / what-if projection), people masked as stand-ins, one approval step (`src/ask/`, `src/pages/Ask.tsx`)
+- [x] Privacy screen: receipt, what may go to Gemini, statements with Remove, backup / restore / clear, about the AI (`src/pages/Privacy.tsx`)
+- [x] Entries (search, filters, edit, add by hand), Categories page, searchable category picker (`src/components/category-picker.tsx`)
+- [x] PWA (manifest, icons, offline app shell) · Remote Config still to do · Firestore cut
+- [x] Deploy to Firebase Hosting (hushbook.web.app) with reCAPTCHA Enterprise App Check (enforced), API key restricted
   - [ ] Try a custom Hosting site name (`hushbook` → hushbook.web.app, else an alternative)
   - [ ] **Reminder (user):** restrict the "Browser key (auto created by Firebase)" to Websites: `http://localhost:5173/*` + the final Hosting domains (`*.web.app`, `*.firebaseapp.com`). Then re-run `/lab`.
   - [x] App Check enforced for Firebase AI Logic (user, 2026-11-28); GitHub key alert closed as "won't fix"
@@ -73,6 +73,8 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-30 · main · Category picker (search + suggestions + chips), multi-select and same-note answers in People, UPI note clean-up, Privacy, Entries (+ add by hand), Categories, PWA, "From your balance"; 35 tests green.
+- 2026-11-30 · main · Ask live (gemini-3.5-flash-lite; 3.8-flash hung); deployed to hushbook.web.app with App Check enforced.
 - 2026-11-29 · main · Committed Phase C + UPI-app (Paytm-style) histories: year-less dates, "Money sent to…" wording, notes column, +/− amounts; same UPI ref + amount = already added (db v5 `ref` index); totals sized by container, new-category Cancel, phone Add statement button; 26 tests green.
 - 2026-11-29 · main · Phase C: AI step (Nano shops / cloud preview, people hints, month sentence), Check the columns, Overview; 23 tests green.
 - 2026-11-29 · research · Added 14 local shops (31 rows) to the sample so 31 rows are status `ai`; sample now 307 rows, bank PDFs regenerated, checker 14/14 (committed with Phase C).

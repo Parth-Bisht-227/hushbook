@@ -79,3 +79,17 @@ describe('narration parser on 174 fixtures', () => {
     expect(leaks.map((c) => c.id).filter((id) => id !== 'n083')).toEqual([])
   })
 })
+
+describe('note clean-up (synthetic shapes seen in real statements)', () => {
+  const note = (s: string, d: Direction = 'debit') => parseNarration(s, d).note
+  it('drops bank codes, cut-off app text and reference codes', () => {
+    expect(note('UPI/600000000001/DR/ASHA DEMO/UBIN/UPI')).toBeNull() // bank code before filler
+    expect(note('UPI/600000000002/DR/ASHA DEMO/YES/Request m')).toBeNull() // "Request money", cut off
+    expect(note('NEFT-N123456789012-ACME DEMO-12ABCDEF G', 'credit')).toBeNull() // a reference code
+  })
+  it('keeps real notes', () => {
+    expect(note('UPI/DR/600000100469/GROWW/YESB/groww.brk@validybl/SIP')).toBe('SIP')
+    expect(note('ATM DEMO0003 600000100735 SECTOR 17 BR')).toBe('SECTOR 17')
+    expect(note('UPI/600000000003/DR/ASHA DEMO/YES/rent oct')).toBe('rent oct')
+  })
+})

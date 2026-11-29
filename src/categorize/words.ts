@@ -1,0 +1,46 @@
+// Everyday words for each default category, so the category picker's search finds "maid" → Help &
+// Services or "petrol" → Fuel. Plain local text search; no AI involved.
+export const CATEGORY_WORDS: Record<string, string> = {
+  food: 'restaurant cafe hotel dhaba swiggy zomato tea coffee chai snacks lunch dinner breakfast sweets bakery juice canteen mess tiffin eating out',
+  groceries: 'kirana grocery supermarket vegetables veggies fruits milk dairy ration bigbasket blinkit zepto instamart dmart',
+  shopping: 'clothes shoes amazon flipkart myntra meesho gadgets electronics phone accessories gifts home decor online',
+  transport: 'auto rickshaw cab taxi uber ola rapido metro bus train local parking toll bike repair cycle service',
+  fuel: 'petrol diesel cng pump ev charging fuel',
+  travel: 'flight trip holiday hotel stay irctc train ticket makemytrip goibibo bus ticket vacation',
+  rent: 'rent pg hostel landlord house room flat deposit',
+  utilities: 'electricity power light bill water gas cylinder lpg maintenance society',
+  mobile: 'recharge phone mobile internet wifi broadband dth jio airtel vi data',
+  entertainment: 'movies cinema netflix prime hotstar spotify youtube games concert event party',
+  software: 'subscription app software laptop cloud chatgpt work office coworking tools',
+  health: 'doctor medicine pharmacy chemist hospital clinic lab test dentist medical optician glasses',
+  education: 'school college fees tuition coaching course books stationery exam class',
+  personal: 'salon haircut parlour spa gym fitness cosmetics grooming beauty',
+  'household-help': 'maid cook driver tutor repairs plumber electrician carpenter laundry dry cleaning tailor ironing pest control services courier help',
+  family: 'parents mom dad mother father brother sister wife husband home family',
+  gifts: 'gift donation temple charity wedding shagun birthday present',
+  insurance: 'insurance premium lic policy health cover term',
+  emi: 'loan emi instalment bajaj finance credit',
+  taxes: 'tax income tax gst government challan fine traffic',
+  fees: 'bank charges fee penalty annual charges sms charges',
+  cash: 'atm cash withdrawal',
+  'other-expense': 'other misc miscellaneous',
+  salary: 'salary pay wages stipend freelance work income job',
+  interest: 'interest savings interest fd interest',
+  'from-family': 'parents mom dad pocket money family home',
+  bonus: 'bonus incentive reward',
+  'gifts-received': 'gift shagun birthday received',
+  dividends: 'dividend shares stocks',
+  'other-income': 'other income refund cashback',
+  investments: 'sip mutual fund stocks shares zerodha groww invest investment',
+  deposits: 'fd rd fixed deposit recurring deposit',
+  self: 'self own account transfer my account savings',
+  friends: 'friend split splitwise lend borrow owe paid back',
+  'cash-deposit': 'cash deposit',
+  'card-bill': 'credit card bill card payment',
+}
+
+/** What most people pick most of the time; the rest sit under "More categories" (search finds all). */
+export const COMMON: Record<'debit' | 'credit', string[]> = {
+  debit: ['food', 'groceries', 'shopping', 'transport', 'fuel', 'rent', 'utilities', 'mobile', 'health', 'household-help', 'family', 'friends', 'self'],
+  credit: ['salary', 'from-family', 'friends', 'self', 'gifts-received', 'interest', 'bonus', 'other-income'],
+}
