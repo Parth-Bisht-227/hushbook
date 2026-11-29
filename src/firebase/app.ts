@@ -31,10 +31,12 @@ if (import.meta.env.DEV) {
   }
 }
 
+// reCAPTCHA Enterprise (Fraud Defense) site key: public like the config above, and only valid on
+// hushbook.web.app, hushbook.firebaseapp.com and localhost.
+const RECAPTCHA_SITE_KEY = '6LdEtTguAAAAAL9mL-h29qTIAehHW5-z8QtUcfh-'
+
 export const appCheck = initializeAppCheck(app, {
-  provider: new ReCaptchaEnterpriseProvider(
-    import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY || 'debug-mode-no-site-key',
-  ),
+  provider: new ReCaptchaEnterpriseProvider(import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY || RECAPTCHA_SITE_KEY),
   isTokenAutoRefreshEnabled: true,
 })
 
