@@ -4,13 +4,20 @@ import { pdfItemsToRows, type PdfItem } from './pdfLayout'
 import { findHeader, tableToTxns, type TableResult } from './table'
 
 export type StatementFormat = 'csv' | 'xlsx' | 'pdf'
-export type ReadResult = TableResult & { format: StatementFormat }
+export type ReadResult = TableResult & { format: StatementFormat; pages: number | null }
 
 export class PasswordNeededError extends Error {
   wrongPassword: boolean
   constructor(wrongPassword: boolean) {
     super(wrongPassword ? 'Wrong password for this PDF.' : 'This PDF is password-protected.')
     this.wrongPassword = wrongPassword
+  }
+}
+
+/** A PDF with no text layer (a scan or photo): nothing to read without OCR. */
+export class ScannedPdfError extends Error {
+  constructor() {
+    super('This PDF is a scanned image, so there is no text in it to read.')
   }
 }
 
@@ -63,11 +70,11 @@ export async function pdfToItems(data: ArrayBuffer, password?: string): Promise<
 
 export async function readStatement(file: File, password?: string): Promise<ReadResult> {
   const format = formatOf(file)
-  const rows =
-    format === 'pdf'
-      ? pdfItemsToRows(await pdfToItems(await file.arrayBuffer(), password))
-      : format === 'xlsx'
-        ? await readXlsx(file)
-        : await readCsv(file)
-  return { ...tableToTxns(rows), format }
+  if (format === 'pdf') {
+    const pages = await pdfToItems(await file.arrayBuffer(), password)
+    if (!pages.some((p) => p.some((it) => it.str.trim()))) throw new ScannedPdfError()
+    return { ...tableToTxns(pdfItemsToRows(pages)), format, pages: pages.length }
+  }
+  const rows = format === 'xlsx' ? await readXlsx(file) : await readCsv(file)
+  return { ...tableToTxns(rows), format, pages: null }
 }

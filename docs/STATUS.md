@@ -41,7 +41,7 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [x] Categorization: user rules → channel rules → ~330-merchant dictionary → shop keywords (sample: 242/276 auto, 100% right; 34 rows → 9 payees ask)
 - [ ] AI step: unknown merchants → PREFER_ON_DEVICE (sanitized names) + on-device hints for people
 - [x] App shell (Phase A): Leaf theme + fonts, sidebar / phone tab bar, AI state chip, System/Light/Dark switch, routes for all screens
-- [ ] Clarifying questions UI (data side done: `questionCards()`, `answerPayee()` → rules)
+- [x] Phase B: Home (AI states + Nano download), Add statement (reading / done / password / scanned / error), People (one at a time, list, answered + change/undo, skip, keyboard 1–7, one-off payments, new category on the spot)
 - [ ] Dashboard + insights (recurring, small leaks)
 - [ ] Ask: cloud chat with local function tools (incl. savings goal / what-if projection)
 - [ ] Privacy Preview + Receipt
@@ -53,7 +53,7 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
   - [x] App Check enforced for Firebase AI Logic (user, 2026-11-28); GitHub key alert closed as "won't fix"
 
 ### Ship
-- [ ] Test on real IOB PDF locally (user, file stays in `private/`)
+- [x] Test on real IOB PDF locally (user, file stays in `private/`): first try failed (header split over 4 lines, block rows). Fixed in `pdfLayout.ts`; real file now reads 13/13 rows. Tools: `tools/pdf-shape.ts` (masked layout), `tools/try-statement.ts` (full local pipeline)
 - [ ] README with setup + judge testing instructions
 - [ ] Demo video (≤ 3 min) on YouTube
 - [ ] Devpost submission
@@ -71,6 +71,8 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-29 · main · PDF layout rewrite for real IOB e-statements (multi-line header, block rows, type-aware columns) + synthetic layout test; People feedback fixes (one-off payments, new category, Change).
+- 2026-11-29 · main · Phase B done: Home, Add statement, People wired to the real pipeline; sample PDF import from Home in < 1 s.
 - 2026-11-29 · main · Phase A done: Leaf theme in `src/index.css`, app shell (`src/components/layout/`), AI chip, theme switch, placeholder routes.
 - 2026-11-29 · design · Leaf design done: screens v2 (8 screens, all states), Leaf book logo, tokens, DESIGN.md, HANDOFF.md; finish review fixes applied. `src/index.css` still has v1 tokens; swap per HANDOFF step 1 (uncommitted).
 - 2026-11-28 · main · Core pipeline: import (CSV/XLSX/PDF) → parse → payee → categorize → Dexie, with tests (10 passing).

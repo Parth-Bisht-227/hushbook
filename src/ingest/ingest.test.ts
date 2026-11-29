@@ -59,3 +59,51 @@ describe('statement import', () => {
     expect(parseDate('2026-10-31')).toBe('2026-10-31')
   })
 })
+
+// Synthetic copy of a real IOB e-statement layout (positions only; all values made up):
+// a header split over 4 lines, rows as blocks (date, then amounts a few pt lower, then the value
+// date in brackets) and narrations that start left of the "Particulars" header word.
+describe('IOB e-statement layout (multi-line header, block rows)', () => {
+  const at = (str: string, x: number, y: number, w = str.length * 5): PdfItem => ({ str, x, y, w })
+  const page: PdfItem[] = [
+    at('Customer Details', 46, 708),
+    at('Ref No.', 283, 554.6, 32),
+    at('Date(Value', 49.6, 552.3, 46),
+    at('Transaction', 333, 552.3, 47),
+    at('Particulars', 167.6, 549, 43),
+    at('Debit(Rs)', 398, 549, 40),
+    at('Credit(Rs)', 455.5, 549, 42),
+    at('Balance(Rs)', 507, 549, 50),
+    at('Date)', 62.7, 543.6, 22),
+    at('/Cheque No', 274.5, 543.5, 48),
+    at('Type', 346, 543.6, 21),
+    // row 1: one-line narration printed between the date and the value date
+    at('01-Nov-26', 45, 525, 38),
+    at('UPI/600000000001/DR/ Demo Cafe/SBI/SB', 112, 521, 150),
+    at('S10000001', 278, 521, 40),
+    at('Transfer', 344, 521, 30),
+    at('1,250.00', 408, 521, 29),
+    at('-', 496, 521, 3),
+    at('48,750.00', 522, 521, 35),
+    at('(01-Nov-26)', 45, 516, 44),
+    // row 2: narration wraps; the second piece starts with "/" and sits left of the header word
+    at('02-Nov-26', 45, 503, 38),
+    at('UPI/600000000002/CR/ Asha Demo/sbi', 112, 503, 150),
+    at('S10000002', 278, 499, 40),
+    at('Transfer', 344, 499, 30),
+    at('-', 437, 499, 3),
+    at('2,000.00', 463, 499, 29),
+    at('50,750.00', 522, 499, 35),
+    at('(02-Nov-26)', 45, 494, 44),
+    at('/AshaDemo', 112, 494, 40),
+    at('Page 1 of 1', 277, 15, 40),
+  ]
+
+  it('finds the header and builds one row per transaction', () => {
+    const { txns } = tableToTxns(pdfItemsToRows([page]))
+    expect(txns).toEqual([
+      { date: '2026-11-01', amount: 1250, direction: 'debit', balance: 48750, narration: 'UPI/600000000001/DR/ Demo Cafe/SBI/SB', refColumn: 'S10000001' },
+      { date: '2026-11-02', amount: 2000, direction: 'credit', balance: 50750, narration: 'UPI/600000000002/CR/ Asha Demo/sbi/AshaDemo', refColumn: 'S10000002' },
+    ])
+  })
+})

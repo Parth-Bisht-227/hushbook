@@ -6,11 +6,6 @@ export const OverviewPage = () => (
     <ComingSoon what="Overview" />
   </Page>
 )
-export const PeoplePage = () => (
-  <Page title="People" chip="local">
-    <ComingSoon what="People" />
-  </Page>
-)
 export const EntriesPage = () => (
   <Page title="Entries" chip="local">
     <ComingSoon what="Entries" />
@@ -29,10 +24,5 @@ export const CategoriesPage = () => (
 export const PrivacyPage = () => (
   <Page title="Privacy" chip="local">
     <ComingSoon what="Privacy" />
-  </Page>
-)
-export const AddStatementPage = () => (
-  <Page title="Add statement" chip="local">
-    <ComingSoon what="Add statement" />
   </Page>
 )

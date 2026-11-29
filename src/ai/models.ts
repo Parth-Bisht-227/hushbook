@@ -77,3 +77,11 @@ export function cloudTextModel(): GenerativeModel {
     inCloudParams: { model: MODEL_NAMES.cloudFast },
   })
 }
+
+/** A minimal on-device model, used only to trigger the one-time Gemini Nano download from a click. */
+export function deviceProbeModel(): GenerativeModel {
+  return getGenerativeModel(ai, {
+    mode: InferenceMode.ONLY_ON_DEVICE,
+    onDeviceParams: { createOptions: { expectedInputs: EN_TEXT, expectedOutputs: EN_TEXT } },
+  })
+}

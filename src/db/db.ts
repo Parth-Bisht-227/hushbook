@@ -69,6 +69,11 @@ export class HushbookDB extends Dexie {
       imports: '++id, importedAt',
       receipts: '++id, time',
     })
+    // v2: new default categories (Bonus, Gifts Received) for databases created before them
+    this.version(2).upgrade(async (tx) => {
+      const have = new Set(await tx.table('categories').toCollection().primaryKeys())
+      await tx.table('categories').bulkAdd(DEFAULT_CATEGORIES.filter((c) => !have.has(c.id)))
+    })
     this.on('populate', (tx) => tx.table('categories').bulkAdd(DEFAULT_CATEGORIES))
   }
 }

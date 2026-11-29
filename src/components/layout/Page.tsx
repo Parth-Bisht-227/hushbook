@@ -11,7 +11,7 @@ export function Page({
   className,
 }: {
   title: ReactNode
-  chip?: ChipKind
+  chip?: ChipKind | null
   actions?: ReactNode
   children?: ReactNode
   className?: string
@@ -24,7 +24,7 @@ export function Page({
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {actions}
-          <AiChip kind={chip} />
+          {chip && <AiChip kind={chip} />}
         </div>
       </header>
       {children}

@@ -39,6 +39,8 @@ export const DEFAULT_CATEGORIES: Category[] = [
   { id: 'salary', name: 'Salary', type: 'income', emoji: '💼' },
   { id: 'interest', name: 'Interest', type: 'income', emoji: '📈' },
   { id: 'from-family', name: 'From Family', type: 'income', emoji: '👪' },
+  { id: 'bonus', name: 'Bonus', type: 'income', emoji: '🎉' },
+  { id: 'gifts-received', name: 'Gifts Received', type: 'income', emoji: '🎁' },
   { id: 'dividends', name: 'Dividends', type: 'income', emoji: '💹' },
   { id: 'other-income', name: 'Other Income', type: 'income', emoji: '💰' },
   // savings

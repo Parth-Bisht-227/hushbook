@@ -6,6 +6,7 @@ import { Brand } from '@/components/brand'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { Button } from '@/components/ui/button'
 import { db } from '@/db/db'
+import { resetIfFinished } from '@/pipeline/importRun'
 import { cn } from '@/lib/utils'
 
 type NavItem = { to: string; label: string; Icon: LucideIcon }
@@ -20,7 +21,7 @@ const NAV: NavItem[] = [
 const TABS: NavItem[] = [...NAV.slice(0, 4), { to: '/more', label: 'More', Icon: Menu }]
 const MORE_PATHS = ['/more', '/categories', '/privacy']
 
-/** People waiting for an answer = distinct payees with "ask" transactions. */
+/** People waiting for an answer = distinct payees with "ask" transactions (same count as the import summary). */
 function usePeopleWaiting() {
   return (
     useLiveQuery(async () => {
@@ -28,7 +29,7 @@ function usePeopleWaiting() {
       await db.transactions
         .where('status')
         .equals('ask')
-        .each((t) => keys.add(`${t.payeeKey ?? t.dedupeKey}|${t.direction}`))
+        .each((t) => keys.add(t.payeeKey ?? t.dedupeKey))
       return keys.size
     }) ?? 0
   )
@@ -71,7 +72,10 @@ function Sidebar({ waiting }: { waiting: number }) {
       </nav>
       <div className="mt-auto flex flex-col gap-3">
         <ThemeSwitch />
-        <Button className="w-full" onClick={() => navigate('/add')}>
+        <Button className="w-full" onClick={() => {
+            resetIfFinished()
+            navigate('/add')
+          }}>
           <FileUp aria-hidden="true" />
           Add statement
         </Button>

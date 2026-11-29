@@ -7,7 +7,8 @@ import { classifyPayee } from '@/categorize/payee'
 import { categorize } from '@/categorize/categorize'
 import { dedupeKey } from '@/ingest/table'
 import { readStatement } from '@/ingest/read'
-import type { HushbookDB, Payee, Txn } from '@/db/db'
+import type { HushbookDB, Payee, Rule, Txn } from '@/db/db'
+import type { Category } from '@/categorize/categories'
 
 export type ImportSummary = {
   fileName: string
@@ -109,13 +110,65 @@ export async function answerPayee(
 ): Promise<number> {
   return db.transaction('rw', [db.rules, db.transactions, db.payees], async () => {
     await db.rules.add({ payeeKey, categoryId, direction: opts.direction, createdAt: new Date().toISOString() })
-    if (opts.alias) await db.payees.update(payeeKey, { alias: opts.alias })
+    await db.payees.update(payeeKey, { skipped: false, ...(opts.alias ? { alias: opts.alias } : {}) })
+    // the hint is kept so Undo can bring the question card back as it was
     return db.transactions
       .where('payeeKey')
       .equals(payeeKey)
-      .filter((t) => !opts.direction || t.direction === opts.direction)
-      .modify({ categoryId, status: 'done', source: 'rule', hint: null })
+      // payments the user answered one by one (a gift, a bonus) keep their own category
+      .filter((t) => t.source !== 'user' && (!opts.direction || t.direction === opts.direction))
+      .modify({ categoryId, status: 'done', source: 'rule' })
   })
+}
+
+/** Undo an answer: remove the rule and put that payee's payments back into the question list. */
+export async function undoRule(db: HushbookDB, ruleId: number): Promise<void> {
+  await db.transaction('rw', [db.rules, db.transactions], async () => {
+    const rule = await db.rules.get(ruleId)
+    if (!rule) return
+    await db.rules.delete(ruleId)
+    await db.transactions
+      .where('payeeKey')
+      .equals(rule.payeeKey)
+      .filter((t) => t.source === 'rule' && (!rule.direction || t.direction === rule.direction))
+      .modify({ categoryId: null, status: 'ask', source: null })
+  })
+}
+
+/** One payment answered on its own (a gift, a bonus): it leaves the question card; no rule is made. */
+export async function answerTxn(db: HushbookDB, txnId: number, categoryId: string): Promise<void> {
+  await db.transactions.update(txnId, { categoryId, status: 'done', source: 'user' })
+}
+
+/** A custom category made while answering. Returns its id. */
+export async function addCategory(db: HushbookDB, name: string, type: Category['type']): Promise<string> {
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'category'
+  let id = `c-${slug}`
+  for (let n = 2; await db.categories.get(id); n++) id = `c-${slug}-${n}`
+  await db.categories.add({ id, name: name.trim(), type, emoji: '🏷️', custom: true })
+  return id
+}
+
+/** "Skip for now": the card moves to the end of the queue. */
+export async function skipPayee(db: HushbookDB, payeeKey: string): Promise<void> {
+  await db.payees.update(payeeKey, { skipped: true })
+}
+
+/** Answered people, newest answer first (the People screen's "Answered" panel). */
+export type AnsweredRow = { rule: Rule; payee: Payee | undefined; count: number; total: number }
+
+export async function answeredPeople(db: HushbookDB): Promise<AnsweredRow[]> {
+  const rules = (await db.rules.toArray()).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  return Promise.all(
+    rules.map(async (rule) => {
+      const txns = await db.transactions
+        .where('payeeKey')
+        .equals(rule.payeeKey)
+        .filter((t) => !rule.direction || t.direction === rule.direction)
+        .toArray()
+      return { rule, payee: await db.payees.get(rule.payeeKey), count: txns.length, total: txns.reduce((s, t) => s + t.amount, 0) }
+    }),
+  )
 }
 
 /** One question card per payee, biggest money first ("5 answers cover 80% of unclear money"). */
@@ -127,8 +180,11 @@ export type QuestionCard = {
   total: number
   firstDate: string
   lastDate: string
-  latest: Pick<Txn, 'date' | 'amount' | 'note'>[]
+  latest: Pick<Txn, 'id' | 'date' | 'amount' | 'note'>[]
+  all: Pick<Txn, 'id' | 'date' | 'amount' | 'note'>[]
+  notes: string[] // distinct UPI notes, most recent first
   hint: string | null
+  skipped: boolean
 }
 
 export async function questionCards(db: HushbookDB): Promise<QuestionCard[]> {
@@ -152,9 +208,13 @@ export async function questionCards(db: HushbookDB): Promise<QuestionCard[]> {
       total: list.reduce((s, t) => s + t.amount, 0),
       firstDate: sorted[sorted.length - 1].date,
       lastDate: sorted[0].date,
-      latest: sorted.slice(0, 3).map(({ date, amount, note }) => ({ date, amount, note })),
+      latest: sorted.slice(0, 3).map(({ id, date, amount, note }) => ({ id, date, amount, note })),
+      all: sorted.map(({ id, date, amount, note }) => ({ id, date, amount, note })),
+      notes: [...new Set(sorted.map((t) => t.note?.trim()).filter((n): n is string => !!n))],
       hint: topHint,
+      skipped: !!payees.get(key)?.skipped,
     }
   })
-  return cards.sort((a, b) => b.total - a.total)
+  // skipped cards go last; otherwise biggest money first
+  return cards.sort((a, b) => Number(a.skipped) - Number(b.skipped) || b.total - a.total)
 }

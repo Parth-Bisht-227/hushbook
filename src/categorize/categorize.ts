@@ -18,7 +18,7 @@ const has = (re: RegExp, ...parts: (string | null)[]) => parts.some((p) => p && 
 
 // Shop-type words in a merchant's name → category (code, no AI)
 const KEYWORDS: [RegExp, string][] = [
-  [/\b(BAKERY|BAKERS|CAFE|TEA|COFFEE|HOTEL|RESTAURANT|DHABA|SWEETS?|FOODS?|KITCHEN|CATERERS|JUICE|BIRYANI|MESS|TIFFIN|CANTEEN|PIZZA|CHAAT)\b/i, 'food'],
+  [/\b(BAKERY|BAKERS|CAFE|CAFETERI\w*|TEA|COFFEE|HOTEL|RESTAURANT|DHABA|SWEETS?|FOODS?|KITCHEN|CATERERS|JUICE|BIRYANI|MESS|TIFFIN|CANTEEN|PIZZA|CHAAT)\b/i, 'food'],
   [/\b(MEDICALS?|PHARMA(CY)?|CHEMISTS?|HOSPITALS?|CLINIC|DIAGNOSTICS|LABS?|DENTAL)\b/i, 'health'],
   [/\b(STORES?|MART|SUPER\s?MARKET|PROVISIONS?|KIRANA|FRUITS?|VEGETABLES?|DAIRY|MILK|GROCER(Y|IES))\b/i, 'groceries'],
   [/\b(PETROL|FUELS?|FILLING STATION|OIL STATION)\b/i, 'fuel'],
@@ -66,6 +66,7 @@ function channelRule(p: ParsedNarration, payee: PayeeInfo): string | null {
   }
   const text = [p.note, p.counterpartyName]
   if (has(/\b(FD|FIXED DEPOSIT|RD|RECURRING DEPOSIT|MOD)\b/i, ...text) || has(/\bTRF TO FD\b/i, p.note)) return 'deposits'
+  if (!credit && has(/\bCASH\b.*\bSELF\b|\bSELF\b.*\bCASH\b|\bCASH (WDL|WITHDRAWAL)\b/i, p.note)) return 'cash' // "TO CASH SELF" at the counter
   if (has(/\bSWEEP\b/i, p.note) || has(/^SELF$/i, p.counterpartyName) || has(/\bOWN\s+(TRANSFER|ACCOUNT|A\/?C)\b/i, ...text)) return 'self'
   if (credit && has(/\b(SAL|SALARY|PAYROLL)\b/i, p.note) && payee.kind !== 'person') return 'salary'
   if (credit && p.channel === 'NACH' && has(/\bDIV(IDEND)?\b/i, p.counterpartyName)) return 'dividends'

@@ -21,7 +21,8 @@ const BUSINESS_TOKENS = (
   'DAIRY MILK FRUIT FRUITS VEGETABLE VEGETABLES SALON PARLOR PARLOUR TAILOR TAILORS LAUNDRY XEROX STATIONERY ' +
   'BOOK BOOKS TRAVELS TOURS LODGE SCHOOL COLLEGE UNIVERSITY ACADEMY INSTITUTE TRUST CORPORATION FINANCE ' +
   'INSURANCE BANK GYM FITNESS CINEMA CINEMAS BUILDERS DEVELOPERS CONSTRUCTIONS ESTATES PROPERTIES REALTY ' +
-  'STALL SHOP CENTRE CENTER EMPORIUM STATION SYSTEMS RETAIL INTERNET ONLINE PAYMENTS'
+  'STALL SHOP CENTRE CENTER EMPORIUM STATION SYSTEMS RETAIL INTERNET ONLINE PAYMENTS CAFETERIA CANTEEN ' +
+  'LOGISTICS TECH CHAAT BHANDAR BHAVAN'
 ).split(' ')
 const BUSINESS_SET = new Set(BUSINESS_TOKENS)
 const HONORIFIC = /^(MR|MRS|MS|SHRI|SRI|SMT|KUMARI|DR)\b|\b(S\/O|D\/O|W\/O)\b/i
@@ -57,6 +58,8 @@ export function classifyPayee(p: ParsedNarration): PayeeInfo {
   if (vpa && MERCHANT_VPA.some((re) => re.test(vpa))) return out('merchant')
   if (merchant) return out('merchant')
   if (p.channel === 'POS' || p.channel === 'NACH') return out('merchant') // cards and mandates pay businesses
+  // a code with digits and no spaces ("AB123456") is a system or business id, never a person's name
+  if (name && !vpa && /^[A-Z0-9]*\d[A-Z0-9]*$/i.test(name.trim()) && /[A-Z]/i.test(name)) return out('merchant')
   // "SRI MURUGAN STORES" is a shop, "MR RAVI STORES" is probably a person: only Sri/Shri may precede a business
   if (name && hasBusinessToken(name) && !(HONORIFIC.test(name) && !/^(SRI|SHRI)\b/i.test(name))) return out('merchant')
   if (name && HONORIFIC.test(name)) return out('person')

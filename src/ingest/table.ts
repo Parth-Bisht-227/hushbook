@@ -13,17 +13,19 @@ const SYNONYMS: Record<Field, string[]> = {
   debit: ['debit', 'withdrawal', 'withdrawals', 'withdrawal amt', 'withdrawal dr', 'dr amount', 'debit rs', 'debit amount', 'withdrawal amount'],
   credit: ['credit', 'deposit', 'deposits', 'deposit amt', 'deposit cr', 'cr amount', 'credit rs', 'credit amount', 'deposit amount'],
   amount: ['amount', 'txn amount', 'amount inr', 'transaction amount', 'amount rs'],
-  type: ['type', 'dr cr', 'cr dr', 'txn type'],
+  type: ['type', 'dr cr', 'cr dr', 'txn type', 'transaction type'],
   balance: ['balance', 'closing balance', 'running balance', 'current balance', 'balance inr', 'available balance', 'balance rs'],
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
 export function matchField(header: string): Field | null {
-  const h = norm(header)
-  if (!h) return null
-  for (const [field, list] of Object.entries(SYNONYMS) as [Field, string[]][]) {
-    if (list.includes(h)) return field
+  // "Date(Value Date)", "Debit (Rs)", "Date(Value": also try without the bracketed part
+  for (const h of [norm(header), norm(header.replace(/\(.*$/, ''))]) {
+    if (!h) continue
+    for (const [field, list] of Object.entries(SYNONYMS) as [Field, string[]][]) {
+      if (list.includes(h)) return field
+    }
   }
   return null
 }

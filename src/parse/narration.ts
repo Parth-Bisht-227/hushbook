@@ -341,6 +341,22 @@ function parseOther(s: string): Fields {
 }
 
 // ---------- entry point ----------
+// Short bank codes some banks print where the note would be ("…/Asha Demo/UBI/NA"); not a note.
+const BANK_SHORT = new Set(
+  ('SBI SBIN UBI UBIN ICI ICIC YES YESB UTI AXI AXIS UTIB HDF HDFC KKB KKBK IOB IOBA PNB PUNB BOB BARB CAN CNRB ' +
+    'IDF IDFB FDR FDRL AUB AUBL INDB IDB IBK IDIB UCO UCBA CBI CBIN BOI BKID PSB PSIB KVB KVBL CUB CIUB SIB SIBL ' +
+    'RBL RATN DBS DBSS SCB SCBL HSBC CITI PYTM PAYTM AIRP FINO JIO JIOP NSDL ESF ESFB').split(' '),
+)
+const isBankShortCode = (note: string | null | undefined) => !!note && BANK_SHORT.has(note.trim().toUpperCase())
+// What payment apps write when the payer typed nothing: "Sent using Paytm", "Payment from PhonePe", "NA"…
+const BOILERPLATE =
+  /^(N\.?A\.?|NULL|NONE|NO ?REMARKS?|REMARKS?|UPI|PAY(MENT)?( (T|TO|F|FR|FRO|FROM)\b.*)?|SENT( (U|US|USI|USIN|USING|F|FR|FRO|FROM|VIA)\b.*)?|PAID( (V|VI|VIA|USING|FROM)\b.*)?|STATIC ?QR|DYNAMIC ?QR|QR|MANDATE\w*|COLLECT( REQUEST)?|REQUEST|TRANSFER|P2[AMP])$/i
+function realNote(note: string | null | undefined): string | null {
+  const n = note?.trim()
+  if (!n || isBankShortCode(n) || BOILERPLATE.test(n)) return null
+  return n
+}
+
 export function parseNarration(raw: string, direction: Direction): ParsedNarration {
   const s = cleanNarration(raw)
   const channel = detectChannel(s, direction)
@@ -369,8 +385,8 @@ export function parseNarration(raw: string, direction: Direction): ParsedNarrati
     ref: f.ref,
     counterpartyName: f.counterpartyName?.trim() || null,
     vpa: f.vpa,
-    bankCode: f.bankCode,
-    note: f.note?.trim() || null,
+    bankCode: f.bankCode ?? (isBankShortCode(f.note) ? f.note!.trim().toUpperCase() : null),
+    note: realNote(f.note),
     p2x: f.p2x,
     reversal: !!f.structuralReversal || REVERSAL.test(s),
     confidence: low ? 'low' : 'high',
