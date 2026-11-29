@@ -13,7 +13,7 @@ import { ai } from '@/firebase/app'
 // Defaults; Remote Config can override these later without a redeploy.
 export const MODEL_NAMES = {
   cloudFast: 'gemini-3.5-flash-lite',
-  cloudChat: 'gemini-3.8-flash',
+  cloudChat: 'gemini-3.5-flash-lite', // gemini-3.8-flash hung (no answer in 90 s) on this project; revisit via Remote Config
 }
 
 const EN_TEXT = [{ type: 'text' as const, languages: ['en'] }]
@@ -63,11 +63,12 @@ export function sanitizedModel({ schema, jsonSchema, system }: JsonTaskOptions):
 }
 
 /** "Ask": multi-turn chat with function calling. On-device can't do tools, so cloud only. */
-export function chatModel(tools: Tool[], system: string): GenerativeModel {
-  return getGenerativeModel(ai, {
-    mode: InferenceMode.ONLY_IN_CLOUD,
-    inCloudParams: { model: MODEL_NAMES.cloudChat, tools, systemInstruction: system },
-  })
+export function chatModel(tools: Tool[], system: string, model = MODEL_NAMES.cloudChat): GenerativeModel {
+  return getGenerativeModel(
+    ai,
+    { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: { model, tools, systemInstruction: system } },
+    { timeout: 60_000 }, // a stuck request becomes an error the screen can show
+  )
 }
 
 /** Plain cloud text call (AI Lab smoke test). */

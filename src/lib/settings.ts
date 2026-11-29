@@ -1,5 +1,5 @@
 // Per-browser choices (localStorage). "What may go to Gemini" on the Privacy screen edits these.
-const KEY = { allowShopNames: 'hushbook-allow-shop-names' } as const
+const KEY = { allowShopNames: 'hushbook-allow-shop-names', allowAskTotals: 'hushbook-allow-ask-totals' } as const
 type Setting = keyof typeof KEY
 
 export function getSetting(name: Setting): boolean {

@@ -6,11 +6,6 @@ export const EntriesPage = () => (
     <ComingSoon what="Entries" />
   </Page>
 )
-export const AskPage = () => (
-  <Page title="Ask" chip="cloud">
-    <ComingSoon what="Ask" />
-  </Page>
-)
 export const CategoriesPage = () => (
   <Page title="Categories" chip="local">
     <ComingSoon what="Categories" />

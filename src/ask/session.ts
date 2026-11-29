@@ -1,0 +1,183 @@
+// Ask: a multi-turn chat with cloud Gemini (chatModel, ONLY_IN_CLOUD), because answering needs
+// several steps and tools, which Gemini Nano can't do. The chat sees only:
+//   1. the question, with people's names already replaced by stand-ins (Send = consent; the
+//      screen shows exactly what Gemini will see while you type), and
+//   2. tool results: totals computed in this browser, shown for approval before they're sent
+//      (unless "Always send totals" is on).
+// Every send goes into the Privacy Receipt. The chat lives in memory only: a reload starts fresh.
+import { useSyncExternalStore } from 'react'
+import type { ChatSession, FunctionCall, Part } from 'firebase/ai'
+import { db } from '@/db/db'
+import { chatModel } from '@/ai/models'
+import { byteSize, logReceipt } from '@/ai/receipt'
+import { addMonths, monthLabel } from '@/insights/month'
+import { getSetting, setSetting } from '@/lib/settings'
+import { PeopleMask } from './mask'
+import { describeCall, runTool, TOOL_DECLARATIONS, type AskData } from './tools'
+
+const MAX_ROUNDS = 6
+
+export type SentPart = { label: string; payload: string }
+export type AskMessage =
+  | { id: number; role: 'user'; text: string }
+  | { id: number; role: 'assistant'; text: string; sent: SentPart[]; bytes: number }
+  | { id: number; role: 'error'; text: string }
+export type PendingCall = { name: string; description: string; result: Record<string, unknown> }
+export type AskState = {
+  messages: AskMessage[]
+  busy: null | 'thinking' | 'tools' | 'waiting'
+  pending: PendingCall[] | null
+}
+
+// ---------- a small store, so the chat survives switching screens ----------
+let state: AskState = { messages: [], busy: null, pending: null }
+const listeners = new Set<() => void>()
+const set = (patch: Partial<AskState>) => {
+  state = { ...state, ...patch }
+  listeners.forEach((l) => l())
+}
+export const useAsk = () =>
+  useSyncExternalStore(
+    (l) => (listeners.add(l), () => listeners.delete(l)),
+    () => state,
+  )
+
+let chat: ChatSession | null = null
+let mask: PeopleMask | null = null
+let nextId = 1
+let decide: ((approved: boolean) => void) | null = null
+let generation = 0 // bumped by New chat: late answers from the old chat are dropped
+
+async function loadData(): Promise<AskData> {
+  const [txns, categories, payees] = await Promise.all([db.transactions.toArray(), db.categories.toArray(), db.payees.toArray()])
+  return { txns, categories, payees, today: new Date().toISOString().slice(0, 10) }
+}
+
+/** A mask for the screen's "Gemini will see…" line, before a chat exists. */
+export async function previewMask(): Promise<PeopleMask> {
+  if (mask) return mask
+  mask = new PeopleMask(await db.payees.toArray())
+  return mask
+}
+
+function systemPrompt(d: AskData): string {
+  const months = [...new Set(d.txns.map((t) => t.date.slice(0, 7)))].sort()
+  const thisMonth = d.today.slice(0, 7)
+  return [
+    "You are Hushbook's spending assistant for one person in India.",
+    "Their bank entries stay on their device and you can't see them. To know anything about their money, call the tools: they run on the person's device and return totals.",
+    'Never guess or invent a number. Use only numbers the tools returned, copied exactly as written (Indian format, e.g. ₹1,23,456).',
+    'People appear as stand-ins like "Person A". Use the stand-in exactly as written; never ask for or guess real names.',
+    `Today is ${d.today}. Entries cover ${monthLabel(months[0])} to ${monthLabel(months[months.length - 1])}. "This month" is ${monthLabel(thisMonth)}; "last month" is ${monthLabel(addMonths(thisMonth, -1))}. Months are passed to tools as YYYY-MM.`,
+    'Describe what the numbers show, and for goals what it would take. Do not give financial or investment advice and do not tell them what they should do.',
+    "If the tools can't answer the question, say so plainly.",
+    'Keep answers short: two to five sentences, or a short list. Use **bold** for the key amounts.',
+  ].join('\n')
+}
+
+export function newChat(): void {
+  generation++
+  decide?.(false)
+  chat = null
+  mask = null
+  decide = null
+  set({ messages: [], busy: null, pending: null })
+}
+
+/** The approval card's buttons. */
+export function answerApproval(approved: boolean, always = false): void {
+  if (approved && always) setSetting('allowAskTotals', true)
+  const d = decide
+  decide = null
+  set({ pending: null })
+  d?.(approved)
+}
+
+function friendlyError(e: unknown): string {
+  const msg = e instanceof Error ? e.message : String(e)
+  if (!navigator.onLine || /network|fetch/i.test(msg)) return "Couldn't reach Gemini. Check your internet connection and try again."
+  if (/429|quota|resource.?exhausted/i.test(msg)) return 'Gemini is busy right now (too many requests). Try again in a minute.'
+  if (/app.?check|attestation|403/i.test(msg)) return "This copy of Hushbook couldn't prove it's the real app (App Check), so Gemini didn't answer."
+  return 'Gemini couldn\'t answer that. Try again, or ask it differently.'
+}
+
+export async function ask(question: string): Promise<void> {
+  const q = question.trim()
+  if (!q || state.busy) return
+  const data = await loadData()
+  if (!data.txns.length) {
+    set({ messages: [...state.messages, { id: nextId++, role: 'error', text: 'Add a statement first: there is nothing to ask about yet.' }] })
+    return
+  }
+  mask ??= new PeopleMask(data.payees)
+  const m = mask
+  const sentQuestion = m.mask(q)
+  set({ messages: [...state.messages, { id: nextId++, role: 'user', text: q }], busy: 'thinking' })
+
+  const sent: SentPart[] = [{ label: 'Your question', payload: sentQuestion }]
+  const gen = generation
+  try {
+    chat ??= chatModel([{ functionDeclarations: TOOL_DECLARATIONS }], systemPrompt(data)).startChat()
+    await logReceipt({ feature: 'ask', inferenceSource: 'in_cloud', payloadPreview: sentQuestion, items: [sentQuestion] })
+    let res = await chat.sendMessage(sentQuestion)
+    if (gen !== generation) return
+
+    let declined = false
+    for (let round = 0; round < MAX_ROUNDS; round++) {
+      const calls: FunctionCall[] = res.response.functionCalls() ?? []
+      if (!calls.length) break
+      set({ busy: 'tools' })
+      const fresh = await loadData() // answers given meanwhile count
+      const results = calls.map((c) => {
+        const args = (c.args ?? {}) as Record<string, unknown>
+        // last guard: a person's name can't slip out inside a result
+        const result = JSON.parse(m.mask(JSON.stringify(runTool(fresh, c.name, args, m)))) as Record<string, unknown>
+        return { call: c, description: describeCall(c.name, args), result }
+      })
+
+      // one "Don't send" covers the rest of this answer: no second card for the same question
+      let approved: boolean = !declined && getSetting('allowAskTotals')
+      if (!approved && !declined) {
+        set({ busy: 'waiting', pending: results.map((r) => ({ name: r.call.name, description: r.description, result: r.result })) })
+        approved = await new Promise<boolean>((resolve) => (decide = resolve))
+        declined = !approved
+      }
+      if (gen !== generation || !chat) return // "New chat" while the card was open
+
+      const parts: Part[] = results.map((r) => ({
+        type: 'functionResponse',
+        functionResponse: {
+          id: r.call.id,
+          name: r.call.name,
+          response: approved
+            ? r.result
+            : { error: 'Not shared: the user chose not to send these totals. Do not request other data. Tell them in one short, friendly sentence (say "you") that you cannot answer this without their totals.' },
+        },
+      }))
+      const payload = JSON.stringify(
+        results.map((r) => ({ tool: r.call.name, result: approved ? r.result : 'not shared' })),
+        null,
+        1,
+      )
+      for (const r of results) sent.push({ label: approved ? r.description : `${r.description} (not shared)`, payload: approved ? JSON.stringify(r.result, null, 1) : 'Not shared' })
+      await logReceipt({ feature: 'ask', inferenceSource: 'in_cloud', payloadPreview: payload, items: results.map((r) => r.description) })
+      set({ busy: 'thinking' })
+      res = await chat.sendMessage(parts)
+      if (gen !== generation) return
+    }
+
+    const text = res.response.text().trim() || "Gemini didn't write an answer. Try asking again."
+    set({
+      messages: [
+        ...state.messages,
+        { id: nextId++, role: 'assistant', text: m.unmask(text), sent, bytes: sent.reduce((n, p) => n + byteSize(p.payload), 0) },
+      ],
+      busy: null,
+      pending: null,
+    })
+  } catch (e) {
+    if (gen !== generation) return
+    console.warn('Ask failed', e)
+    set({ messages: [...state.messages, { id: nextId++, role: 'error', text: friendlyError(e) }], busy: null, pending: null })
+  }
+}

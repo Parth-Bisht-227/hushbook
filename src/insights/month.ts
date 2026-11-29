@@ -27,8 +27,8 @@ export function addMonths(month: string, n: number): string {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`
 }
 
-type Kind = 'in' | 'out' | 'saved' | 'skip'
-function kindOf(t: Txn, cat: Category | undefined): Kind {
+export type Kind = 'in' | 'out' | 'saved' | 'skip'
+export function kindOf(t: Txn, cat: Category | undefined): Kind {
   if (cat?.type === 'transfer') return 'skip'
   if (t.direction === 'credit') return cat?.type === 'expense' ? 'out' : 'in' // a shop refund nets off its category
   return cat?.type === 'savings' ? 'saved' : 'out'

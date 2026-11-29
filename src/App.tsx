@@ -6,7 +6,8 @@ import AddStatementPage from '@/pages/AddStatement'
 import PeoplePage from '@/pages/People'
 import AiLab from '@/pages/AiLab'
 import MorePage from '@/pages/More'
-import { AskPage, CategoriesPage, EntriesPage, PrivacyPage } from '@/pages/placeholders'
+import { CategoriesPage, EntriesPage, PrivacyPage } from '@/pages/placeholders'
+import AskPage from '@/pages/Ask'
 import OverviewPage from '@/pages/Overview'
 
 export default function App() {
