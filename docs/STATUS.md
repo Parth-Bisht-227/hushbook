@@ -22,10 +22,10 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [x] Gemma 4 on-device model downloaded on the dev laptop (`gemma4_component` 2026.11.3 Ready)
 
 ### Design (design session)
-- [ ] Brand: name lockup/logo, colors, typography, voice & tone
-- [ ] Design system: tokens + core components (AI status chip, question card, privacy preview/receipt row, charts, tables)
-- [ ] Screens: Home/onboarding, Import, Review (questions), Dashboard, Transactions, Ask, Categories, Privacy
-- [ ] Handoff notes for implementation (`docs/design/HANDOFF.md`)
+- [x] Brand: Leaf book logo + two-tone wordmark, Leaf colours (green + sunflower), Anek Latin / Mukta / JetBrains Mono, voice ("Money talk, kept hush.")
+- [x] Design system: `docs/design/hushbook-tokens.css`, `components.css`, `DESIGN.md` (root), Design System artifact (21 components)
+- [x] Screens: Home, Add statement, People, Overview, Entries, Ask, Categories, Privacy: desktop + phone, light + dark (`docs/design/screens-v2.html`); Impeccable finish review done
+- [x] Handoff notes for implementation (`docs/design/HANDOFF.md`)
 
 ### Research & data (research session)
 - [x] Bank statement format research for major Indian banks (`docs/research/bank-formats.md`) — IOB layout still unverified
@@ -40,6 +40,7 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [x] Payee classification (merchant / person / unknown) (`src/categorize/payee.ts`)
 - [x] Categorization: user rules → channel rules → ~330-merchant dictionary → shop keywords (sample: 242/276 auto, 100% right; 34 rows → 9 payees ask)
 - [ ] AI step: unknown merchants → PREFER_ON_DEVICE (sanitized names) + on-device hints for people
+- [x] App shell (Phase A): Leaf theme + fonts, sidebar / phone tab bar, AI state chip, System/Light/Dark switch, routes for all screens
 - [ ] Clarifying questions UI (data side done: `questionCards()`, `answerPayee()` → rules)
 - [ ] Dashboard + insights (recurring, small leaks)
 - [ ] Ask: cloud chat with local function tools (incl. savings goal / what-if projection)
@@ -47,6 +48,9 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [ ] Manual add/edit, custom categories, backup export + data-loss warning
 - [ ] Remote Config, Firestore merchant dictionary, PWA
 - [ ] Deploy to Firebase Hosting with reCAPTCHA Enterprise App Check
+  - [ ] Try a custom Hosting site name (`hushbook` → hushbook.web.app, else an alternative)
+  - [ ] **Reminder (user):** restrict the "Browser key (auto created by Firebase)" to Websites: `http://localhost:5173/*` + the final Hosting domains (`*.web.app`, `*.firebaseapp.com`). Then re-run `/lab`.
+  - [x] App Check enforced for Firebase AI Logic (user, 2026-11-28); GitHub key alert closed as "won't fix"
 
 ### Ship
 - [ ] Test on real IOB PDF locally (user, file stays in `private/`)
@@ -67,6 +71,8 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-29 · main · Phase A done: Leaf theme in `src/index.css`, app shell (`src/components/layout/`), AI chip, theme switch, placeholder routes.
+- 2026-11-29 · design · Leaf design done: screens v2 (8 screens, all states), Leaf book logo, tokens, DESIGN.md, HANDOFF.md; finish review fixes applied. `src/index.css` still has v1 tokens; swap per HANDOFF step 1 (uncommitted).
 - 2026-11-28 · main · Core pipeline: import (CSV/XLSX/PDF) → parse → payee → categorize → Dexie, with tests (10 passing).
 - 2026-11-28 · main · AI Lab passed all 4 checks in Chrome (on-device, hybrid, cloud, App Check).
 - 2026-11-28 · main · Scaffold + Firebase project `hushbook-hybrid` + AI wiring (`src/firebase/app.ts`, `src/ai/models.ts`) + AI Lab page.

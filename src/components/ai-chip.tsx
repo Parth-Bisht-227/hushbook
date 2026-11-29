@@ -1,0 +1,62 @@
+// The AI state chip in every page header (DESIGN.md › Chips).
+// Green (device) = work that stays here. Sunflower (cloud) = goes to Gemini; used only on Ask.
+import { Cloud, Cpu, Lock } from 'lucide-react'
+import { useDeviceStatus } from '@/ai/useDeviceStatus'
+import { cn } from '@/lib/utils'
+
+export type ChipKind = 'ai' | 'local' | 'cloud'
+
+const base =
+  'inline-flex h-[30px] shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold whitespace-nowrap md:h-8 md:px-3 md:text-sm [&_svg]:size-4'
+const device = 'bg-device-soft text-device-foreground'
+const cloud = 'bg-cloud-soft text-cloud-foreground shadow-[inset_0_0_0_1px_var(--cloud-border)]'
+
+function Label({ desktop, phone }: { desktop: string; phone: string }) {
+  return (
+    <>
+      <span className="hidden md:inline">{desktop}</span>
+      <span className="md:hidden">{phone}</span>
+    </>
+  )
+}
+
+/**
+ * - `ai`: live on-device model state ("On-device AI ready" / "…off").
+ * - `local`: the page only reads and writes this browser ("Stays on this device").
+ * - `cloud`: answers come from Gemini (Ask only).
+ */
+export function AiChip({ kind = 'ai' }: { kind?: ChipKind }) {
+  const { status } = useDeviceStatus()
+
+  if (kind === 'cloud')
+    return (
+      <span className={cn(base, cloud)}>
+        <Cloud aria-hidden="true" />
+        <Label desktop="Answers come from Gemini (cloud)" phone="Gemini, cloud" />
+      </span>
+    )
+  if (kind === 'local')
+    return (
+      <span className={cn(base, device)}>
+        <Lock aria-hidden="true" />
+        <Label desktop="Stays on this device" phone="On this device" />
+      </span>
+    )
+
+  const ready = status === 'available'
+  const downloading = status === 'downloading'
+  return (
+    <span className={cn(base, ready || downloading ? device : 'bg-muted text-muted-foreground')} aria-live="polite">
+      <Cpu aria-hidden="true" />
+      {status === null ? (
+        <Label desktop="Checking on-device AI" phone="Checking" />
+      ) : ready ? (
+        <Label desktop="On-device AI ready" phone="On-device" />
+      ) : downloading ? (
+        <Label desktop="Downloading Gemini Nano" phone="Downloading" />
+      ) : (
+        <Label desktop="On-device AI off" phone="Rules only" />
+      )}
+    </span>
+  )
+}
