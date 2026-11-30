@@ -166,3 +166,7 @@ private/
 
 # Synthetic sample statements (generated, safe to commit)
 !scripts/out/
+
+# Personal Claude Code context (kept local, not published)
+CLAUDE.md
+.claude/
