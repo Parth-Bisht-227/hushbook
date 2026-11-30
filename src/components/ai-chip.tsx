@@ -2,6 +2,7 @@
 // Green (device) = work that stays here. Sunflower (cloud) = goes to Gemini; used only on Ask.
 import { Cloud, Cpu, Lock } from 'lucide-react'
 import { useDeviceStatus } from '@/ai/useDeviceStatus'
+import { turnOnDeviceAi, useDownload } from '@/ai/download'
 import { DEVICE_STATUS_LABEL } from '@/ai/device'
 import { cn } from '@/lib/utils'
 
@@ -27,7 +28,8 @@ function Label({ desktop, phone }: { desktop: string; phone: string }) {
  * - `cloud`: answers come from Gemini (Ask only).
  */
 export function AiChip({ kind = 'ai' }: { kind?: ChipKind }) {
-  const { status } = useDeviceStatus()
+  const { status, refresh } = useDeviceStatus()
+  const download = useDownload()
 
   if (kind === 'cloud')
     return (
@@ -46,9 +48,35 @@ export function AiChip({ kind = 'ai' }: { kind?: ChipKind }) {
 
   const ready = status === 'available'
   const downloading = status === 'downloading'
+  // progress is known only while this page started (or reconnected to) the download: Chrome keeps
+  // downloading after a reload, so the chip then offers to reconnect (a click, which Chrome needs)
+  if (download.phase === 'running' || downloading) {
+    const pct = download.phase === 'running' ? download.percent : null
+    const hint = 'First time only: about 10–20 minutes on a good connection. Hushbook works meanwhile.'
+    if (pct === null)
+      return (
+        <button
+          type="button"
+          className={cn(base, device, 'cursor-pointer hover:brightness-95')}
+          title={hint}
+          onClick={() => void turnOnDeviceAi().then(refresh)}
+        >
+          <Cpu aria-hidden="true" />
+          <Label desktop="Downloading Gemini Nano · show progress" phone="Downloading" />
+        </button>
+      )
+    return (
+      <span className={cn(base, device)} aria-live="polite" title={hint}>
+        <Cpu aria-hidden="true" />
+        <span className="tabular-nums">
+          <Label desktop={`Downloading Gemini Nano · ${pct ? `${pct}%` : 'starting'}`} phone={pct ? `Downloading ${pct}%` : 'Downloading'} />
+        </span>
+      </span>
+    )
+  }
   return (
     <span
-      className={cn(base, ready || downloading ? device : 'bg-muted text-muted-foreground')}
+      className={cn(base, ready ? device : 'bg-muted text-muted-foreground')}
       aria-live="polite"
       title={status ? `Chrome's on-device model: ${DEVICE_STATUS_LABEL[status]} (${status})` : undefined}
     >
@@ -57,8 +85,6 @@ export function AiChip({ kind = 'ai' }: { kind?: ChipKind }) {
         <Label desktop="Checking on-device AI" phone="Checking" />
       ) : ready ? (
         <Label desktop="On-device AI ready" phone="On-device" />
-      ) : downloading ? (
-        <Label desktop="Downloading Gemini Nano" phone="Downloading" />
       ) : (
         <Label desktop="On-device AI off" phone="Rules only" />
       )}

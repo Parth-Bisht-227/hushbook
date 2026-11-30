@@ -142,12 +142,12 @@ export function WhatMayGo() {
     <Panel>
       <PanelTitle>What may go to Gemini</PanelTitle>
       <p className="m-0 mb-1 text-[14px] text-muted-foreground">
-        Off means Hushbook shows you exactly what would be sent and asks first. People's names, UPI IDs, account numbers
-        and your entries never go, whatever you choose here.
+        People's names, UPI IDs, account numbers and your entries never go, whatever you choose here. Every send is
+        listed in the Privacy Receipt.
       </p>
       <Toggle
         label="Send shop names without asking"
-        sub="Cleaned-up names of shops Gemini Nano couldn't place, so Gemini can categorize them."
+        sub="Cleaned-up names of shops Gemini Nano couldn't place, so Gemini can categorize them. Off: you see the list and approve it first."
         on={shops}
         onChange={(v) => {
           setShops(v);
@@ -155,12 +155,13 @@ export function WhatMayGo() {
         }}
       />
       <Toggle
-        label="Send Ask totals without asking"
-        sub="The totals Ask works out on this device to answer your question."
+        label="Share totals with Ask"
+        sub="Totals Ask works out on this device, so Gemini can answer with your figures. Off: answers stay general."
         on={totals}
         onChange={(v) => {
           setTotals(v);
           setSetting("allowAskTotals", v);
+          setSetting("askIntroSeen", true);
         }}
       />
     </Panel>

@@ -1,16 +1,16 @@
 // Ask: questions about your money, answered by Gemini in the cloud from totals computed here.
-// What Gemini will see is shown while you type (people → stand-ins); totals need one approval.
+// What Gemini will see is shown while you type (people → stand-ins); sharing totals is asked once (BeforeYouAsk).
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ArrowUp, Cloud, LoaderCircle, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowUp, Cloud, CloudUpload, LoaderCircle, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
 import { Page } from "@/components/layout/Page";
-import { Hush } from "@/components/hush/Hush";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { EmptyState, linkClass } from "@/components/blocks";
 import { OpenStatementButton, TrySampleButton } from "@/components/statement-picker";
 import { Button } from "@/components/ui/button";
 import { db } from "@/db/db";
-import { byteSize } from "@/ai/receipt";
-import { answerApproval, ask, deleteChat, newChat, openChat, previewMask, restoreLatest, useAsk, type AskMessage, type PendingCall } from "@/ask/session";
+import { ask, deleteChat, newChat, openChat, previewMask, restoreLatest, useAsk, type AskMessage } from "@/ask/session";
+import { getSetting, setSetting } from "@/lib/settings";
 import type { PeopleMask } from "@/ask/mask";
 import { cn } from "@/lib/utils";
 import { KEEP_QUESTIONS } from "@/ask/history";
@@ -112,50 +112,50 @@ function Message({ m }: { m: AskMessage }) {
   );
 }
 
-function Approval({ pending }: { pending: PendingCall[] }) {
-  const [always, setAlways] = useState(false);
-  const [raw, setRaw] = useState(false);
-  const payload = pending.map((p) => `${p.description}\n${JSON.stringify(p.result, null, 1)}`).join("\n\n");
+/** Asked once, before the first question: what Ask sends to Gemini, and whether totals may go. */
+function BeforeYouAsk({ onDone }: { onDone: (allowTotals: boolean | null) => void }) {
   return (
-    <section
-      aria-label="Approve what goes to Gemini"
-      className="flex max-w-[92%] flex-col gap-3 rounded-[14px] border border-cloud-border bg-cloud-soft px-4 py-3.5"
-    >
-      <div className="flex items-center gap-2 font-semibold text-cloud-foreground">
-        <Hush pose="zip" once size={40} className="shrink-0" />
-        Gemini asked for these totals
-      </div>
-      <ul className="m-0 flex list-disc flex-col gap-1 pl-5">
-        {pending.map((p, i) => (
-          <li key={i}>
-            <mark className="sent">{p.description}</mark>
+    <Dialog open onOpenChange={(o) => !o && onDone(null)}>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[14px] bg-card sm:max-w-[480px]">
+        <DialogHeader className="text-left">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-cloud-soft px-2.5 py-1 text-[13px] font-semibold text-cloud-foreground">
+            <CloudUpload className="size-4" aria-hidden="true" />
+            Goes to Gemini (cloud)
+          </span>
+          <DialogTitle className="font-display text-[22px] leading-tight">Before you ask</DialogTitle>
+          <DialogDescription className="text-[15px] text-muted-foreground">
+            Ask runs on Gemini in the cloud. To answer with your own figures, Gemini gets only:
+          </DialogDescription>
+        </DialogHeader>
+        <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
+          <li className="flex gap-2.5">
+            <ShieldCheck className="mt-0.5 size-[18px] shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              <b>Your question</b>, with people's names swapped for stand-ins like <mark className="sent">Person A</mark>
+            </span>
           </li>
-        ))}
-      </ul>
-      <p className="m-0 text-[14px] text-muted-foreground">
-        Worked out on this device from your entries. Only these totals are sent; no entries, no names of people.
-      </p>
-      <div>
-        <button type="button" className="cursor-pointer text-[14px] font-semibold underline underline-offset-4" onClick={() => setRaw(!raw)}>
-          {raw ? "Hide" : "See"} exactly what will be sent ({byteSize(payload).toLocaleString("en-IN")} bytes)
-        </button>
-        {raw && (
-          <pre className="m-0 mt-2 max-h-56 overflow-auto rounded-[10px] bg-muted p-3 font-mono text-xs whitespace-pre-wrap">{payload}</pre>
-        )}
-      </div>
-      <label className="flex cursor-pointer items-center gap-2 text-[14px]">
-        <input type="checkbox" checked={always} onChange={(e) => setAlways(e.target.checked)} className="size-4 accent-[var(--cloud)]" />
-        Always send totals without asking
-      </label>
-      <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => answerApproval(false)}>
-          Don't send
-        </Button>
-        <Button variant="cloud" onClick={() => answerApproval(true, always)}>
-          Send to Gemini
-        </Button>
-      </div>
-    </section>
+          <li className="flex gap-2.5">
+            <ShieldCheck className="mt-0.5 size-[18px] shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              <b>Totals worked out on this device</b>, like <mark className="sent">Food &amp; Dining in March: ₹5,200</mark>
+            </span>
+          </li>
+        </ul>
+        <p className="m-0 text-[14px] text-muted-foreground">
+          Never your statements, entries, UPI IDs or account numbers. Everything sent is shown under each answer and in
+          Privacy.
+        </p>
+        <DialogFooter className="gap-2 sm:justify-start">
+          <Button variant="cloud" onClick={() => onDone(true)}>
+            Allow and ask
+          </Button>
+          <Button variant="outline" onClick={() => onDone(false)}>
+            Ask without my totals
+          </Button>
+        </DialogFooter>
+        <p className="m-0 text-[13px] text-muted-foreground">Without totals, answers stay general. You can change this in Settings.</p>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -243,11 +243,26 @@ export default function AskPage() {
     if (!atBottom.current && lastRole !== "user") return;
     const id = requestAnimationFrame(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }));
     return () => cancelAnimationFrame(id);
-  }, [s.messages.length, s.pending, s.busy, lastRole]);
+  }, [s.messages.length, s.busy, lastRole]);
 
+  // the first question opens "Before you ask"; after that, questions go straight away
+  const [firstQuestion, setFirstQuestion] = useState<string | null>(null);
   const send = () => {
     if (!text.trim() || s.busy) return;
+    if (!getSetting("askIntroSeen") && !getSetting("allowAskTotals")) {
+      setFirstQuestion(text);
+      return;
+    }
     void ask(text);
+    setText("");
+  };
+  const introDone = (allowTotals: boolean | null) => {
+    const q = firstQuestion;
+    setFirstQuestion(null);
+    if (allowTotals === null || !q) return; // closed: nothing sent, the question stays in the box
+    setSetting("allowAskTotals", allowTotals);
+    setSetting("askIntroSeen", true);
+    void ask(q);
     setText("");
   };
 
@@ -290,8 +305,8 @@ export default function AskPage() {
               <Cloud className="mt-0.5 size-[18px] shrink-0 text-cloud-foreground" aria-hidden="true" />
               <span>
                 <b>Ask runs on Gemini in the cloud</b>, because answering takes several steps and tools that on-device
-                models can't do yet. Your entries stay here: Gemini asks this device for totals, and you see them before
-                they're sent. Names of people are replaced before anything leaves.
+                models can't do yet. Your entries stay here: Gemini asks this device for totals, and each answer shows
+                exactly what was sent. Names of people are replaced before anything leaves.
               </span>
             </p>
             <div className="flex flex-wrap gap-2">
@@ -317,8 +332,7 @@ export default function AskPage() {
           {s.messages.map((m) => (
             <Message key={m.id} m={m} />
           ))}
-          {s.pending && <Approval pending={s.pending} />}
-          {s.busy && s.busy !== "waiting" && (
+          {s.busy && (
             <p className="m-0 inline-flex items-center gap-2 text-[14px] text-muted-foreground">
               <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
               {s.busy === "tools" ? "Working out the totals on this device…" : "Gemini is thinking…"}
@@ -328,6 +342,7 @@ export default function AskPage() {
         </div>
       </div>
 
+      {firstQuestion !== null && <BeforeYouAsk onDone={introDone} />}
       <form
         className="sticky bottom-0 -mx-4 flex flex-col gap-1.5 border-t border-border bg-background px-4 pt-3 pb-3 md:-mx-10 md:px-10 max-md:bottom-[calc(51px+max(14px,env(safe-area-inset-bottom)))]"
         onSubmit={(e) => {

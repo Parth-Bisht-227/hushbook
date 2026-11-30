@@ -2,8 +2,8 @@
 // several steps and tools, which Gemini Nano can't do. The chat sees only:
 //   1. the question, with people's names already replaced by stand-ins (Send = consent; the
 //      screen shows exactly what Gemini will see while you type), and
-//   2. tool results: totals computed in this browser, shown for approval before they're sent
-//      (unless "Always send totals" is on).
+//   2. tool results: totals computed in this browser, sent only if the user allowed it once (the
+//      "Before you ask" box; Settings can turn it off). Without it Gemini answers in general terms.
 // Every send goes into the Privacy Receipt. Chats are saved in this browser (db.chats) after each
 // answer, so a reload picks up where you left off; nothing about them is stored anywhere else.
 import { useSyncExternalStore } from 'react'
@@ -12,7 +12,7 @@ import { db } from '@/db/db'
 import { chatModel } from '@/ai/models'
 import { byteSize, logReceipt } from '@/ai/receipt'
 import { addMonths, monthLabel } from '@/insights/month'
-import { getSetting, setSetting } from '@/lib/settings'
+import { getSetting } from '@/lib/settings'
 import { PeopleMask } from './mask'
 import { KEEP_QUESTIONS, trimHistory } from './history'
 import { describeCall, runTool, TOOL_DECLARATIONS, type AskData } from './tools'
@@ -24,16 +24,14 @@ export type AskMessage =
   | { id: number; role: 'user'; text: string }
   | { id: number; role: 'assistant'; text: string; sent: SentPart[]; bytes: number }
   | { id: number; role: 'error'; text: string }
-export type PendingCall = { name: string; description: string; result: Record<string, unknown> }
 export type AskState = {
   chatId: number | null // the saved chat this is (db.chats)
   messages: AskMessage[]
-  busy: null | 'thinking' | 'tools' | 'waiting'
-  pending: PendingCall[] | null
+  busy: null | 'thinking' | 'tools'
 }
 
 // ---------- a small store, so the chat survives switching screens ----------
-let state: AskState = { chatId: null, messages: [], busy: null, pending: null }
+let state: AskState = { chatId: null, messages: [], busy: null }
 const listeners = new Set<() => void>()
 const set = (patch: Partial<AskState>) => {
   state = { ...state, ...patch }
@@ -48,7 +46,6 @@ export const useAsk = () =>
 let chat: ChatSession | null = null
 let mask: PeopleMask | null = null
 let nextId = 1
-let decide: ((approved: boolean) => void) | null = null
 let generation = 0 // bumped by New chat: late answers from the old chat are dropped
 let resume: { history: Content[]; labels: [string, string][] } | null = null // a saved chat being continued
 let restored = false
@@ -82,12 +79,10 @@ function systemPrompt(d: AskData): string {
 
 export function newChat(): void {
   generation++
-  decide?.(false)
   chat = null
   mask = null
-  decide = null
   resume = null
-  set({ chatId: null, messages: [], busy: null, pending: null })
+  set({ chatId: null, messages: [], busy: null })
 }
 
 /** Open a saved chat; asking again continues it with the same history and stand-ins. */
@@ -128,15 +123,6 @@ async function saveChat(gen: number): Promise<void> {
   if (gen !== generation) return
   if (state.chatId) await db.chats.update(state.chatId, rec)
   else set({ chatId: (await db.chats.add({ ...rec, createdAt: now })) as number })
-}
-
-/** The approval card's buttons. */
-export function answerApproval(approved: boolean, always = false): void {
-  if (approved && always) setSetting('allowAskTotals', true)
-  const d = decide
-  decide = null
-  set({ pending: null })
-  d?.(approved)
 }
 
 /** A whole Gemini round trip (App Check token + request) gets at most this long, so Ask never spins forever. */
@@ -194,7 +180,7 @@ export async function ask(question: string): Promise<void> {
     let res = await withTimeout(chat.sendMessage(sentQuestion))
     if (gen !== generation) return
 
-    let declined = false
+    const approved = getSetting('allowAskTotals') // the one-time "Before you ask" choice
     for (let round = 0; round < MAX_ROUNDS; round++) {
       const calls: FunctionCall[] = res.response.functionCalls() ?? []
       if (!calls.length) break
@@ -207,14 +193,7 @@ export async function ask(question: string): Promise<void> {
         return { call: c, description: describeCall(c.name, args), result }
       })
 
-      // one "Don't send" covers the rest of this answer: no second card for the same question
-      let approved: boolean = !declined && getSetting('allowAskTotals')
-      if (!approved && !declined) {
-        set({ busy: 'waiting', pending: results.map((r) => ({ name: r.call.name, description: r.description, result: r.result })) })
-        approved = await new Promise<boolean>((resolve) => (decide = resolve))
-        declined = !approved
-      }
-      if (gen !== generation || !chat) return // "New chat" while the card was open
+      if (gen !== generation || !chat) return // "New chat" meanwhile
 
       const parts: Part[] = results.map((r) => ({
         type: 'functionResponse',
@@ -223,7 +202,10 @@ export async function ask(question: string): Promise<void> {
           name: r.call.name,
           response: approved
             ? r.result
-            : { error: 'Not shared: the user chose not to send these totals. Do not request other data. Tell them in one short, friendly sentence (say "you") that you cannot answer this without their totals.' },
+            : {
+                error:
+                  'Not shared: the user chose not to share totals with Ask. Do not request other data. Answer in general terms in 2-3 short sentences, without making up figures, and end with one short line saying (to "you") that exact answers need totals, which can be allowed in Settings.',
+              },
         },
       }))
       const payload = JSON.stringify(
@@ -245,12 +227,11 @@ export async function ask(question: string): Promise<void> {
         { id: nextId++, role: 'assistant', text: m.unmask(text), sent, bytes: sent.reduce((n, p) => n + byteSize(p.payload), 0) },
       ],
       busy: null,
-      pending: null,
     })
     await saveChat(gen)
   } catch (e) {
     if (gen !== generation) return
     console.warn('Ask failed', e)
-    set({ messages: [...state.messages, { id: nextId++, role: 'error', text: friendlyError(e) }], busy: null, pending: null })
+    set({ messages: [...state.messages, { id: nextId++, role: 'error', text: friendlyError(e) }], busy: null })
   }
 }

@@ -17,6 +17,7 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
+        id: '/', // the app's identity stays the same even if start_url changes later
         name: 'Hushbook',
         short_name: 'Hushbook',
         description: 'A private expense tracker that fills itself in from your bank statement.',
@@ -30,7 +31,6 @@ export default defineConfig({
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-          { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
         ],
       },
       workbox: {

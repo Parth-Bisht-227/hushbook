@@ -761,15 +761,16 @@ export default function PeoplePage() {
           <>
             <EmptyState
               hush="happy"
-              title={`All ${plural(new Set(people.map((p) => p.payeeKey)).size, "person", "people")} have a category`}
+              title="All payments to people have a category"
               actions={
                 <Button onClick={() => navigate("/overview")}>
                   See Overview
                 </Button>
               }
             >
-              Every payment to or from a person has a category now, and future ones will
-              get the same.
+              {plural(new Set(people.map((p) => p.payeeKey)).size, "person", "people")} ·{" "}
+              {plural(people.reduce((n, p) => n + p.count, 0), "payment")}. Future payments
+              to them get the same category on their own.
             </EmptyState>
             <PeopleSummary rows={people} cats={cats} catById={catById} />
           </>

@@ -226,55 +226,121 @@ export function SendShopsDialog({ shops, onClose, onChooseMyself }: { shops: Sho
   )
 }
 
-/** Pick categories yourself, no AI: every shop still waiting, each with Choose. Nothing is sent. */
+/** Pick categories yourself, no AI: every shop still waiting, each with Choose, or tick several and set one
+ *  category for all of them (e.g. five grocery shops at once). Nothing is sent. */
 export function ChooseShopsDialog({ onClose }: { onClose: () => void }) {
   const shops = useLiveQuery(() => pendingShops(db))
   const cats = useLiveQuery(() => db.categories.toArray())
-  const [choosing, setChoosing] = useState<PendingShop | null>(null)
+  const [choosing, setChoosing] = useState<PendingShop[] | null>(null)
+  const [selected, setSelected] = useState<Set<string>>(new Set())
   const name = (s: PendingShop) => titleCase(s.displayName)
+  // ticked shops that still need a category (a shop drops out of the list once it has one)
+  const ticked = (shops ?? []).filter((sh) => selected.has(sh.payeeKey))
+  // money in and money out use different categories, so one batch is one kind
+  const kind = ticked[0]?.income
+  const sameKind = (shops ?? []).filter((sh) => kind === undefined ? !sh.income : sh.income === kind)
+  const allTicked = sameKind.length > 0 && sameKind.every((sh) => selected.has(sh.payeeKey))
+  const toggle = (key: string, on: boolean) =>
+    setSelected((prev) => {
+      const next = new Set(prev)
+      if (on) next.add(key)
+      else next.delete(key)
+      return next
+    })
   return (
       <Dialog open onOpenChange={(o) => !o && onClose()}>
         <DialogContent className={dialogClass}>
           <DialogHeader className="text-left">
             <DialogTitle className="font-display text-[22px] leading-tight">Choose categories yourself</DialogTitle>
             <DialogDescription className="text-[15px] text-muted-foreground">
-              Nothing is sent anywhere. Each choice also applies to that shop's future payments, and you can change it
-              later in Entries.
+              Nothing is sent anywhere. Tick several shops to give them one category at once. Each choice also applies
+              to that shop's future payments, and you can change it later in Entries.
             </DialogDescription>
           </DialogHeader>
           {shops?.length ? (
-            <ul className="m-0 flex list-none flex-col rounded-[10px] border border-border p-0">
-              {shops.map((sh, i) => (
-                <li key={sh.payeeKey} className={cn('flex min-h-12 items-center justify-between gap-3 px-3 py-2', i > 0 && 'border-t border-border')}>
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate font-medium">{name(sh)}</span>
-                    <span className="text-[13px] text-muted-foreground">
-                      {plural(sh.count, sh.income ? 'payment in' : 'payment', sh.income ? 'payments in' : 'payments')}
-                    </span>
-                  </span>
-                  <Button size="sm" variant="outline" onClick={() => setChoosing(sh)}>
-                    Choose
-                  </Button>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col gap-2">
+              {shops.length > 1 && (
+                <label className="flex w-fit cursor-pointer items-center gap-2.5 px-3 text-[14px] font-semibold">
+                  <input
+                    type="checkbox"
+                    className="size-[18px] accent-[var(--primary)]"
+                    checked={allTicked}
+                    onChange={(e) => setSelected(e.target.checked ? new Set(sameKind.map((sh) => sh.payeeKey)) : new Set())}
+                  />
+                  Select all{shops.some((sh) => sh.income) && (kind ? ' money in' : ' spending')}
+                </label>
+              )}
+              <ul className="m-0 flex list-none flex-col rounded-[10px] border border-border p-0">
+                {shops.map((sh, i) => {
+                  const other = kind !== undefined && sh.income !== kind
+                  return (
+                    <li key={sh.payeeKey} className={cn('flex min-h-12 items-center gap-3 px-3 py-2', i > 0 && 'border-t border-border')}>
+                      <input
+                        type="checkbox"
+                        aria-label={`Select ${name(sh)}`}
+                        className="size-[18px] shrink-0 cursor-pointer accent-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                        checked={selected.has(sh.payeeKey)}
+                        disabled={other}
+                        title={other ? "Money in and spending can't share a category" : undefined}
+                        onChange={(e) => toggle(sh.payeeKey, e.target.checked)}
+                      />
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="truncate font-medium">{name(sh)}</span>
+                        <span className="text-[13px] text-muted-foreground">
+                          {plural(sh.count, sh.income ? 'payment in' : 'payment', sh.income ? 'payments in' : 'payments')}
+                        </span>
+                      </span>
+                      <Button size="sm" variant="outline" onClick={() => setChoosing([sh])}>
+                        Choose
+                      </Button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
           ) : (
             <p className="m-0 text-[15px]">Every shop has a category now.</p>
           )}
-          <DialogFooter>
-            <Button onClick={onClose}>Done</Button>
+          <DialogFooter className="sticky -bottom-6 -mx-6 -mb-6 gap-2 border-t border-border bg-card px-6 py-3 sm:items-center sm:justify-between">
+            {ticked.length > 0 ? (
+              <>
+                <span className="text-[15px] font-semibold">
+                  {plural(ticked.length, 'shop')} selected
+                  <button type="button" className="ml-3 cursor-pointer text-[14px] font-normal text-muted-foreground underline underline-offset-4" onClick={() => setSelected(new Set())}>
+                    Clear
+                  </button>
+                </span>
+                <Button onClick={() => setChoosing(ticked)}>Set category</Button>
+              </>
+            ) : (
+              <Button className="sm:ml-auto" onClick={onClose}>
+                Done
+              </Button>
+            )}
           </DialogFooter>
           {cats && (
             <CategoryPicker
               open={!!choosing}
               onOpenChange={(o) => !o && setChoosing(null)}
               cats={cats}
-              direction={choosing?.income ? 'credit' : 'debit'}
-              subtitle={choosing ? `${name(choosing)} · also for its future payments` : undefined}
+              direction={choosing?.[0]?.income ? 'credit' : 'debit'}
+              subtitle={
+                choosing
+                  ? choosing.length === 1
+                    ? `${name(choosing[0])} · also for its future payments`
+                    : `For all ${plural(choosing.length, 'shop')} you selected · also their future payments`
+                  : undefined
+              }
               onPick={async (categoryId) => {
                 if (!choosing) return
-                const n = await chooseShopCategory(db, [choosing.payeeKey], categoryId)
-                toast(`${name(choosing)}: ${cats.find((c) => c.id === categoryId)?.name ?? 'saved'} · ${plural(n, 'payment')}`)
+                const n = await chooseShopCategory(db, choosing.map((sh) => sh.payeeKey), categoryId)
+                const who = choosing.length === 1 ? name(choosing[0]) : plural(choosing.length, 'shop')
+                toast(`${who}: ${cats.find((c) => c.id === categoryId)?.name ?? 'saved'} · ${plural(n, 'payment')}`)
+                setSelected((prev) => {
+                  const next = new Set(prev)
+                  for (const sh of choosing) next.delete(sh.payeeKey)
+                  return next
+                })
               }}
             />
           )}

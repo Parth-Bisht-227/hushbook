@@ -30,6 +30,9 @@ function ThemeToggle() {
   )
 }
 
+const FIRST_TIME =
+  'First time only: Chrome downloads a few GB, about 10–20 minutes on a good connection (longer on slower ones). Hushbook works meanwhile.'
+
 function AiCard() {
   const { status, refresh } = useDeviceStatus()
   const download = useDownload()
@@ -40,12 +43,18 @@ function AiCard() {
     return (
       <Panel className="flex flex-col items-start gap-3 p-[18px] md:p-6">
         <IconHeading Icon={Cpu}>Downloading Gemini Nano</IconHeading>
-        <ProgressBar value={pct ?? 5} label="Download progress" />
+        <ProgressBar value={pct || 3} label="Download progress" />
         <p className="m-0 tabular-nums">
-          {pct !== null && <b>{pct}% </b>}
+          {pct ? <b>{pct}% </b> : pct === 0 ? <b>Starting… </b> : null}
           <span className="text-muted-foreground">· you can open your statement while this finishes</span>
         </p>
-        <p className={small}>Once it's done, unclear payments are read on this laptop, even offline.</p>
+        {pct === null && (
+          // after a reload Chrome keeps downloading, but this page no longer hears the progress
+          <Button variant="outline" size="sm" onClick={() => turnOnDeviceAi().then(refresh)}>
+            Show progress
+          </Button>
+        )}
+        <p className="m-0 text-[14px] text-muted-foreground">{FIRST_TIME}</p>
       </Panel>
     )
   }
@@ -66,6 +75,7 @@ function AiCard() {
           Chrome can run Google's Gemini Nano on this laptop, so Hushbook understands unclear payments without sending them anywhere. It's a
           one-time download, then works offline.
         </p>
+        <p className="m-0 text-[14px] text-muted-foreground">{FIRST_TIME}</p>
         {download.phase === 'failed' && (
           <p className="m-0 w-full rounded-[10px] bg-destructive-soft px-3 py-2.5 text-destructive-text">
             The download didn't finish. Check your connection and free disk space, then try again.
@@ -122,7 +132,7 @@ export default function Home() {
             Money talk, kept hush.
           </p>
         </div>
-        <Hush pose="talk" size={140} className="shrink-0 [&_svg]:size-[84px] md:[&_svg]:size-[140px]" />
+        <Hush pose="happy" size={140} className="shrink-0 [&_svg]:size-[84px] md:[&_svg]:size-[140px]" />
       </section>
 
       <div className="grid items-stretch gap-[22px] md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
