@@ -2,7 +2,7 @@
 // note about the cloud AI. Backup / restore / clear live in Settings (YourData is shared with it). Everything here reads this browser's own database.
 import { useRef, useState, type ReactNode } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ChevronRight, Cloud, Cpu, Download, FileText, Lock, RotateCcw, Settings as SettingsIcon, Trash2, Upload } from "lucide-react";
+import { ChevronRight, Cloud, Cpu, LoaderCircle, Download, FileText, Lock, RotateCcw, Settings as SettingsIcon, Trash2, Upload } from "lucide-react";
 import { Link } from "react-router";
 import { toast } from "sonner";
 import { Page } from "@/components/layout/Page";
@@ -69,6 +69,7 @@ function Confirm({
               }
             }}
           >
+            {busy && <LoaderCircle className="animate-spin" aria-hidden="true" />}
             {action}
           </Button>
         </DialogFooter>

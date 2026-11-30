@@ -1,6 +1,7 @@
 // Backup file: every table as JSON, saved by the browser as a download. Nothing is uploaded.
 // Restore reads such a file back (replacing what's here); Clear deletes everything in this browser.
 import { db } from './db'
+import { DEFAULT_CATEGORIES } from '@/categorize/categories'
 
 const SETTINGS_PREFIX = 'hushbook-'
 
@@ -43,9 +44,15 @@ export async function restoreBackup(info: BackupInfo): Promise<void> {
   })
 }
 
-/** Delete every entry, answer, receipt and setting in this browser. */
+/** Delete every entry, answer, receipt and setting in this browser.
+ *  Empties the tables instead of deleting the database: deleting has to wait until every other
+ *  Hushbook tab or installed window lets go of it (a frozen background tab never does), and every
+ *  page waits behind it, so the app looked stuck. Clearing works right away. */
 export async function clearEverything(): Promise<void> {
-  await db.delete()
+  await db.transaction('rw', db.tables, async () => {
+    for (const t of db.tables) await t.clear()
+    await db.categories.bulkAdd(DEFAULT_CATEGORIES)
+  })
   try {
     for (const k of Object.keys(localStorage)) if (k.startsWith(SETTINGS_PREFIX)) localStorage.removeItem(k)
   } catch {

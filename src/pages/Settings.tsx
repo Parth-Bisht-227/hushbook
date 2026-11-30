@@ -28,12 +28,12 @@ function KeepSafe() {
     <Panel>
       <PanelTitle>Keep my data safe</PanelTitle>
       <p className="m-0 text-[15px] text-muted-foreground">
-        Browsers may clear a site's data when the phone runs low on space.{size && ` Hushbook uses ${size} on this device.`}
+        When storage runs low, a browser may clear a website's data on its own.{size && ` Hushbook uses ${size} on this device.`}
       </p>
       {persisted ? (
-        <p className="m-0 mt-3 flex items-center gap-2 text-[15px] font-semibold text-device-foreground">
-          <HardDrive className="size-[18px]" aria-hidden="true" />
-          Protected: this browser won't clear it on its own.
+        <p className="m-0 mt-3 flex items-start gap-2 text-[15px] font-semibold text-device-foreground">
+          <HardDrive className="mt-0.5 size-[18px] shrink-0" aria-hidden="true" />
+          Protected from automatic clean-up. You can still delete it yourself any time with Clear everything.
         </p>
       ) : (
         navigator.storage?.persist && (
@@ -43,11 +43,11 @@ function KeepSafe() {
             onClick={async () => {
               const ok = await navigator.storage.persist();
               setPersisted(ok);
-              toast(ok ? "Protected: this browser won't clear Hushbook's data on its own." : "The browser said not yet. It usually allows it once Hushbook is installed; a backup file is always safest.");
+              toast(ok ? "Protected: the browser won't clear Hushbook's data on its own." : "The browser said not yet. It usually agrees once Hushbook is installed; a backup file is always safest.");
             }}
           >
             <HardDrive aria-hidden="true" />
-            Ask the browser to keep it
+            Protect from automatic clean-up
           </Button>
         )
       )}
@@ -158,7 +158,7 @@ export default function SettingsPage() {
       <footer className="mt-auto flex flex-col items-center gap-1.5 pt-8 text-center text-[14px] text-muted-foreground">
         <Brand />
         <p className="m-0 mt-1 text-[16px] font-semibold text-foreground">Thank you for trying Hushbook! ❤️</p>
-        <p className="m-0">Built with love &amp; tokens by Parth &amp; Claude.</p>
+        <p className="m-0">Built with love by Parth.</p>
         <a
           href={REPO}
           target="_blank"
