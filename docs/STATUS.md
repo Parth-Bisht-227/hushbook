@@ -48,7 +48,7 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - [x] Ask: cloud chat with local function tools (incl. savings goal / what-if projection), people masked as stand-ins, one approval step (`src/ask/`, `src/pages/Ask.tsx`)
 - [x] Privacy screen: receipt, what may go to Gemini, statements with Remove, backup / restore / clear, about the AI (`src/pages/Privacy.tsx`)
 - [x] Entries (search, filters, edit, add by hand), Categories page, searchable category picker (`src/components/category-picker.tsx`)
-- [x] PWA (manifest, icons, offline app shell) · Remote Config still to do · Firestore cut
+- [x] PWA (manifest, icons, offline app shell) · Remote Config for model names (template v1 published) · Firestore cut
 - [x] Deploy to Firebase Hosting (hushbook.web.app) with reCAPTCHA Enterprise App Check (enforced), API key restricted
   - [ ] Try a custom Hosting site name (`hushbook` → hushbook.web.app, else an alternative)
   - [ ] **Reminder (user):** restrict the "Browser key (auto created by Firebase)" to Websites: `http://localhost:5173/*` + the final Hosting domains (`*.web.app`, `*.firebaseapp.com`). Then re-run `/lab`.
@@ -73,6 +73,7 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-30 · main · Remote Config: model_cloud_fast / model_cloud_chat (Gemini 3.x only, built-in defaults, hourly fetch); clearer goal / what-if results when spending is above income; checks: repo privacy scan clean, real statements 53 / 3 / 13 rows with no warnings, fresh-browser judge run on hushbook.firebaseapp.com (sample → Gemini shops 5 s → People → Overview → Ask → Privacy receipt) all OK.
 - 2026-11-30 · main · Restore a backup straight from Home; "Choose myself" for waiting shops (no AI, nothing sent) and "Don't send, I'll choose" in the Gemini preview; backup files named with date + time; Clear everything empties tables (no blocked delete).
 - 2026-11-30 · main · Installed-app fixes: update prompt (checks on open / return / hourly), reload offer when another window upgrades the data, Ask fails fast offline + 75 s cap, sample PDF cached offline (checked with the built app and its server stopped); Settings › Keep my data safe, About & help (version, Check for updates, report a bug, star).
 - 2026-11-30 · main · Phone feedback: sheets sit above the keyboard, Choose for shops the AI wasn't sure about, People done view (paid / received, Change), Settings page (backup, theme, Install app), saved Ask chats, data-aware Ask starters, Categories in columns, NEFT note slashes, ₹1 bank checks → Refunds & Reversals; 37 tests green.

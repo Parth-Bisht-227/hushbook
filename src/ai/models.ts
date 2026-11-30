@@ -9,11 +9,17 @@ import {
   type Tool,
 } from 'firebase/ai'
 import { ai } from '@/firebase/app'
+import { modelName } from '@/firebase/config'
 
-// Defaults; Remote Config can override these later without a redeploy.
+// Model names come from Remote Config (src/firebase/config.ts), with built-in defaults; read each
+// time a model is created, so a change in the console applies without a redeploy.
 export const MODEL_NAMES = {
-  cloudFast: 'gemini-3.5-flash-lite',
-  cloudChat: 'gemini-3.5-flash-lite', // gemini-3.8-flash hung (no answer in 90 s) on this project; revisit via Remote Config
+  get cloudFast() {
+    return modelName('model_cloud_fast')
+  },
+  get cloudChat() {
+    return modelName('model_cloud_chat')
+  },
 }
 
 const EN_TEXT = [{ type: 'text' as const, languages: ['en'] }]

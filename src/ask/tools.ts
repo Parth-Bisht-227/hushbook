@@ -37,6 +37,10 @@ function recentFullMonths(d: AskData, n = 3): string[] {
     ? months(d).filter((m) => m < current).slice(-n)
     : months(d).slice(-n)
 }
+/** A month's end in words, so a negative never reads as "−₹5,007 left over". */
+function leftOrShort(v: number): string {
+  return v >= 0 ? `${money(v)} left over per month` : `${money(-v)} more out than in per month (paid from the bank balance)`
+}
 function findCategory(d: AskData, q: unknown): Category | null {
   const s = String(q ?? '').toLowerCase().trim()
   if (!s) return null
@@ -243,8 +247,18 @@ const IMPL: Record<string, Impl> = {
       average_money_in: money(t.in / n),
       average_spending: money(t.out / n),
       average_already_saved: money(t.saved / n),
-      average_left_over: money(avgLeft),
-      gap_per_month: money(Math.max(0, needed - Math.max(0, avgLeft))),
+      // spell out a negative month instead of handing the model "−₹6,832 left over"
+      ...(avgLeft >= 0
+        ? { average_left_over: money(avgLeft) }
+        : {
+            average_overspend: money(-avgLeft),
+            overspend_note: 'Recently money out (spending + savings) has been more than money in by this much each month, paid from the bank balance.',
+          }),
+      change_needed_per_month: money(Math.max(0, needed - avgLeft)),
+      change_note:
+        avgLeft >= needed
+          ? 'Already on track at the current pace.'
+          : 'How much less spending (or more money in) per month the goal would take, compared with recent months.',
       on_track: avgLeft >= needed,
       biggest_flexible_categories: flexible,
     }
@@ -269,8 +283,8 @@ const IMPL: Record<string, Impl> = {
       freed_per_month: money(freed),
       over_months: months_,
       freed_in_total: money(freed * months_),
-      average_left_over_now: money(t.left / base.length),
-      average_left_over_after: money(t.left / base.length + freed),
+      month_end_now: leftOrShort(t.left / base.length),
+      month_end_after: leftOrShort(t.left / base.length + freed),
     }
   },
 }
