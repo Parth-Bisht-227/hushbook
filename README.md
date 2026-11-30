@@ -72,17 +72,19 @@ All AI goes through one file, [`src/ai/models.ts`](src/ai/models.ts), which is t
 
 ```mermaid
 flowchart LR
-  S[Bank statement<br/>PDF · CSV · Excel] --> P[Read and parse<br/>in the browser]
-  P --> R[Rules + shop list]
-  R -->|unknown shops| N{Gemini Nano<br/>on device?}
-  N -->|yes| NN[Gemini Nano<br/>sorts by name]
-  N -->|no| PV[Privacy Preview:<br/>you approve the names] --> GC[Gemini cloud]
-  R -->|payments to people| Q[Questions for you<br/>+ Nano suggestions]
-  R --> DB[(IndexedDB<br/>this browser only)]
+  S["Bank statement<br/>PDF, CSV, Excel"] --> P["Read and parse<br/>in the browser"]
+  P --> R["Rules and shop list"]
+  R -- "unknown shops" --> N{"Gemini Nano<br/>on this device?"}
+  N -- "yes" --> NN["Gemini Nano<br/>sorts by name"]
+  N -- "no" --> PV["Privacy Preview<br/>you approve the names"]
+  PV --> GC["Gemini in the cloud"]
+  R -- "payments to people" --> Q["Questions for you<br/>with Nano suggestions"]
+  R --> DB[("IndexedDB<br/>this browser only")]
   NN --> DB
   GC --> DB
   Q --> DB
-  DB --> A[Ask: 8 tools run here,<br/>return only totals] -->|question with stand-ins + totals| G2[Gemini cloud]
+  DB --> A["Ask: 8 tools run here<br/>and return only totals"]
+  A -- "question with stand-ins and totals" --> G2["Gemini in the cloud"]
 ```
 
 Why it's split this way:
