@@ -75,7 +75,13 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
       pose: "happy",
       title: "Hi, I'm Hush!",
       body: "I track your spending straight from your bank statement.",
-      note: "Nothing leaves your device. Keeping secrets is my thing.",
+      note: (
+        <>
+          Nothing leaves your device.
+          <br />
+          Keeping secrets is my thing.
+        </>
+      ),
       actions: (
         <Button size="lg" onClick={next}>
           Let's go
@@ -99,7 +105,13 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           ? downloading
             ? "Downloading now. Keep exploring, I'll finish in the background."
             : undefined
-          : "First time only: about 10–20 minutes. Keep exploring, I'll download in the background.",
+          : (
+              <>
+                First time only: about 10–20 minutes.
+                <br />
+                Keep exploring, I'll download in the background.
+              </>
+            ),
       actions:
         ready || downloading ? undefined : (
           <>
@@ -131,7 +143,13 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
       pose: "zip",
       title: "Ask me anything",
       body: "Gemini answers your money questions using only totals, with names swapped for stand-ins.",
-      note: "Nothing goes without your OK, and every send is listed in Privacy.",
+      note: (
+        <>
+          Nothing goes without your OK,
+          <br />
+          and every send is listed in Privacy.
+        </>
+      ),
     },
     done: {
       pose: "happy",
@@ -185,9 +203,9 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         <div key={id} className={cn("flex w-full flex-col items-center gap-5", dir === "next" ? "onb-next" : "onb-back")}>
           <Hush pose={s.pose} size={132} className="onb-pop [&_svg]:size-[112px] md:[&_svg]:size-[132px]" />
           <section className="onb-bubble w-full rounded-[20px] border border-border bg-card px-5 py-5 text-center shadow-sm md:px-8 md:py-7">
-            <h1 className="m-0 mb-2 font-display text-[28px] leading-tight font-semibold tracking-[-0.01em] md:text-[34px]">{s.title}</h1>
-            <p className="m-0 text-[17px] leading-snug text-pretty md:text-[19px]">{s.body}</p>
-            {s.note && <p className="m-0 mt-3 text-[15px] text-pretty text-muted-foreground">{s.note}</p>}
+            <h1 className="m-0 mb-2 font-display text-[28px] leading-tight font-semibold tracking-[-0.01em] text-balance md:text-[34px]">{s.title}</h1>
+            <p className="m-0 text-[17px] leading-snug text-balance md:text-[19px]">{s.body}</p>
+            {s.note && <p className="m-0 mt-3 text-[15px] text-balance text-muted-foreground">{s.note}</p>}
           </section>
           {s.actions && <div className="flex w-full flex-wrap items-center justify-center gap-2">{s.actions}</div>}
         </div>

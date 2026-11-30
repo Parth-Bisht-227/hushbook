@@ -13,11 +13,12 @@ const base =
 const device = 'bg-device-soft text-device-foreground'
 const cloud = 'bg-cloud-soft text-cloud-foreground shadow-[inset_0_0_0_1px_var(--cloud-border)]'
 
-function Label({ desktop, phone }: { desktop: string; phone: string }) {
+/** `wide`: use the long label only from xl, for long labels that would crowd a tablet header */
+function Label({ desktop, phone, wide = false }: { desktop: string; phone: string; wide?: boolean }) {
   return (
     <>
-      <span className="hidden md:inline">{desktop}</span>
-      <span className="md:hidden">{phone}</span>
+      <span className={wide ? 'hidden xl:inline' : 'hidden md:inline'}>{desktop}</span>
+      <span className={wide ? 'xl:hidden' : 'md:hidden'}>{phone}</span>
     </>
   )
 }
@@ -62,14 +63,14 @@ export function AiChip({ kind = 'ai' }: { kind?: ChipKind }) {
           onClick={() => void turnOnDeviceAi().then(refresh)}
         >
           <Cpu aria-hidden="true" />
-          <Label desktop="Downloading Gemini Nano · show progress" phone="Downloading" />
+          <Label desktop="Downloading Gemini Nano · show progress" phone="Downloading" wide />
         </button>
       )
     return (
       <span className={cn(base, device)} aria-live="polite" title={hint}>
         <Cpu aria-hidden="true" />
         <span className="tabular-nums">
-          <Label desktop={`Downloading Gemini Nano · ${pct ? `${pct}%` : 'starting'}`} phone={pct ? `Downloading ${pct}%` : 'Downloading'} />
+          <Label desktop={`Downloading Gemini Nano · ${pct ? `${pct}%` : 'starting'}`} phone={pct ? `Nano ${pct}%` : 'Downloading'} wide />
         </span>
       </span>
     )
