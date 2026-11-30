@@ -6,6 +6,7 @@ import { Brand } from '@/components/brand'
 import { IconHeading, linkClass, Panel, ProgressBar } from '@/components/blocks'
 import { OpenStatementButton, TrySampleButton } from '@/components/statement-picker'
 import { Button } from '@/components/ui/button'
+import { RestoreBackup } from '@/components/restore-backup'
 import { useDeviceStatus } from '@/ai/useDeviceStatus'
 import { turnOnDeviceAi, useDownload } from '@/ai/download'
 import { db } from '@/db/db'
@@ -130,9 +131,13 @@ export default function Home() {
             <OpenStatementButton />
             <TrySampleButton />
           </div>
-          <button type="button" className={`${linkClass} mt-0.5 w-fit text-[13px]`} onClick={() => navigate('/settings')}>
-            Have a backup file? Restore it
-          </button>
+          <RestoreBackup onRestored={() => navigate('/overview')}>
+            {(pick) => (
+              <button type="button" className={`${linkClass} mt-0.5 w-fit text-[13px]`} onClick={pick}>
+                Have a backup file? Restore it
+              </button>
+            )}
+          </RestoreBackup>
         </section>
         <AiCard />
       </div>

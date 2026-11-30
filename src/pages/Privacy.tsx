@@ -1,16 +1,17 @@
 // Privacy: what was sent to Gemini (the receipt), what may be sent, your statements and a plain
 // note about the cloud AI. Backup / restore / clear live in Settings (YourData is shared with it). Everything here reads this browser's own database.
-import { useRef, useState, type ReactNode } from "react";
+import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ChevronRight, Cloud, Cpu, LoaderCircle, Download, FileText, Lock, RotateCcw, Settings as SettingsIcon, Trash2, Upload } from "lucide-react";
+import { ChevronRight, Cloud, Cpu, Download, FileText, Lock, RotateCcw, Settings as SettingsIcon, Trash2, Upload } from "lucide-react";
 import { Link } from "react-router";
 import { toast } from "sonner";
 import { Page } from "@/components/layout/Page";
 import { EmptyState, linkClass, Panel, PanelTitle } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { db, type ImportRecord, type Receipt } from "@/db/db";
-import { clearEverything, exportBackup, readBackup, restoreBackup, type BackupInfo } from "@/db/backup";
+import { clearEverything, exportBackup } from "@/db/backup";
+import { Confirm } from "@/components/confirm";
+import { RestoreBackup } from "@/components/restore-backup";
 import { getSetting, setSetting } from "@/lib/settings";
 import { plural } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -25,58 +26,6 @@ const FEATURE: Record<Receipt["feature"], string> = {
 // timestamps are stored in UTC: show them in this device's time zone
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const time = (iso: string) => `${day(iso)}, ${new Date(iso).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}`;
-
-/** A yes/no question with two buttons, for things that can't be undone. */
-function Confirm({
-  open,
-  onOpenChange,
-  title,
-  children,
-  action,
-  onConfirm,
-}: {
-  open: boolean;
-  onOpenChange: (o: boolean) => void;
-  title: string;
-  children: ReactNode;
-  action: string;
-  onConfirm: () => void | Promise<void>;
-}) {
-  const [busy, setBusy] = useState(false);
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription asChild>
-            <div className="text-[15px] text-muted-foreground">{children}</div>
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="gap-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
-          </Button>
-          <Button
-            variant="destructive"
-            disabled={busy}
-            onClick={async () => {
-              setBusy(true);
-              try {
-                await onConfirm();
-                onOpenChange(false);
-              } finally {
-                setBusy(false);
-              }
-            }}
-          >
-            {busy && <LoaderCircle className="animate-spin" aria-hidden="true" />}
-            {action}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
 
 function ReceiptRow({ r }: { r: Receipt }) {
   const [open, setOpen] = useState(false);
@@ -290,8 +239,6 @@ function Statements() {
 }
 
 export function YourData() {
-  const file = useRef<HTMLInputElement>(null);
-  const [restore, setRestore] = useState<BackupInfo | null>(null);
   const [clearing, setClearing] = useState(false);
   const entries = useLiveQuery(() => db.transactions.count()) ?? 0;
   return (
@@ -305,47 +252,19 @@ export function YourData() {
           <Download aria-hidden="true" />
           Export backup
         </Button>
-        <Button variant="outline" onClick={() => file.current?.click()}>
-          <Upload aria-hidden="true" />
-          Restore from backup
-        </Button>
+        <RestoreBackup>
+          {(pick) => (
+            <Button variant="outline" onClick={pick}>
+              <Upload aria-hidden="true" />
+              Restore from backup
+            </Button>
+          )}
+        </RestoreBackup>
         <Button variant="outline" className="text-destructive" onClick={() => setClearing(true)}>
           <Trash2 aria-hidden="true" />
           Clear everything
         </Button>
-        <input
-          ref={file}
-          type="file"
-          accept=".json,application/json"
-          className="hidden"
-          onChange={async (e) => {
-            const f = e.target.files?.[0];
-            e.target.value = "";
-            if (!f) return;
-            try {
-              setRestore(await readBackup(f));
-            } catch (err) {
-              toast.error(err instanceof Error ? err.message : "Couldn't read that file.");
-            }
-          }}
-        />
       </div>
-      <Confirm
-        open={!!restore}
-        onOpenChange={(o) => !o && setRestore(null)}
-        title="Restore this backup?"
-        action="Replace and restore"
-        onConfirm={async () => {
-          await restoreBackup(restore!);
-          toast(`Restored ${plural(restore!.entries, "entry", "entries")}`);
-        }}
-      >
-        <p className="m-0">
-          The backup{restore?.exportedAt ? ` from ${day(restore.exportedAt)}` : ""} has{" "}
-          <b>{plural(restore?.entries ?? 0, "entry", "entries")}</b>. It replaces everything here now
-          {entries ? ` (${plural(entries, "entry", "entries")})` : ""}.
-        </p>
-      </Confirm>
       <Confirm
         open={clearing}
         onOpenChange={setClearing}

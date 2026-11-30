@@ -3,7 +3,7 @@
 // Preview shows the exact names and bytes first, and nothing goes to Gemini (cloud) until the user
 // presses the sunflower button. Afterwards the results are shown: name → category.
 import { useState } from 'react'
-import { CloudUpload, Cpu, LoaderCircle, Store } from 'lucide-react'
+import { CloudUpload, Cpu, ListChecks, LoaderCircle, Store } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -14,10 +14,10 @@ import { useDeviceStatus } from '@/ai/useDeviceStatus'
 import { turnOnDeviceAi } from '@/ai/download'
 import { byteSize } from '@/ai/receipt'
 import { categoryColor } from '@/categorize/colors'
-import { chooseShopCategory, pendingShops } from '@/pipeline/pipeline'
+import { chooseShopCategory, pendingShops, type PendingShop } from '@/pipeline/pipeline'
 import { CategoryPicker } from '@/components/category-picker'
 import { getSetting, setSetting } from '@/lib/settings'
-import { plural } from '@/lib/format'
+import { plural, titleCase } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 /** Shops still waiting for a category whose names can be used. */
@@ -109,7 +109,7 @@ export function ShopResultsDialog({ run, open, onOpenChange }: { run: ShopRun; o
   )
 }
 
-export function SendShopsDialog({ shops, onClose }: { shops: ShopToSend[]; onClose: () => void }) {
+export function SendShopsDialog({ shops, onClose, onChooseMyself }: { shops: ShopToSend[]; onClose: () => void; onChooseMyself?: () => void }) {
   const cats = useLiveQuery(() => db.categories.toArray())
   const [off, setOff] = useState<Set<string>>(new Set())
   const [always, setAlways] = useState(getSetting('allowShopNames'))
@@ -200,9 +200,15 @@ export function SendShopsDialog({ shops, onClose }: { shops: ShopToSend[]; onClo
           </span>
         </label>
         <DialogFooter className="gap-2 sm:justify-end">
-          <Button variant="outline" onClick={onClose} disabled={busy}>
-            Don't send
-          </Button>
+          {onChooseMyself ? (
+            <Button variant="outline" onClick={onChooseMyself} disabled={busy}>
+              Don't send, I'll choose
+            </Button>
+          ) : (
+            <Button variant="outline" onClick={onClose} disabled={busy}>
+              Don't send
+            </Button>
+          )}
           <Button variant="cloud" onClick={send} disabled={busy || !chosen.length}>
             {busy && <LoaderCircle className="animate-spin" aria-hidden="true" />}
             Send {plural(names.length, 'name')}
@@ -214,8 +220,66 @@ export function SendShopsDialog({ shops, onClose }: { shops: ShopToSend[]; onClo
   )
 }
 
+/** Pick categories yourself, no AI: every shop still waiting, each with Choose. Nothing is sent. */
+export function ChooseShopsDialog({ onClose }: { onClose: () => void }) {
+  const shops = useLiveQuery(() => pendingShops(db))
+  const cats = useLiveQuery(() => db.categories.toArray())
+  const [choosing, setChoosing] = useState<PendingShop | null>(null)
+  const name = (s: PendingShop) => titleCase(s.displayName)
+  return (
+      <Dialog open onOpenChange={(o) => !o && onClose()}>
+        <DialogContent className={dialogClass}>
+          <DialogHeader className="text-left">
+            <DialogTitle className="font-display text-[22px] leading-tight">Choose categories yourself</DialogTitle>
+            <DialogDescription className="text-[15px] text-muted-foreground">
+              Nothing is sent anywhere. Each choice also applies to that shop's future payments, and you can change it
+              later in Entries.
+            </DialogDescription>
+          </DialogHeader>
+          {shops?.length ? (
+            <ul className="m-0 flex list-none flex-col rounded-[10px] border border-border p-0">
+              {shops.map((sh, i) => (
+                <li key={sh.payeeKey} className={cn('flex min-h-12 items-center justify-between gap-3 px-3 py-2', i > 0 && 'border-t border-border')}>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate font-medium">{name(sh)}</span>
+                    <span className="text-[13px] text-muted-foreground">
+                      {plural(sh.count, sh.income ? 'payment in' : 'payment', sh.income ? 'payments in' : 'payments')}
+                    </span>
+                  </span>
+                  <Button size="sm" variant="outline" onClick={() => setChoosing(sh)}>
+                    Choose
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="m-0 text-[15px]">Every shop has a category now.</p>
+          )}
+          <DialogFooter>
+            <Button onClick={onClose}>Done</Button>
+          </DialogFooter>
+          {cats && (
+            <CategoryPicker
+              open={!!choosing}
+              onOpenChange={(o) => !o && setChoosing(null)}
+              cats={cats}
+              direction={choosing?.income ? 'credit' : 'debit'}
+              subtitle={choosing ? `${name(choosing)} · also for its future payments` : undefined}
+              onPick={async (categoryId) => {
+                if (!choosing) return
+                const n = await chooseShopCategory(db, [choosing.payeeKey], categoryId)
+                toast(`${name(choosing)}: ${cats.find((c) => c.id === categoryId)?.name ?? 'saved'} · ${plural(n, 'payment')}`)
+              }}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+  )
+}
+
 type Mode =
   | { kind: 'idle' }
+  | { kind: 'choose' } // picking categories yourself
   | { kind: 'nano'; shops: ShopToSend[] } // Gemini Nano is working
   | { kind: 'preview'; shops: ShopToSend[] } // the cloud Privacy Preview is open
   | { kind: 'results'; shops: ShopToSend[]; run: ShopRun }
@@ -228,7 +292,7 @@ export function WaitingShopsRow({ className }: { className?: string }) {
   const live = useWaitingShops()
   const { status } = useDeviceStatus()
   const [mode, setMode] = useState<Mode>({ kind: 'idle' })
-  const shops = mode.kind === 'idle' ? live : mode.shops
+  const shops = mode.kind === 'idle' || mode.kind === 'choose' ? live : mode.shops
   if (!shops?.length) return null
   const payments = shops.reduce((n, s) => n + s.count, 0)
   const canLoadNano = status === 'downloadable' || status === 'downloading'
@@ -259,7 +323,7 @@ export function WaitingShopsRow({ className }: { className?: string }) {
           {plural(shops.length, 'shop')} {shops.length === 1 ? 'needs' : 'need'} a category.
         </b>{' '}
         <span className="text-muted-foreground">
-          {plural(payments, 'payment')}. AI can tell what a shop sells from its name.
+          {plural(payments, 'payment')}. AI can tell what a shop sells from its name, or you can pick them yourself.
         </span>
       </p>
       <div className="flex flex-wrap gap-2 max-md:w-full max-md:[&>*]:flex-1">
@@ -275,8 +339,17 @@ export function WaitingShopsRow({ className }: { className?: string }) {
             {canLoadNano ? 'Use Gemini instead' : 'Review names for Gemini'}
           </Button>
         )}
+        {!busy && (
+          <Button variant="outline" onClick={() => setMode({ kind: 'choose' })}>
+            <ListChecks aria-hidden="true" />
+            Choose myself
+          </Button>
+        )}
       </div>
-      {mode.kind === 'preview' && <SendShopsDialog shops={mode.shops} onClose={() => setMode({ kind: 'idle' })} />}
+      {mode.kind === 'preview' && (
+        <SendShopsDialog shops={mode.shops} onClose={() => setMode({ kind: 'idle' })} onChooseMyself={() => setMode({ kind: 'choose' })} />
+      )}
+      {mode.kind === 'choose' && <ChooseShopsDialog onClose={() => setMode({ kind: 'idle' })} />}
       {mode.kind === 'results' && (
         <ShopResultsDialog run={mode.run} open onOpenChange={(o) => !o && setMode({ kind: 'idle' })} />
       )}

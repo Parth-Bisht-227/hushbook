@@ -11,7 +11,10 @@ export async function exportBackup(): Promise<void> {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }))
   const a = document.createElement('a')
   a.href = url
-  a.download = `hushbook-backup-${new Date().toISOString().slice(0, 10)}.json`
+  // local date and time, so each backup has its own name: hushbook-backup-2026-11-30-1415.json
+  const now = new Date()
+  const hhmm = `${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`
+  a.download = `hushbook-backup-${now.toLocaleDateString('en-CA')}-${hhmm}.json`
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
