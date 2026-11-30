@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/design/hush/icon-mint.svg" width="96" alt="Hush, the Hushbook mascot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/design/hush/icon.svg">
+    <img src="docs/design/hush/icon-mint.svg" width="96" alt="Hush, the Hushbook mascot">
+  </picture>
 </p>
 
 <h1 align="center">Hushbook</h1>

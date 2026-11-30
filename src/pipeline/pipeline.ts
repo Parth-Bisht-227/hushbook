@@ -241,7 +241,8 @@ export async function setPersonCategory(db: HushbookDB, payeeKey: string, direct
     return db.transactions
       .where('payeeKey')
       .equals(payeeKey)
-      .filter((t) => t.direction === direction)
+      // payments you set on their own (a gift among rent, an edit in Entries) keep their category
+      .filter((t) => t.direction === direction && t.source !== 'user')
       .modify({ categoryId, status: 'done', source: 'rule' })
   })
 }
