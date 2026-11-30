@@ -18,6 +18,8 @@ function readPref(): ThemePref {
 function apply(pref: ThemePref) {
   const dark = pref === 'dark' || (pref === 'system' && media().matches)
   document.documentElement.classList.toggle('dark', dark)
+  // browser bar colour (index.html sets it before first paint)
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#07120b' : '#f6f6f6')
 }
 
 export function useTheme() {

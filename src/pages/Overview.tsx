@@ -33,6 +33,7 @@ import {
   type Slice,
 } from "@/insights/month";
 import { useMonthSentence } from "@/ai/summary";
+import { Hush } from "@/components/hush/Hush";
 import { channelLabel, entryName } from "@/lib/entry";
 import { plural, rupees, shortDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -71,17 +72,22 @@ function Lead({ stats, ongoing }: { stats: MonthStats; ongoing: boolean }) {
   const facts = useMemo(() => sentenceFacts(stats, ongoing, whole), [stats, ongoing]);
   const sentence = useMonthSentence(facts);
   if (!sentence) return null;
+  // Hush celebrates only a finished month that ended with money left over (never a loss)
+  const win = !ongoing && stats.totals.left > 0;
   return (
-    <div className="flex flex-col gap-1.5">
-      <p className="m-0 max-w-[34ch] font-display text-[21px] leading-[1.35] font-medium text-pretty md:text-[27px]">
-        <Emphasis text={sentence.text} />
-      </p>
-      {sentence.byNano && (
-        <span className="inline-flex items-center gap-1.5 text-[13px] text-device-foreground">
-          <Cpu className="size-3.5" aria-hidden="true" />
-          Written by Gemini Nano on this device
-        </span>
-      )}
+    <div className="flex items-center justify-between gap-3">
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <p className="m-0 max-w-[34ch] font-display text-[21px] leading-[1.35] font-medium text-pretty md:text-[27px]">
+          <Emphasis text={sentence.text} />
+        </p>
+        {sentence.byNano && (
+          <span className="inline-flex items-center gap-1.5 text-[13px] text-device-foreground">
+            <Cpu className="size-3.5" aria-hidden="true" />
+            Written by Gemini Nano on this device
+          </span>
+        )}
+      </div>
+      {win && <Hush pose="happy" rain size={80} className="shrink-0" />}
     </div>
   );
 }
@@ -328,7 +334,7 @@ export default function OverviewPage() {
     return (
       <Page title="Overview">
         <EmptyState
-          Icon={FileUp}
+          hush="idle"
           title="Nothing here yet"
           actions={
             <>

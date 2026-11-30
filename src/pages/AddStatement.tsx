@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Page } from "@/components/layout/Page";
+import { Hush } from "@/components/hush/Hush";
 import { Banner, IconHeading, Panel, ProgressBar } from "@/components/blocks";
 import {
   OpenStatementButton,
@@ -97,11 +98,19 @@ function Working({
       : 40;
   return (
     <Panel className={cn(narrow, "flex flex-col gap-3")}>
-      <h2 className="m-0 font-display text-xl leading-tight font-semibold md:text-[22px]">
-        {reading
-          ? `Reading ${s.fileName}`
-          : `Categorizing ${plural(rows, "payment")}${shops?.where === "cloud" ? "" : " on this device"}`}
-      </h2>
+      <div className="flex items-center gap-3">
+        <Hush pose="think" size={64} className="shrink-0" />
+        <div className="min-w-0">
+          <h2 className="m-0 font-display text-xl leading-tight font-semibold [overflow-wrap:anywhere] md:text-[22px]">
+            {reading
+              ? `Reading ${s.fileName}`
+              : `Categorizing ${plural(rows, "payment")}${shops?.where === "cloud" ? "" : " on this device"}`}
+          </h2>
+          {shops?.where !== "cloud" && (
+            <p className="m-0 mt-1 text-sm text-muted-foreground">Nothing leaves this device.</p>
+          )}
+        </div>
+      </div>
       <ProgressBar value={value} label="Import progress" />
       {shops && (
         <p className="m-0 text-sm text-muted-foreground tabular-nums">

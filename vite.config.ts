@@ -20,8 +20,9 @@ export default defineConfig({
         name: 'Hushbook',
         short_name: 'Hushbook',
         description: 'A private expense tracker that fills itself in from your bank statement.',
-        theme_color: '#11803f',
-        background_color: '#111111',
+        // the icon's dark green, so the Android startup screen and the installed title bar match it
+        theme_color: '#07120b',
+        background_color: '#07120b',
         display: 'standalone',
         start_url: '/',
         scope: '/',

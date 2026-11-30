@@ -2,8 +2,9 @@
 // What Gemini will see is shown while you type (people → stand-ins); totals need one approval.
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ArrowUp, Cloud, LoaderCircle, MessageCircle, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowUp, Cloud, LoaderCircle, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
 import { Page } from "@/components/layout/Page";
+import { Hush } from "@/components/hush/Hush";
 import { EmptyState, linkClass } from "@/components/blocks";
 import { OpenStatementButton, TrySampleButton } from "@/components/statement-picker";
 import { Button } from "@/components/ui/button";
@@ -121,7 +122,7 @@ function Approval({ pending }: { pending: PendingCall[] }) {
       className="flex max-w-[92%] flex-col gap-3 rounded-[14px] border border-cloud-border bg-cloud-soft px-4 py-3.5"
     >
       <div className="flex items-center gap-2 font-semibold text-cloud-foreground">
-        <Cloud className="size-[18px]" aria-hidden="true" />
+        <Hush pose="zip" once size={40} className="shrink-0" />
         Gemini asked for these totals
       </div>
       <ul className="m-0 flex list-disc flex-col gap-1 pl-5">
@@ -255,7 +256,7 @@ export default function AskPage() {
     return (
       <Page title="Ask" chip="cloud">
         <EmptyState
-          Icon={MessageCircle}
+          hush="idle"
           title="Nothing to ask about yet"
           actions={
             <>

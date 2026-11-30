@@ -2,10 +2,11 @@
 // note about the cloud AI. Backup / restore / clear live in Settings (YourData is shared with it). Everything here reads this browser's own database.
 import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ChevronRight, Cloud, Cpu, Download, FileText, Lock, RotateCcw, Settings as SettingsIcon, Trash2, Upload } from "lucide-react";
+import { ChevronRight, Cloud, Cpu, Download, FileText, RotateCcw, Settings as SettingsIcon, Trash2, Upload } from "lucide-react";
 import { Link } from "react-router";
 import { toast } from "sonner";
 import { Page } from "@/components/layout/Page";
+import { Hush } from "@/components/hush/Hush";
 import { EmptyState, linkClass, Panel, PanelTitle } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { db, type ImportRecord, type Receipt } from "@/db/db";
@@ -336,8 +337,8 @@ export default function PrivacyPage() {
   const any = useLiveQuery(async () => (await db.transactions.count()) + (await db.receipts.count()));
   return (
     <Page title="Privacy" chip="local">
-      <div className="flex items-start gap-3 rounded-[14px] bg-device-soft px-4 py-3.5 text-device-foreground">
-        <Lock className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+      <div className="flex items-center gap-3 rounded-[14px] bg-device-soft px-4 py-3.5 text-device-foreground">
+        <Hush pose="zip" size={64} className="shrink-0" />
         <p className="m-0">
           <b>Your statements never leave this device.</b> Below is everything any AI has read, everything sent to the
           cloud, and the controls for your data.

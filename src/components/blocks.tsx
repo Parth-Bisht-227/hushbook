@@ -3,6 +3,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { initials } from '@/lib/format'
+import { Hush, type HushPose } from '@/components/hush/Hush'
 
 export function Panel({ className, ...props }: ComponentProps<'section'>) {
   return <section className={cn('min-w-0 rounded-[14px] border border-border bg-card px-4 py-4 md:px-5 md:py-[18px]', className)} {...props} />
@@ -65,12 +66,19 @@ export function Banner({ Icon, children, action, className }: { Icon: LucideIcon
   )
 }
 
-export function EmptyState({ Icon, title, children, actions }: { Icon: LucideIcon; title: ReactNode; children?: ReactNode; actions?: ReactNode }) {
+/** `hush` shows the mascot in that pose instead of the icon. */
+export function EmptyState({ Icon, hush, title, children, actions }: { Icon?: LucideIcon; hush?: HushPose; title: ReactNode; children?: ReactNode; actions?: ReactNode }) {
   return (
     <section className="flex flex-col items-center gap-2.5 rounded-[14px] border border-border bg-card px-[18px] py-8 text-center md:px-6 md:py-12">
-      <span className="mb-1 grid size-[52px] place-items-center rounded-full bg-device-soft text-device-foreground">
-        <Icon aria-hidden="true" className="size-6" />
-      </span>
+      {hush ? (
+        <Hush pose={hush} size={96} className="mb-1" />
+      ) : (
+        Icon && (
+          <span className="mb-1 grid size-[52px] place-items-center rounded-full bg-device-soft text-device-foreground">
+            <Icon aria-hidden="true" className="size-6" />
+          </span>
+        )
+      )}
       <h2 className="m-0 font-display text-2xl leading-tight font-semibold">{title}</h2>
       {children && <p className="m-0 mb-2 max-w-[46ch] text-muted-foreground">{children}</p>}
       {actions && <div className="flex w-full flex-col justify-center gap-2 md:w-auto md:flex-row">{actions}</div>}

@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
-  CheckCheck,
   ChevronDown,
   Clock,
   FileUp,
@@ -761,7 +760,7 @@ export default function PeoplePage() {
         {people?.length ? (
           <>
             <EmptyState
-              Icon={CheckCheck}
+              hush="happy"
               title={`All ${plural(new Set(people.map((p) => p.payeeKey)).size, "person", "people")} have a category`}
               actions={
                 <Button onClick={() => navigate("/overview")}>

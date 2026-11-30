@@ -3,6 +3,7 @@ import { CircleCheck, CloudUpload, Cpu, Download, FileUp, Lock, Moon, Sun } from
 import { Navigate, useNavigate } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Brand } from '@/components/brand'
+import { Hush } from '@/components/hush/Hush'
 import { IconHeading, linkClass, Panel, ProgressBar } from '@/components/blocks'
 import { OpenStatementButton, TrySampleButton } from '@/components/statement-picker'
 import { Button } from '@/components/ui/button'
@@ -110,15 +111,18 @@ export default function Home() {
         <ThemeToggle />
       </header>
 
-      <section>
-        <h1 className="m-0 mt-2 mb-3.5 max-w-[22ch] font-display text-[31px] leading-[1.12] font-semibold tracking-[-0.015em] text-balance md:text-[44px]">
-          Your spending is your business.
-          <br />
-          Not ours.
-        </h1>
-        <p className="m-0 max-w-[40ch] font-display text-lg leading-snug font-medium text-muted-foreground md:text-[22px]">
-          Money talk, kept hush.
-        </p>
+      <section className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="m-0 mt-2 mb-3.5 max-w-[22ch] font-display text-[31px] leading-[1.12] font-semibold tracking-[-0.015em] text-balance md:text-[44px]">
+            Your spending is your business.
+            <br />
+            Not ours.
+          </h1>
+          <p className="m-0 max-w-[40ch] font-display text-lg leading-snug font-medium text-muted-foreground md:text-[22px]">
+            Money talk, kept hush.
+          </p>
+        </div>
+        <Hush pose="talk" size={140} className="shrink-0 [&_svg]:size-[84px] md:[&_svg]:size-[140px]" />
       </section>
 
       <div className="grid items-stretch gap-[22px] md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">

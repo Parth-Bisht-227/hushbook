@@ -8,6 +8,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Hush } from '@/components/hush/Hush'
 import { db } from '@/db/db'
 import { categorizeShops, prepareShops, shopPayload, type ShopRun, type ShopToSend } from '@/ai/shops'
 import { useDeviceStatus } from '@/ai/useDeviceStatus'
@@ -137,13 +138,18 @@ export function SendShopsDialog({ shops, onClose, onChooseMyself }: { shops: Sho
     <Dialog open onOpenChange={(o) => !busy && !o && onClose()}>
       <DialogContent className={dialogClass}>
         <DialogHeader className="text-left">
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-cloud-soft px-2.5 py-1 text-[13px] font-semibold text-cloud-foreground">
-            <CloudUpload className="size-4" aria-hidden="true" />
-            Goes to Gemini (cloud)
-          </span>
-          <DialogTitle className="font-display text-[22px] leading-tight">
-            Send {plural(names.length, 'shop name')} to Gemini?
-          </DialogTitle>
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-col gap-2">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-cloud-soft px-2.5 py-1 text-[13px] font-semibold text-cloud-foreground">
+                <CloudUpload className="size-4" aria-hidden="true" />
+                Goes to Gemini (cloud)
+              </span>
+              <DialogTitle className="font-display text-[22px] leading-tight">
+                Send {plural(names.length, 'shop name')} to Gemini?
+              </DialogTitle>
+            </div>
+            <Hush pose="zip" size={64} className="mr-7 shrink-0" />
+          </div>
           <DialogDescription className="text-[15px] text-muted-foreground">
             Gemini Nano isn't running in this browser right now, so Gemini (cloud) can tell what each shop sells from its
             name and pick a category. Only the names below are sent: no amounts, dates, people or account details.

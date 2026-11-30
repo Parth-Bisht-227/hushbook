@@ -272,7 +272,7 @@ export default function EntriesPage() {
   if (!data.txns.length)
     return (
       <Page title="Entries" chip="local" actions={add}>
-        <EmptyState Icon={Search} title="No entries yet" actions={<><OpenStatementButton /><TrySampleButton /></>}>
+        <EmptyState hush="idle" title="No entries yet" actions={<><OpenStatementButton /><TrySampleButton /></>}>
           Open a bank statement, or add an entry by hand.
         </EmptyState>
         <Sheet open={adding} onOpenChange={setAdding} title="Add an entry">

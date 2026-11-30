@@ -1,0 +1,37 @@
+/* Hush mascot animations. Everything moves only when the user allows motion. */
+.hush { overflow: visible; display: block; }
+.hush :is(.hush-eyes, .hush-jaw, .hush-sprout, .hush-head, .hush-cut, .hush-slider, .hush-lock, .hush-shh) { transform-box: fill-box; }
+.hush .hush-eyes, .hush .hush-jaw { transform-origin: center; }
+.hush .hush-sprout, .hush .hush-head { transform-origin: bottom center; }
+.hush .hush-cut { transform-origin: right center; }
+.hush .hush-lock { transform-origin: top center; }
+
+.hush-rain { position: relative; display: inline-block; overflow: hidden; }
+.hush-rain > i { position: absolute; top: -14%; display: block; }
+.hush-rain-figure { position: absolute; inset: auto 0 0 0; display: flex; justify-content: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hush-idle .hush-eyes { animation: hush-blink 4.5s infinite; }
+  .hush-idle .hush-sprout { animation: hush-sway 3s ease-in-out infinite; }
+  .hush-talk .hush-jaw { animation: hush-talk 0.32s ease-in-out infinite alternate; }
+  .hush-talk .hush-eyes { animation: hush-blink 3.2s infinite; }
+  .hush-think .hush-eyes { animation: hush-look 2.4s ease-in-out infinite; }
+  .hush-think .hush-head { animation: hush-tilt 2.4s ease-in-out infinite; }
+  .hush-happy { animation: hush-hop 1.2s ease-in-out infinite; }
+  .hush-zip .hush-cut { animation: hush-zipcut 3.6s cubic-bezier(.6, 0, .3, 1) infinite; }
+  .hush-zip .hush-slider { animation: hush-zipgo 3.6s cubic-bezier(.6, 0, .3, 1) infinite; }
+  .hush-zip .hush-lock { animation: hush-lock 3.6s ease-out infinite; }
+  .hush-zip .hush-shh { animation: hush-shh 3.6s ease-out infinite; }
+  .hush-rain > i { animation: hush-fall 2.8s linear infinite; }
+}
+@keyframes hush-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.08); } }
+@keyframes hush-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes hush-talk { to { transform: translateY(6px); } }
+@keyframes hush-look { 0%, 100% { transform: translate(3px, -3px); } 50% { transform: translate(-3px, -3px); } }
+@keyframes hush-tilt { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes hush-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } }
+@keyframes hush-zipcut { 0%, 8% { transform: scaleX(0); } 45%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes hush-zipgo { 0%, 8% { transform: translateX(var(--zw)); } 45%, 88% { transform: translateX(0); } 100% { transform: translateX(var(--zw)); } }
+@keyframes hush-lock { 0%, 48% { opacity: 0; transform: translateY(-5px) rotate(-15deg); } 58% { opacity: 1; transform: translateY(1px) rotate(6deg); } 64%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes hush-shh { 0%, 55% { opacity: 0; transform: translateY(3px); } 65%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes hush-fall { 0% { transform: translateY(0) rotate(0); } 100% { transform: translateY(150px) rotate(220deg); opacity: 0; } }
