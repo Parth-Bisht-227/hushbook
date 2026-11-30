@@ -12,6 +12,9 @@ import { useDeviceStatus } from '@/ai/useDeviceStatus'
 import { turnOnDeviceAi, useDownload } from '@/ai/download'
 import { db } from '@/db/db'
 import { useTheme } from '@/lib/theme'
+import { getSetting } from '@/lib/settings'
+import { Onboarding } from '@/components/onboarding/Onboarding'
+import { useState } from 'react'
 
 function ThemeToggle() {
   const [pref, setPref] = useTheme()
@@ -109,10 +112,19 @@ const HOW = [
   ['Ask about your money', "You see and approve exactly what Gemini gets, before it's sent."],
 ]
 
+/** /welcome: the intro again, from Settings. */
+export function Welcome() {
+  const navigate = useNavigate()
+  return <Onboarding onDone={() => navigate('/')} />
+}
+
 export default function Home() {
   const count = useLiveQuery(() => db.transactions.count())
   const navigate = useNavigate()
+  const [intro, setIntro] = useState(() => !getSetting('onboarded'))
   if (count) return <Navigate to="/overview" replace />
+  if (count === undefined) return null
+  if (intro) return <Onboarding onDone={() => setIntro(false)} />
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1280px] flex-col gap-6 px-4 pt-[18px] pb-5 md:gap-8 md:px-14 md:pt-7 md:pb-8">

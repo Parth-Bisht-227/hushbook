@@ -1,7 +1,8 @@
 // Settings: your data (backup / restore / clear, keeping it safe), what may go to Gemini, how the
 // app looks, installing it, updates, feedback. Privacy keeps the receipt, your statements and the note about the cloud AI.
 import { useEffect, useState } from "react";
-import { Bug, Download, ExternalLink, HardDrive, LoaderCircle, RefreshCw, Smartphone, Star } from "lucide-react";
+import { Bug, Download, ExternalLink, HardDrive, LoaderCircle, RefreshCw, Smartphone, Sparkles, Star } from "lucide-react";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { Brand } from "@/components/brand";
 import { Page } from "@/components/layout/Page";
@@ -86,6 +87,10 @@ function About() {
         )}
       </div>
       <div className="mt-2 flex flex-col">
+        <Link to="/welcome" className={linkRow}>
+          <Sparkles aria-hidden="true" />
+          See the intro again
+        </Link>
         <a href={`${REPO}/issues/new`} target="_blank" rel="noreferrer" className={linkRow}>
           <Bug aria-hidden="true" />
           Report a bug or suggest something

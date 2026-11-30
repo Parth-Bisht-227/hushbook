@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { Toaster } from '@/components/ui/sonner'
 import { AppShell } from '@/components/layout/AppShell'
-import Home from '@/pages/Home'
+import Home, { Welcome } from '@/pages/Home'
 import AddStatementPage from '@/pages/AddStatement'
 import PeoplePage from '@/pages/People'
 import AiLab from '@/pages/AiLab'
@@ -18,6 +18,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/welcome" element={<Welcome />} />
         <Route path="/lab" element={<AiLab />} />
         <Route element={<AppShell />}>
           <Route path="/overview" element={<OverviewPage />} />

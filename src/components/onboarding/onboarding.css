@@ -1,0 +1,26 @@
+/* Onboarding: cards slide in from the side you're heading to. Still when the user prefers less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .onb-next { animation: onb-next 280ms cubic-bezier(.2, .8, .2, 1) both; }
+  .onb-back { animation: onb-back 280ms cubic-bezier(.2, .8, .2, 1) both; }
+  .onb-pop { animation: onb-pop 420ms cubic-bezier(.3, 1.4, .5, 1) both; }
+}
+@keyframes onb-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes onb-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes onb-pop { from { opacity: 0; transform: scale(.85) translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* the speech bubble's little tail, pointing up at Hush */
+.onb-bubble { position: relative; }
+.onb-bubble::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  translate: -50% 0;
+  rotate: 45deg;
+  background: inherit;
+  border-top: inherit;
+  border-left: inherit;
+  border-top-left-radius: 4px;
+}

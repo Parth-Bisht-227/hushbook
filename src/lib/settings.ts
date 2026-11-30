@@ -3,6 +3,7 @@ const KEY = {
   allowShopNames: 'hushbook-allow-shop-names',
   allowAskTotals: 'hushbook-allow-ask-totals',
   askIntroSeen: 'hushbook-ask-intro-seen', // the one-time "Before you ask" box was answered
+  onboarded: 'hushbook-onboarded', // the first-run intro was finished or skipped
 } as const
 type Setting = keyof typeof KEY
 
