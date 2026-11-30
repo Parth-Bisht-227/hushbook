@@ -73,6 +73,7 @@ Deadline: **Tue Dec 1, 3:30 AM IST** · Target submit: **Mon Nov 30, ~10 PM IST*
 - Gemma 4 and Nano v3 are both Ready; which one the Prompt API serves is still to confirm (AI Lab + `chrome://on-device-internals` event log).
 
 ## Log
+- 2026-11-30 · main · Installed-app fixes: update prompt (checks on open / return / hourly), reload offer when another window upgrades the data, Ask fails fast offline + 75 s cap, sample PDF cached offline (checked with the built app and its server stopped); Settings › Keep my data safe, About & help (version, Check for updates, report a bug, star).
 - 2026-11-30 · main · Phone feedback: sheets sit above the keyboard, Choose for shops the AI wasn't sure about, People done view (paid / received, Change), Settings page (backup, theme, Install app), saved Ask chats, data-aware Ask starters, Categories in columns, NEFT note slashes, ₹1 bank checks → Refunds & Reversals; 37 tests green.
 - 2026-11-30 · main · Category picker (search + suggestions + chips), multi-select and same-note answers in People, UPI note clean-up, Privacy, Entries (+ add by hand), Categories, PWA, "From your balance"; 35 tests green.
 - 2026-11-30 · main · Ask live (gemini-3.5-flash-lite; 3.8-flash hung); deployed to hushbook.web.app with App Check enforced.

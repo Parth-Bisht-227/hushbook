@@ -55,7 +55,7 @@ let restored = false
 
 async function loadData(): Promise<AskData> {
   const [txns, categories, payees] = await Promise.all([db.transactions.toArray(), db.categories.toArray(), db.payees.toArray()])
-  return { txns, categories, payees, today: new Date().toISOString().slice(0, 10) }
+  return { txns, categories, payees, today: new Date().toLocaleDateString('en-CA') } // local YYYY-MM-DD
 }
 
 /** A mask for the screen's "Gemini will see…" line, before a chat exists. */
@@ -139,8 +139,15 @@ export function answerApproval(approved: boolean, always = false): void {
   d?.(approved)
 }
 
+/** A whole Gemini round trip (App Check token + request) gets at most this long, so Ask never spins forever. */
+const ROUND_TRIP_MS = 75_000
+function withTimeout<T>(p: Promise<T>): Promise<T> {
+  return Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error('timeout')), ROUND_TRIP_MS))])
+}
+
 function friendlyError(e: unknown): string {
   const msg = e instanceof Error ? e.message : String(e)
+  if (msg === 'timeout') return "Gemini didn't answer in time. Check your internet connection and try again."
   if (!navigator.onLine || /network|fetch/i.test(msg)) return "Couldn't reach Gemini. Check your internet connection and try again."
   if (/429|quota|resource.?exhausted/i.test(msg)) return 'Gemini is busy right now (too many requests). Try again in a minute.'
   if (/app.?check|attestation|403/i.test(msg)) return "This copy of Hushbook couldn't prove it's the real app (App Check), so Gemini didn't answer."
@@ -150,6 +157,16 @@ function friendlyError(e: unknown): string {
 export async function ask(question: string): Promise<void> {
   const q = question.trim()
   if (!q || state.busy) return
+  if (!navigator.onLine) {
+    set({
+      messages: [
+        ...state.messages,
+        { id: nextId++, role: 'user', text: q },
+        { id: nextId++, role: 'error', text: "You're offline. Ask needs the internet to reach Gemini; everything else in Hushbook works offline." },
+      ],
+    })
+    return
+  }
   const data = await loadData()
   if (!data.txns.length) {
     set({ messages: [...state.messages, { id: nextId++, role: 'error', text: 'Add a statement first: there is nothing to ask about yet.' }] })
@@ -174,7 +191,7 @@ export async function ask(question: string): Promise<void> {
       if (trimmed.length < history.length) chat = model().startChat({ history: trimmed })
     }
     await logReceipt({ feature: 'ask', inferenceSource: 'in_cloud', payloadPreview: sentQuestion, items: [sentQuestion] })
-    let res = await chat.sendMessage(sentQuestion)
+    let res = await withTimeout(chat.sendMessage(sentQuestion))
     if (gen !== generation) return
 
     let declined = false
@@ -217,7 +234,7 @@ export async function ask(question: string): Promise<void> {
       for (const r of results) sent.push({ label: approved ? r.description : `${r.description} (not shared)`, payload: approved ? JSON.stringify(r.result, null, 1) : 'Not shared' })
       await logReceipt({ feature: 'ask', inferenceSource: 'in_cloud', payloadPreview: payload, items: results.map((r) => r.description) })
       set({ busy: 'thinking' })
-      res = await chat.sendMessage(parts)
+      res = await withTimeout(chat.sendMessage(parts))
       if (gen !== generation) return
     }
 

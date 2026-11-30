@@ -12,7 +12,9 @@ export default defineConfig({
     // Installable app + works offline. Only the app's own files are cached; your data is in IndexedDB,
     // and AI / App Check requests always go to the network.
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'prompt': a new version waits until you tap Update (src/lib/updates.ts), so nothing reloads
+      // in the middle of an import or a chat
+      registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Hushbook',
@@ -31,13 +33,14 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,mjs,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,woff2,pdf}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // the PDF reader and Excel reader are large
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
       },
     }),
   ],
+  define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },

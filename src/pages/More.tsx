@@ -10,7 +10,7 @@ const LINKS = [
   { to: '/add', label: 'Add statement', Icon: FileUp },
   { to: '/categories', label: 'Categories', Icon: Tags },
   { to: '/privacy', label: 'Privacy', Icon: ShieldCheck },
-  { to: '/settings', label: 'Settings: backup, theme, install', Icon: Settings },
+  { to: '/settings', label: 'Settings', Icon: Settings },
 ]
 
 export default function MorePage() {

@@ -22,7 +22,7 @@ const STARTERS_ONE_MONTH = [
   "What if I spent 20% less on food?",
 ];
 const STARTERS_MORE = [
-  "How did this month compare with last month?",
+  "How did my latest month compare with the one before?",
   "What do I pay every month?",
   "How much could I save in 6 months at this rate?",
   "What if I spent 20% less on food?",

@@ -122,6 +122,7 @@ export function SendShopsDialog({ shops, onClose }: { shops: ShopToSend[]; onClo
 
   async function send() {
     if (!cats || !chosen.length) return
+    if (!navigator.onLine) return void toast.error("You're offline. Sending names to Gemini needs the internet; try again once you're back online.")
     setBusy(true)
     setSetting('allowShopNames', always)
     const result = await categorizeShops(chosen, cats)
